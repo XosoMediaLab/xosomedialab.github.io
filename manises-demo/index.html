@@ -24,19 +24,28 @@
   #map { position:relative; width:1600px; max-width:none; }
   #map img { display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; }
   .poi { position:absolute; transform:translate(-50%,-100%); border:0; background:none; padding:0; }
-  .poi .pin { width:56px; height:56px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
+  .poi .pin { width:46px; height:46px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
               display:grid; place-items:center; background:var(--gris); border:4px solid #fff;
               box-shadow:0 3px 8px rgba(0,0,0,.3); }
-  .poi .pin span { transform:rotate(45deg); font-size:24px; filter:grayscale(1); }
+  .poi .pin span { transform:rotate(45deg); font-size:20px; filter:grayscale(1); }
   .poi.restaurat .pin { background:var(--or); }
   .poi.restaurat .pin span, .poi.info .pin span { filter:none; }
   .poi.info .pin { background:var(--cobalt); }
-  .poi .lbl { position:absolute; left:50%; top:62px; transform:translateX(-50%); white-space:nowrap;
+  .poi.amunt .lbl { top:auto; bottom:52px; }
+  .poi.esq .lbl { top:50%; left:auto; right:52px; transform:translateY(-50%); }
+  .poi.dreta .lbl { top:50%; left:52px; transform:translateY(-50%); }
+  .poi.amplia .pin { border-style:dashed; }
+  .poi .lbl { position:absolute; left:50%; top:52px; transform:translateX(-50%); white-space:nowrap;
               background:rgba(255,253,248,.95); border-radius:8px; padding:2px 8px; font-weight:600; font-size:.9rem;
               box-shadow:0 1px 3px rgba(0,0,0,.2); }
   .poi:focus-visible .pin { outline:4px solid #E8C45C; }
   .poi.restaurable .pin { animation:latix 1.6s ease-in-out infinite; }
   @keyframes latix { 50% { box-shadow:0 0 0 10px rgba(232,196,92,.55); } }
+  #opcions { position:absolute; left:12px; top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+  #opcions button { border:2px solid var(--cobalt); background:#fff; color:var(--cobalt); border-radius:99px; padding:6px 12px; font-weight:600; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+  #opcions button[aria-pressed="true"] { background:var(--cobalt); color:#fff; }
+  #zoom { position:absolute; right:12px; top:12px; display:flex; flex-direction:column; gap:6px; }
+  #zoom button { width:48px; height:48px; border-radius:12px; border:0; background:#fff; color:var(--cobalt); font-size:26px; font-weight:700; box-shadow:0 1px 4px rgba(0,0,0,.25); }
   #progres { position:absolute; left:12px; bottom:12px; background:rgba(255,253,248,.95); border-radius:12px;
              padding:8px 14px; box-shadow:0 2px 6px rgba(0,0,0,.2); font-weight:600; }
   #credits { position:absolute; right:8px; bottom:6px; font-size:.7rem; color:#555; background:rgba(255,253,248,.85); padding:1px 6px; border-radius:6px; }
@@ -82,6 +91,8 @@
 <div id="proto" data-t="proto">Prototip per a la proposta al Museu de Ceràmica de Manises. Il·lustracions i textos provisionals.</div>
 <main>
   <div id="mapwrap"><div id="map"><img src="mapa.svg" alt="" id="mapimg"></div></div>
+  <div id="opcions"><button id="o-base" aria-pressed="false">Base · 8</button><button id="o-ampl" aria-pressed="true">Ampliada · 15</button></div>
+  <div id="zoom"><button id="z-mes" aria-label="Amplia el mapa">+</button><button id="z-menys" aria-label="Redueix el mapa">−</button></div>
   <div id="progres" aria-live="polite"></div>
   <div id="credits">© OpenStreetMap contributors (ODbL)</div>
 </main>
@@ -150,32 +161,101 @@ const T = {
         foto:"Foto del museo<br>(pendiente del permiso)", aci:"Aquí empieza la ruta", tanca:"Cerrar", veure:"Ver la ficha",
         font:"Fuente" }
 };
-// x,y in % of the base map (computed from OpenStreetMap coordinates by osm_a_svg.py)
+// Real points with coordinates (OpenStreetMap, Inventari GVA or the Catàleg de Proteccions de Manises).
+// base: true = in the 8-point option; the 15-point option shows all.
+const MAPA = { lat0:39.4862, lat1:39.4952, lon0:-0.4630, lon1:-0.4520 };   // same frame as osm_a_svg.py
+let OPCIO = "ampl";
 const PUNTS = [
-  { id:"museu", tipus:"info", ico:"🏺", x:66.82, y:32.12,
+  { id:"museu", tipus:"info", ico:"🏺", lat:39.49231, lon:-0.45565, base:true, lbl:"",
     nom:{ ca:"Museu de Ceràmica de Manises", es:"Museu de Ceràmica de Manises" },
-    meta:{ ca:"Carrer del Sagrari, 22 · Museu municipal des de 1967", es:"Calle del Sagrari, 22 · Museo municipal desde 1967" },
-    text:{ ca:"Ocupa una casa senyorial de finals del segle XVIII. A la façana llueix un retaule ceràmic de la Santíssima Trinitat del segle XVIII i una portada gòtica que procedeix del palau de Mossèn Sorell. Dins guarda més de 5.000 peces, la gran majoria fetes a Manises, des del reflex metàl·lic medieval fins a la ceràmica d'avui.",
-           es:"Ocupa una casa señorial de finales del siglo XVIII. En la fachada luce un retablo cerámico de la Santísima Trinidad del siglo XVIII y una portada gótica procedente del palacio de Mossèn Sorell. Dentro guarda más de 5.000 piezas, la gran mayoría hechas en Manises, desde el reflejo metálico medieval hasta la cerámica de hoy." },
-    font:"comunitatvalenciana.com (fitxa del museu); Inventari General del Patrimoni Cultural Valencià, BRL 16764; text pendent de revisió del museu" },
-  { id:"sant-joan", tipus:"prompte", ico:"⛪", x:56.18, y:37.01,
+    meta:{ ca:"Carrer del Sagrari, 22 · museu municipal des de 1967", es:"Calle del Sagrari, 22 · museo municipal desde 1967" },
+    text:{ ca:"Ocupa una casa senyorial de finals del segle XVIII. A la façana llueix un retaule ceràmic de la Santíssima Trinitat (1790-1800) i una portada gòtica que ve del palau de Mossèn Sorell. Guarda més de 5.000 peces, la gran majoria fetes a Manises.",
+           es:"Ocupa una casa señorial de finales del siglo XVIII. En la fachada luce un retablo cerámico de la Santísima Trinidad (1790-1800) y una portada gótica procedente del palacio de Mossèn Sorell. Guarda más de 5.000 piezas, la gran mayoría hechas en Manises." },
+    font:"comunitatvalenciana.com; Inventari GVA, BRL 16764; Catàleg de Proteccions C-2.60" },
+  { id:"sant-joan", tipus:"prompte", ico:"⛪", lat:39.49178, lon:-0.45675, base:true, lbl:"",
     nom:{ ca:"Església de Sant Joan Baptista", es:"Iglesia de San Juan Bautista" },
-    meta:{ ca:"Plaça de l'Església · 1734-1751 · Bé de Rellevància Local", es:"Plaza de la Iglesia · 1734-1751 · Bien de Relevancia Local" },
-    text:{ ca:"La seua cúpula està coberta de teules de reflex metàl·lic daurat, un senyal de Manises que es veu des de lluny. Dins conserva el sòcol de taulells original, un viacrucis de taulells de Francisco Dasí i un Sant Sopar d'Arturo Almar (1922). Es va reconstruir després de l'incendi de 1936.",
-           es:"Su cúpula está cubierta de tejas de reflejo metálico dorado, una seña de Manises que se ve desde lejos. Dentro conserva el zócalo de azulejos original, un vía crucis de azulejos de Francisco Dasí y una Santa Cena de Arturo Almar (1922). Se reconstruyó tras el incendio de 1936." },
-    font:"comunitatvalenciana.com; Inventari General del Patrimoni Cultural Valencià, BRL 3793" },
-  { id:"valldecabres", tipus:"joc", ico:"🏭", x:31.36, y:55.23,
+    meta:{ ca:"Plaça de l'Església · 1734-1751 · BRL", es:"Plaza de la Iglesia · 1734-1751 · BRL" },
+    text:{ ca:"La cúpula està coberta de teules de reflex metàl·lic daurat, que es veuen des de lluny. Dins conserva el sòcol de taulells original, un viacrucis de taulells de Francisco Dasí i un Sant Sopar d'Arturo Almar (1922).",
+           es:"La cúpula está cubierta de tejas de reflejo metálico dorado, que se ven desde lejos. Dentro conserva el zócalo de azulejos original, un vía crucis de azulejos de Francisco Dasí y una Santa Cena de Arturo Almar (1922)." },
+    font:"comunitatvalenciana.com; Inventari GVA, BRL 3793" },
+  { id:"el-arte", tipus:"prompte", ico:"🏛️", lat:39.489905, lon:-0.45599, base:true, lbl:"",
+    nom:{ ca:"Edifici «El Arte»", es:"Edificio «El Arte»" },
+    meta:{ ca:"Avinguda dels Tramvies, 15 · antiga fàbrica Huerta Aviñó", es:"Avenida de los Tranvías, 15 · antigua fábrica Huerta Aviñó" },
+    text:{ ca:"Antiga fàbrica i casa de la família Huerta Aviñó. La façana és de taulells blau cobalt sobre blanc, amb escenes del comerç i la fabricació pensades com a publicitat de la casa. Hui acull el Museu de la Fotografia i el Jutjat de Pau.",
+           es:"Antigua fábrica y casa de la familia Huerta Aviñó. La fachada es de azulejos azul cobalto sobre blanco, con escenas del comercio y la fabricación pensadas como publicidad de la casa. Hoy acoge el Museo de la Fotografía y el Juzgado de Paz." },
+    font:"turisme.dival.es; Ruta de la Ceràmica; Catàleg C-2.41 i C-3.28; manises.es (Jutjat de Pau)" },
+  { id:"estacio", tipus:"prompte", ico:"🚉", lat:39.48962, lon:-0.45906, base:true, lbl:"esq",
+    nom:{ ca:"Antiga Estació", es:"Antigua Estación" },
+    meta:{ ca:"Carrer de Murillo · Tourist Info · des de 1889", es:"Calle Murillo · Tourist Info · desde 1889" },
+    text:{ ca:"L'estació de la línia València-Llíria, en servei des de 1889, té la façana decorada amb taulells pintats d'estil del segle XVIII. Hui és l'oficina de turisme i el punt de partida de la Ruta de la Ceràmica.",
+           es:"La estación de la línea Valencia-Llíria, en servicio desde 1889, tiene la fachada decorada con azulejos pintados de estilo dieciochesco. Hoy es la oficina de turismo y el punto de partida de la Ruta de la Cerámica." },
+    font:"turisme.dival.es; Ruta de la Ceràmica al teu aire (manises.es)" },
+  { id:"valldecabres", tipus:"joc", ico:"🏭", lat:39.49023, lon:-0.45955, base:true, lbl:"amunt",
     nom:{ ca:"Portada de la fàbrica Valldecabres", es:"Portada de la fábrica Valldecabres" },
-    meta:{ ca:"Carrer de García Lorca, al costat de l'estació · 1900-1910", es:"Calle García Lorca, junto a la estación · 1900-1910" },
+    meta:{ ca:"Carrer de García Lorca · 1900-1910", es:"Calle García Lorca · 1900-1910" },
     text:{ ca:"És la façana que queda de l'antiga fàbrica de ceràmica de Francisco Valldecabres. La portada és neogòtica, inspirada en la Llotja de València, i davall de l'arc conopial porta en relleu un gerro tipus Alhambra, l'emblema de la pisa de reflex metàl·lic que hi feien. L'Ajuntament la va rehabilitar el 2011.",
            es:"Es la fachada que queda de la antigua fábrica de cerámica de Francisco Valldecabres. La portada es neogótica, inspirada en la Lonja de Valencia, y bajo el arco conopial lleva en relieve un jarrón tipo Alhambra, el emblema de la loza de reflejo metálico que allí se hacía. El Ayuntamiento la rehabilitó en 2011." },
-    font:"elperiodic.com (27/04/2011); Turisme Manises, mapa «Ruta de la Ceràmica»; OpenStreetMap" },
-  { id:"arquets", tipus:"prompte", ico:"🌉", x:64.00, y:89.91,
+    font:"elperiodic.com (27/04/2011); Ruta de la Ceràmica; OpenStreetMap" },
+  { id:"osma", tipus:"prompte", ico:"🎓", lat:39.489674, lon:-0.457789, base:true, lbl:"",
+    nom:{ ca:"Escola de Ceràmica i Guillem d'Osma", es:"Escuela de Cerámica y Guillem d'Osma" },
+    meta:{ ca:"Passeig de Guillem d'Osma · escola fundada el 1914", es:"Paseo de Guillem d'Osma · escuela fundada en 1914" },
+    text:{ ca:"L'antiga Escola de Ceràmica va nàixer el 1914. Al passeig, el retrat de Guillem d'Osma en altrelleu de reflex metàl·lic (Arturo Almar, 1924-1925) fa de retol del carrer, i les cases veïnes tenen portalades de taulells amb lloros i un xiquet amb raïm.",
+           es:"La antigua Escuela de Cerámica nació en 1914. En el paseo, el retrato de Guillem d'Osma en altorrelieve de reflejo metálico (Arturo Almar, 1924-1925) hace de rótulo de la calle, y las casas vecinas tienen portadas de azulejos con loros y un niño con uvas." },
+    font:"turisme.dival.es; Catàleg C-2.29, C-2.30, C-2.53" },
+  { id:"filtres", tipus:"prompte", ico:"💧", lat:39.488832, lon:-0.45639, base:true, lbl:"",
+    nom:{ ca:"Els Filtres", es:"Els Filtres" },
+    meta:{ ca:"Avinguda del País Valencià · depuradora de 1847", es:"Avenida del País Valencià · depuradora de 1847" },
+    text:{ ca:"Ací es depurava l'aigua potable de València: arribava del Túria, passava per basses que la decantaven i la filtraven i baixava a un depòsit soterrani. Hui és un parc amb panells ceràmics d'història valenciana, una sala d'exposicions a les antigues voltes i, al costat, el mercat amb panells d'estil del XVIII.",
+           es:"Aquí se depuraba el agua potable de Valencia: llegaba del Turia, pasaba por balsas que la decantaban y filtraban y bajaba a un depósito subterráneo. Hoy es un parque con paneles cerámicos de historia valenciana, una sala de exposiciones en las antiguas bóvedas y, al lado, el mercado con paneles de estilo dieciochesco." },
+    font:"Catàleg C-3.07; turisme.dival.es; manisesonline.com" },
+  { id:"portals-sant-joan", tipus:"prompte", ico:"🚪", lat:39.49057, lon:-0.45757, base:true, lbl:"",
+    nom:{ ca:"Portalades del carrer de Sant Joan", es:"Portadas de la calle Sant Joan" },
+    meta:{ ca:"Carrer de Sant Joan, 16, 18 i 21 · 1927-1932", es:"Calle Sant Joan, 16, 18 y 21 · 1927-1932" },
+    text:{ ca:"Les portalades de taulells són la façana típica de Manises. Ací n'hi ha tres: una amb motius egipcis i una altra amb un búcar «a candelieri», únic a Manises, totes dues de la fàbrica de Leopoldo Mora (1929), i una al·legoria de la música del taller de Gimeno Martínez.",
+           es:"Las portadas de azulejos son la fachada típica de Manises. Aquí hay tres: una con motivos egipcios y otra con un búcaro «a candelieri», único en Manises, ambas de la fábrica de Leopoldo Mora (1929), y una alegoría de la música del taller de Gimeno Martínez." },
+    font:"Catàleg C-2.27, C-2.51, C-2.50; turisme.dival.es" },
+  { id:"arcs", tipus:"prompte", ico:"🌉", lat:39.48744, lon:-0.45624, base:false, lbl:"",
     nom:{ ca:"Els Arcs (aqüeducte)", es:"Els Arcs (acueducto)" },
-    meta:{ ca:"Barranc del Salt de l'Aigua · Bé d'Interés Cultural (2006)", es:"Barranco del Salt de l'Aigua · Bien de Interés Cultural (2006)" },
+    meta:{ ca:"Barranc del Salt de l'Aigua · BIC (2006)", es:"Barranco del Salt de l'Aigua · BIC (2006)" },
     text:{ ca:"Vint-i-huit arcs porten l'aigua de la Séquia de Quart per damunt del barranc. Durant segles es va pensar que era romà, però els estudis recents el situen en època islàmica; ja apareix citat el 1273.",
            es:"Veintiocho arcos llevan el agua de la Acequia de Quart por encima del barranco. Durante siglos se creyó romano, pero los estudios recientes lo sitúan en época islámica; ya aparece citado en 1273." },
-    font:"comunitatvalenciana.com; Inventari, BIC 1066; Decret 55/2006 (BOE 9/6/2006)" }
+    font:"comunitatvalenciana.com; Inventari GVA, BIC 1066" },
+  { id:"capelleta", tipus:"prompte", ico:"🕯️", lat:39.49244, lon:-0.4561, base:false, lbl:"esq",
+    nom:{ ca:"Capelleta de Sant Antoni", es:"Capilla de San Antonio" },
+    meta:{ ca:"Carrer de Mossèn Pere Esplugues · origen al segle XIV", es:"Calle Mossèn Pere Esplugues · origen en el siglo XIV" },
+    text:{ ca:"Una de les construccions més antigues del poble, reformada al segle XIX. Conserva les portes gòtiques i la pica baptismal, i des d'ací es veu la cúpula daurada de Sant Joan.",
+           es:"Una de las construcciones más antiguas del pueblo, reformada en el siglo XIX. Conserva las puertas góticas y la pila bautismal, y desde aquí se ve la cúpula dorada de San Juan." },
+    font:"turisme.dival.es; comunitatvalenciana.com" },
+  { id:"castell", tipus:"prompte", ico:"🏰", lat:39.493129, lon:-0.457175, base:false, lbl:"",
+    nom:{ ca:"Plaça del Castell", es:"Plaza del Castell" },
+    meta:{ ca:"Ajuntament · antic castell dels Boïl", es:"Ayuntamiento · antiguo castillo de los Boïl" },
+    text:{ ca:"Ací s'alçava el castell-palau dels Boïl, senyors de Manises. Al seu pati es van aprovar el 1746 les ordenances del gremi d'obrers de terra. Es va enderrocar el 1960; els seus taulells «de punta de serra» es guarden al Museu González Martí. L'Ajuntament llueix taulells típics de Manises al frontó.",
+           es:"Aquí se alzaba el castillo-palacio de los Boïl, señores de Manises. En su patio se aprobaron en 1746 las ordenanzas del gremio de alfareros. Se derribó en 1960; sus azulejos «de punta de sierra» se guardan en el Museo González Martí. El Ayuntamiento luce azulejos típicos de Manises en el frontón." },
+    font:"J. M. Moreno Royo, cronista oficial (manises.es); Catàleg C-3.01" },
+  { id:"sant-pasqual", tipus:"prompte", ico:"🍇", lat:39.492079, lon:-0.458178, base:false, lbl:"",
+    nom:{ ca:"Carrer de Sant Pasqual, 4", es:"Calle Sant Pasqual, 4" },
+    meta:{ ca:"Planta baixa de taulells · cap a 1925-1933", es:"Planta baja de azulejos · hacia 1925-1933" },
+    text:{ ca:"Tota la planta baixa està revestida de taulells geomètrics i vegetals, i les brancals reprodueixen un fragment de «La corona de fruites» de Rubens. Ha perdut part de l'esmalt: és una de les façanes que més necessita restauració.",
+           es:"Toda la planta baja está revestida de azulejos geométricos y vegetales, y las jambas reproducen un fragmento de «La corona de frutas» de Rubens. Ha perdido parte del esmalte: es una de las fachadas que más necesita restauración." },
+    font:"Catàleg de Proteccions C-2.37 (BRL)" },
+  { id:"avinyo", tipus:"prompte", ico:"🌸", lat:39.492717, lon:-0.458934, base:false, lbl:"amunt",
+    nom:{ ca:"Carrer de Monsenyor Aviñó, 11", es:"Calle Monsenyor Aviñó, 11" },
+    meta:{ ca:"Façana modernista quasi tota de taulells", es:"Fachada modernista casi toda de azulejos" },
+    text:{ ca:"Una de les façanes més vistoses de Manises: quasi tota de taulells policroms, amb mirador. Les brancals mostren dues japoneses en un interior amb flors exòtiques sobre un búcar.",
+           es:"Una de las fachadas más vistosas de Manises: casi toda de azulejos policromos, con mirador. Las jambas muestran dos japonesas en un interior con flores exóticas sobre un búcaro." },
+    font:"Catàleg de Proteccions C-3.43" },
+  { id:"portals-sagrari", tipus:"prompte", ico:"🦚", lat:39.492429, lon:-0.455677, base:false, lbl:"dreta",
+    nom:{ ca:"Portalades del carrer del Sagrari", es:"Portadas de la calle del Sagrari" },
+    meta:{ ca:"Carrer del Sagrari · 1925-1935", es:"Calle del Sagrari · 1925-1935" },
+    text:{ ca:"El carrer del museu està ple de portalades de taulells: paons reials amb les inicials dels amos i «Año 1934» al número 24, flamencs amb els colls entrellaçats signats per J. M. Verdejo al 20, cignes i un lloro en medalló.",
+           es:"La calle del museo está llena de portadas de azulejos: pavos reales con las iniciales de los dueños y «Año 1934» en el número 24, flamencos con los cuellos entrelazados firmados por J. M. Verdejo en el 20, cisnes y un loro en medallón." },
+    font:"Catàleg de Proteccions C-2.45 a C-2.49, C-2.55" },
+  { id:"major", tipus:"prompte", ico:"👼", lat:39.49241, lon:-0.459329, base:false, lbl:"",
+    nom:{ ca:"Carrer Major", es:"Calle Mayor" },
+    meta:{ ca:"Números 66, 75 i 83 · 1923-1933", es:"Números 66, 75 y 83 · 1923-1933" },
+    text:{ ca:"Al carrer principal del barri antic hi ha portalades amb querubins i cornisa de taulells (número 66, 1923), pardals i orquídies art déco (75) i un egipci dins d'un templet (83).",
+           es:"En la calle principal del barrio antiguo hay portadas con querubines y cornisa de azulejos (número 66, 1923), pájaros y orquídeas art déco (75) y un egipcio dentro de un templete (83)." },
+    font:"Catàleg de Proteccions C-2.54, C-2.39, C-2.40" }
 ];
 let L = "ca";
 const estat = { restaurats: new Set() };
@@ -199,8 +279,10 @@ function pinta() {
   for (const p of PUNTS) {
     const b = document.createElement("button");
     const rest = estat.restaurats.has(p.id);
-    b.className = "poi " + (p.tipus === "info" ? "info" : rest ? "restaurat" : p.tipus === "joc" ? "restaurable" : "");
-    b.style.left = p.x + "%"; b.style.top = p.y + "%";
+    if (OPCIO === "base" && !p.base) continue;
+    b.className = "poi " + (p.tipus === "info" ? "info" : rest ? "restaurat" : p.tipus === "joc" ? "restaurable" : "") + (p.lbl ? " " + p.lbl : "") + (p.base ? "" : " amplia");
+    b.style.left = ((p.lon - MAPA.lon0) / (MAPA.lon1 - MAPA.lon0) * 100) + "%";
+    b.style.top = ((MAPA.lat1 - p.lat) / (MAPA.lat1 - MAPA.lat0) * 100) + "%";
     b.innerHTML = `<div class="pin"><span>${p.ico}</span></div><div class="lbl">${p.nom[L]}</div>`;
     b.setAttribute("aria-label", p.nom[L] + (p.tipus === "prompte" ? " · " + T[L].prompte : ""));
     b.onclick = () => obri(p);
@@ -291,18 +373,24 @@ $("#j-ix").onclick = () => $("#joc").classList.remove("obert");
 let inactiu;
 function reinicia() { clearTimeout(inactiu); inactiu = setTimeout(() => {
   $("#joc").classList.remove("obert"); $("#fitxa").classList.remove("obert");
-  estat.restaurats.clear(); L = "ca"; tradueix(); centra(); }, 120000); }
+  estat.restaurats.clear(); L = "ca"; ZOOM = 1; mida(); tradueix(); centra(); }, 120000); }
 ["pointerdown", "keydown"].forEach(e => addEventListener(e, reinicia, { passive: true }));
 
+function opcio(o) { OPCIO = o; $("#o-base").setAttribute("aria-pressed", o === "base"); $("#o-ampl").setAttribute("aria-pressed", o === "ampl"); pinta(); }
+$("#z-mes").onclick = () => zoom(1.3); $("#z-menys").onclick = () => zoom(1 / 1.3);
+$("#o-base").onclick = () => opcio("base"); $("#o-ampl").onclick = () => opcio("ampl");
 $("#b-ca").onclick = () => { L = "ca"; tradueix(); };
 $("#b-es").onclick = () => { L = "es"; tradueix(); };
 $("#b-pc").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 addEventListener("keydown", e => { if (e.key === "Escape") { $("#fitxa").classList.remove("obert"); $("#joc").classList.remove("obert"); } });
 
-function mida() { $("#map").style.width = Math.round(Math.max(1100, Math.min(2000, innerWidth * 1.4))) + "px"; }
+let ZOOM = 1;
+function mida() { $("#map").style.width = Math.round(Math.max(900, innerWidth) * ZOOM) + "px"; }
+function zoom(f) { const w = $("#mapwrap"), cx = (w.scrollLeft + w.clientWidth / 2) / $("#map").offsetWidth, cy = (w.scrollTop + w.clientHeight / 2) / $("#map").offsetHeight;
+  ZOOM = Math.min(2.6, Math.max(.8, ZOOM * f)); mida(); w.scrollLeft = cx * $("#map").offsetWidth - w.clientWidth / 2; w.scrollTop = cy * $("#map").offsetHeight - w.clientHeight / 2; }
 addEventListener("resize", () => { mida(); centra(); });
 function centra() { const w = $("#mapwrap"), m = $("#map");
-  w.scrollLeft = m.offsetWidth * .5 - w.clientWidth / 2; w.scrollTop = m.offsetHeight * .55 - w.clientHeight / 2; }
+  w.scrollLeft = m.offsetWidth * .5 - w.clientWidth / 2; w.scrollTop = m.offsetHeight * .44 - w.clientHeight / 2; }
 mida(); $("#mapimg").onload = centra;
 tradueix(); reinicia();
 </script>
