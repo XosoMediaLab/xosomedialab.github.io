@@ -19,9 +19,11 @@
   .pill { border:1px solid rgba(255,255,255,.6); background:transparent; color:#fff; border-radius:99px; padding:6px 12px; }
   .pill[aria-pressed="true"] { background:#fff; color:var(--cobalt); }
   #proto { background:#E8C45C; color:#3a2c00; font-size:.8rem; text-align:center; padding:4px 8px; }
-  main { position:relative; height:calc(100% - 92px); overflow:hidden; }
-  #mapwrap { position:absolute; inset:0; overflow:auto; touch-action:pan-x pan-y; }
-  #map { position:relative; width:1600px; max-width:none; }
+  body { display:flex; flex-direction:column; }
+  main { position:relative; flex:1; min-height:0; overflow:hidden; }
+  #mapwrap { position:absolute; inset:0; overflow:auto; touch-action:none; cursor:grab; overscroll-behavior:contain; }
+  #mapwrap.arrossega { cursor:grabbing; }
+  #map { position:relative; width:1600px; max-width:none; aspect-ratio:1600/1696; }
   #map img { display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; }
   .poi { position:absolute; transform:translate(-50%,-100%); border:0; background:none; padding:0; }
   .poi .pin { width:46px; height:46px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
@@ -37,7 +39,9 @@
   .poi.amplia .pin { border-style:dashed; }
   .poi .lbl { position:absolute; left:50%; top:52px; transform:translateX(-50%); white-space:nowrap;
               background:rgba(255,253,248,.95); border-radius:8px; padding:2px 8px; font-weight:600; font-size:.9rem;
-              box-shadow:0 1px 3px rgba(0,0,0,.2); }
+              box-shadow:0 1px 3px rgba(0,0,0,.2); font-size:var(--lf, .9rem); }
+  .poi .lbl.amaga { display:none; }
+  #map.icones .poi .lbl { display:none; }
   .poi:focus-visible .pin { outline:4px solid #E8C45C; }
   .poi.restaurable .pin { animation:latix 1.6s ease-in-out infinite; }
   @keyframes latix { 50% { box-shadow:0 0 0 10px rgba(232,196,92,.55); } }
@@ -46,11 +50,24 @@
   #opcions button[aria-pressed="true"] { background:var(--cobalt); color:#fff; }
   #zoom { position:absolute; right:12px; top:12px; display:flex; flex-direction:column; gap:6px; }
   #zoom button { width:48px; height:48px; border-radius:12px; border:0; background:#fff; color:var(--cobalt); font-size:26px; font-weight:700; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  #jo { position:absolute; width:20px; height:20px; transform:translate(-50%,-50%); pointer-events:none; display:none; z-index:2; }
+  #jo::before { content:""; position:absolute; left:50%; top:50%; width:var(--prec, 60px); height:var(--prec, 60px); transform:translate(-50%,-50%);
+                border-radius:50%; background:rgba(26,115,232,.15); border:1px solid rgba(26,115,232,.4); }
+  #jo::after { content:""; position:absolute; inset:0; border-radius:50%; background:#1A73E8; border:3px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.35); }
+  #b-jo { position:absolute; right:12px; top:120px; width:48px; height:48px; border-radius:12px; border:0; background:#fff; font-size:22px; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  #b-jo[aria-pressed="true"] { background:#1A73E8; }
+  #avis { position:absolute; left:50%; bottom:56px; transform:translateX(-50%); width:min(92vw, 460px); display:none; align-items:center; gap:10px;
+          background:#fff; border-radius:14px; padding:10px 12px 10px 16px; box-shadow:0 4px 14px rgba(0,0,0,.3); font-weight:600; z-index:3; }
+  #avis.obert { display:flex; }
+  #avis span { flex:1; }
+  #avis .btn { margin:0; padding:8px 12px; white-space:nowrap; }
+  #avis .x { border:0; background:none; font-size:22px; color:var(--gris); padding:0 4px; }
+  body.quiosc #b-jo { display:none; }
   #progres { position:absolute; left:12px; bottom:12px; background:rgba(255,253,248,.95); border-radius:12px;
              padding:8px 14px; box-shadow:0 2px 6px rgba(0,0,0,.2); font-weight:600; }
   #credits { position:absolute; right:8px; bottom:6px; font-size:.7rem; color:#555; background:rgba(255,253,248,.85); padding:1px 6px; border-radius:6px; }
   /* sheet */
-  #fitxa { position:fixed; inset:auto 0 0 0; max-height:88%; overflow:auto; background:#fff; border-radius:18px 18px 0 0;
+  #fitxa { position:fixed; z-index:10; inset:auto 0 0 0; max-height:88%; overflow:auto; background:#fff; border-radius:18px 18px 0 0;
            box-shadow:0 -6px 24px rgba(0,0,0,.25); padding:18px 20px 24px; transform:translateY(105%); transition:transform .3s; }
   #fitxa.obert { transform:none; }
   @media (min-width:900px) { #fitxa { inset:70px 16px 16px auto; width:470px; max-height:none; border-radius:18px; transform:translateX(110%); }
@@ -64,7 +81,7 @@
   .btn { display:inline-block; border:0; border-radius:12px; padding:12px 18px; background:var(--cobalt); color:#fff; font-weight:600; margin:6px 6px 0 0; }
   .btn.sec { background:#fff; color:var(--cobalt); border:2px solid var(--cobalt); }
   /* game */
-  #joc { position:fixed; inset:0; background:var(--paper); display:none; flex-direction:column; align-items:center; padding:14px; overflow:auto; }
+  #joc { position:fixed; z-index:20; inset:0; background:var(--paper); display:none; flex-direction:column; align-items:center; padding:14px; overflow:auto; }
   #joc.obert { display:flex; }
   #joc h2 { margin:6px 0 2px; font:700 1.3rem Georgia, serif; color:var(--cobalt); text-align:center; }
   #joc p.ins { margin:0 0 10px; text-align:center; max-width:520px; }
@@ -90,9 +107,11 @@
 </header>
 <div id="proto" data-t="proto">Prototip per a la proposta al Museu de Ceràmica de Manises. Il·lustracions i textos provisionals.</div>
 <main>
-  <div id="mapwrap"><div id="map"><img src="mapa.svg" alt="" id="mapimg"></div></div>
+  <div id="mapwrap"><div id="map"><img src="mapa.svg" alt="" id="mapimg" draggable="false"><div id="jo"></div></div></div>
   <div id="opcions"><button id="o-base" aria-pressed="false">Base · 8</button><button id="o-ampl" aria-pressed="true">Ampliada · 15</button></div>
   <div id="zoom"><button id="z-mes" aria-label="Amplia el mapa">+</button><button id="z-menys" aria-label="Redueix el mapa">−</button></div>
+  <button id="b-jo" aria-pressed="false" aria-label="On soc?">📍</button>
+  <div id="avis" role="status"><span id="avis-t"></span><button class="btn" id="avis-b"></button><button class="x" id="avis-x" aria-label="Tanca">×</button></div>
   <div id="progres" aria-live="polite"></div>
   <div id="credits">© OpenStreetMap contributors (ODbL)</div>
 </main>
@@ -152,14 +171,16 @@ const T = {
         pista:"Pista", salta:"Veure la fitxa sense jugar", ix:"Tornar al mapa", restaura:"Restaura-la",
         progres:(a,b)=>`Restaurats: ${a} de ${b}`, prompte:"Pròximament", fet:"Restaurada! Gràcies per ajudar Manises.",
         foto:"Foto del museu<br>(pendent del permís)", aci:"Ací comença la ruta", tanca:"Tanca", veure:"Veure la fitxa",
-        font:"Font" },
+        font:"Font", jo:"On soc?", aprop:n=>`Estàs al costat de: ${n}`, fora:"Estàs fora del centre de Manises. El mapa et seguirà quan hi arribes.",
+        nopermis:"Sense permís d'ubicació. El mapa funciona igual.", nogps:"Aquest dispositiu no dona la ubicació. El mapa funciona igual." },
   es: { titol:"Manises, ciudad de cerámica", sub:"Restaura tu pueblo", pantalla:"Pantalla completa",
         proto:"Prototipo para la propuesta al Museu de Ceràmica de Manises. Ilustraciones y textos provisionales.",
         ins:"Toca dos piezas para cambiarlas de sitio hasta recomponer el jarrón de la portada.",
         pista:"Pista", salta:"Ver la ficha sin jugar", ix:"Volver al mapa", restaura:"Restáurala",
         progres:(a,b)=>`Restaurados: ${a} de ${b}`, prompte:"Próximamente", fet:"¡Restaurada! Gracias por ayudar a Manises.",
         foto:"Foto del museo<br>(pendiente del permiso)", aci:"Aquí empieza la ruta", tanca:"Cerrar", veure:"Ver la ficha",
-        font:"Fuente" }
+        font:"Fuente", jo:"¿Dónde estoy?", aprop:n=>`Estás junto a: ${n}`, fora:"Estás fuera del centro de Manises. El mapa te seguirá cuando llegues.",
+        nopermis:"Sin permiso de ubicación. El mapa funciona igual.", nogps:"Este dispositivo no da la ubicación. El mapa funciona igual." }
 };
 // Real points with coordinates (OpenStreetMap, Inventari GVA or the Catàleg de Proteccions de Manises).
 // base: true = in the 8-point option; the 15-point option shows all.
@@ -257,6 +278,12 @@ const PUNTS = [
            es:"En la calle principal del barrio antiguo hay portadas con querubines y cornisa de azulejos (número 66, 1923), pájaros y orquídeas art déco (75) y un egipcio dentro de un templete (83)." },
     font:"Catàleg de Proteccions C-2.54, C-2.39, C-2.40" }
 ];
+// Short names, shown with little zoom.
+const CURT = { museu:{ ca:"Museu", es:"Museu" }, "sant-joan":{ ca:"Sant Joan", es:"San Juan" }, "el-arte":{ ca:"El Arte", es:"El Arte" },
+  estacio:{ ca:"Estació", es:"Estación" }, valldecabres:{ ca:"Valldecabres", es:"Valldecabres" }, osma:{ ca:"Escola d'Osma", es:"Escuela d'Osma" },
+  filtres:{ ca:"Els Filtres", es:"Els Filtres" }, "portals-sant-joan":{ ca:"C. de Sant Joan", es:"C. Sant Joan" }, arcs:{ ca:"Els Arcs", es:"Els Arcs" },
+  capelleta:{ ca:"Capelleta", es:"Capilla" }, castell:{ ca:"Pl. del Castell", es:"Pl. del Castell" }, "sant-pasqual":{ ca:"Sant Pasqual, 4", es:"Sant Pasqual, 4" },
+  avinyo:{ ca:"Aviñó, 11", es:"Aviñó, 11" }, "portals-sagrari":{ ca:"C. del Sagrari", es:"C. del Sagrari" }, major:{ ca:"C. Major", es:"C. Mayor" } };
 let L = "ca";
 const estat = { restaurats: new Set() };
 const $ = s => document.querySelector(s);
@@ -269,6 +296,7 @@ function tradueix() {
     else e.textContent = T[L][k];
   });
   $("#tanca").setAttribute("aria-label", T[L].tanca);
+  $("#b-jo").setAttribute("aria-label", T[L].jo); $("#avis-x").setAttribute("aria-label", T[L].tanca);
   $("#b-ca").setAttribute("aria-pressed", L === "ca"); $("#b-es").setAttribute("aria-pressed", L === "es");
   pinta();
 }
@@ -283,11 +311,13 @@ function pinta() {
     b.className = "poi " + (p.tipus === "info" ? "info" : rest ? "restaurat" : p.tipus === "joc" ? "restaurable" : "") + (p.lbl ? " " + p.lbl : "") + (p.base ? "" : " amplia");
     b.style.left = ((p.lon - MAPA.lon0) / (MAPA.lon1 - MAPA.lon0) * 100) + "%";
     b.style.top = ((MAPA.lat1 - p.lat) / (MAPA.lat1 - MAPA.lat0) * 100) + "%";
-    b.innerHTML = `<div class="pin"><span>${p.ico}</span></div><div class="lbl">${p.nom[L]}</div>`;
+    b.dataset.id = p.id; b.dataset.pref = p.lbl || "";
+    b.innerHTML = `<div class="pin"><span>${p.ico}</span></div><div class="lbl"></div>`;
     b.setAttribute("aria-label", p.nom[L] + (p.tipus === "prompte" ? " · " + T[L].prompte : ""));
     b.onclick = () => obri(p);
     map.appendChild(b);
   }
+  rotols();
   const total = PUNTS.filter(p => p.tipus === "joc").length;
   $("#progres").textContent = T[L].progres(estat.restaurats.size, total);
 }
@@ -373,7 +403,7 @@ $("#j-ix").onclick = () => $("#joc").classList.remove("obert");
 let inactiu;
 function reinicia() { clearTimeout(inactiu); inactiu = setTimeout(() => {
   $("#joc").classList.remove("obert"); $("#fitxa").classList.remove("obert");
-  estat.restaurats.clear(); L = "ca"; ZOOM = 1; mida(); tradueix(); centra(); }, 120000); }
+  estat.restaurats.clear(); L = "ca"; ZOOM = 1; mida(); paraJo(); tancaAvis(); avisats.clear(); tradueix(); centra(); }, 120000); }
 ["pointerdown", "keydown"].forEach(e => addEventListener(e, reinicia, { passive: true }));
 
 function opcio(o) { OPCIO = o; $("#o-base").setAttribute("aria-pressed", o === "base"); $("#o-ampl").setAttribute("aria-pressed", o === "ampl"); pinta(); }
@@ -384,14 +414,152 @@ $("#b-es").onclick = () => { L = "es"; tradueix(); };
 $("#b-pc").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 addEventListener("keydown", e => { if (e.key === "Escape") { $("#fitxa").classList.remove("obert"); $("#joc").classList.remove("obert"); } });
 
+// ---------- zoom and pan: buttons, pinch with two fingers, drag with one finger or the mouse, mouse wheel ----------
 let ZOOM = 1;
+const ZMIN = .6, ZMAX = 4;
 function mida() { $("#map").style.width = Math.round(Math.max(900, innerWidth) * ZOOM) + "px"; }
-function zoom(f) { const w = $("#mapwrap"), cx = (w.scrollLeft + w.clientWidth / 2) / $("#map").offsetWidth, cy = (w.scrollTop + w.clientHeight / 2) / $("#map").offsetHeight;
-  ZOOM = Math.min(2.6, Math.max(.8, ZOOM * f)); mida(); w.scrollLeft = cx * $("#map").offsetWidth - w.clientWidth / 2; w.scrollTop = cy * $("#map").offsetHeight - w.clientHeight / 2; }
-addEventListener("resize", () => { mida(); centra(); });
+// Zoom to z keeping the map point under (px, py) (relative to #mapwrap) in place; by default the centre.
+function zoomA(z, px, py) {
+  const w = $("#mapwrap"), m = $("#map");
+  if (px === undefined) { px = w.clientWidth / 2; py = w.clientHeight / 2; }
+  const fx = (w.scrollLeft + px) / m.offsetWidth, fy = (w.scrollTop + py) / m.offsetHeight;
+  ZOOM = Math.min(ZMAX, Math.max(ZMIN, z)); mida();
+  w.scrollLeft = fx * m.offsetWidth - px; w.scrollTop = fy * m.offsetHeight - py;
+  rotolsAviat();
+}
+function zoom(f) { zoomA(ZOOM * f); }
+(() => {
+  const w = $("#mapwrap"), punts = new Map();
+  let pinca = null, mogut = false;
+  const rel = e => { const r = w.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  w.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    punts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (punts.size === 1) mogut = false;
+    if (punts.size === 2) { const [a, b] = [...punts.values()];
+      pinca = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ZOOM }; }
+  });
+  w.addEventListener("pointermove", e => {
+    const ant = punts.get(e.pointerId); if (!ant) return;
+    const nou = { x: e.clientX, y: e.clientY }; punts.set(e.pointerId, nou);
+    if (punts.size >= 2 && pinca) {
+      const [a, b] = [...punts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      const r = w.getBoundingClientRect();
+      zoomA(pinca.z * d / pinca.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+      // two-finger drag also moves the map
+      w.scrollLeft -= (nou.x - ant.x) / 2; w.scrollTop -= (nou.y - ant.y) / 2;
+      mogut = true;
+    } else if (punts.size === 1) {
+      const dx = nou.x - ant.x, dy = nou.y - ant.y;
+      w.scrollLeft -= dx; w.scrollTop -= dy;
+      punts.get(e.pointerId).moure = (ant.moure || 0) + Math.abs(dx) + Math.abs(dy);
+      if (punts.get(e.pointerId).moure > 8) { mogut = true; w.classList.add("arrossega"); }
+    }
+  });
+  const fi = e => { punts.delete(e.pointerId); if (punts.size < 2) pinca = null;
+    if (!punts.size) w.classList.remove("arrossega"); };
+  ["pointerup", "pointercancel", "pointerleave"].forEach(t => w.addEventListener(t, fi));
+  // a drag or pinch is not a tap on a point
+  w.addEventListener("click", e => { if (mogut) { e.stopPropagation(); e.preventDefault(); mogut = false; } }, true);
+  w.addEventListener("wheel", e => { e.preventDefault(); const [x, y] = rel(e);
+    zoomA(ZOOM * Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0015)), x, y); }, { passive: false });
+  // keyboard: + and - zoom, arrows move (the points remain reachable with Tab)
+  addEventListener("keydown", e => { if ($("#joc").classList.contains("obert")) return;
+    if (e.key === "+" || e.key === "=") zoom(1.3); else if (e.key === "-") zoom(1 / 1.3); });
+})();
+
+// ---------- labels: size and length depend on the zoom; if two overlap, one moves or hides ----------
+let rotolsPendent = 0;
+function rotolsAviat() { if (!rotolsPendent) rotolsPendent = requestAnimationFrame(() => { rotolsPendent = 0; rotols(); }); }
+function rotols() {
+  const m = $("#map");
+  m.style.setProperty("--lf", (Math.min(1.05, Math.max(.75, .62 + .28 * ZOOM))).toFixed(2) + "rem");
+  m.classList.toggle("icones", ZOOM < .85);
+  if (ZOOM < .85) return;
+  const llarg = ZOOM >= 1.5;
+  const pois = [...m.querySelectorAll(".poi")];
+  // priority: museum, the playable point, the 8 base points, the rest
+  const prio = b => b.classList.contains("info") ? 0 : (b.classList.contains("restaurable") || b.classList.contains("restaurat")) ? 1 : b.classList.contains("amplia") ? 3 : 2;
+  pois.sort((a, b) => prio(a) - prio(b));
+  // the pin is a rotated square: its box is larger than what you see, so shrink it
+  const ocupat = pois.map(b => { const r = b.querySelector(".pin").getBoundingClientRect(), k = r.width * .16;
+    return { left: r.left + k, right: r.right - k, top: r.top + k, bottom: r.bottom - k, de: b }; });
+  const xoca = (r, b) => ocupat.some(o => o.de !== b && r.left < o.right - 2 && r.right > o.left + 2 && r.top < o.bottom - 2 && r.bottom > o.top + 2);
+  for (const b of pois) {
+    const l = b.querySelector(".lbl"), p = PUNTS.find(q => q.id === b.dataset.id);
+    l.textContent = llarg ? p.nom[L] : CURT[p.id][L];
+    l.classList.remove("amaga");
+    const pref = b.dataset.pref, opcions = [pref, "", "amunt", "dreta", "esq"].filter((v, i, a) => a.indexOf(v) === i);
+    let posat = false;
+    for (const o of opcions) {
+      b.classList.remove("amunt", "dreta", "esq"); if (o) b.classList.add(o);
+      const r = l.getBoundingClientRect();
+      if (!xoca(r, b)) { ocupat.push(r); posat = true; break; }
+    }
+    if (!posat) { b.classList.remove("amunt", "dreta", "esq"); if (pref) b.classList.add(pref); l.classList.add("amaga"); }
+  }
+}
+
+// ---------- my location: blue dot, updated while walking; notice near a point. Nothing leaves the device ----------
+// Uses the browser's geolocation only on the device; there is no server, no log and nothing is sent anywhere.
+// Kiosk mode (?quiosc) hides the button.
+const QUIOSC = new URLSearchParams(location.search).has("quiosc");
+if (QUIOSC) document.body.classList.add("quiosc");
+let vigila = null, jo = null, primer = true;
+const avisats = new Set();
+function metres(a, b, c, d) { const R = 6371000, r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.hypot(x, y) * R; }
+function pxPerMetre() { return $("#map").offsetWidth / metres(MAPA.lat1, MAPA.lon0, MAPA.lat1, MAPA.lon1); }
+function avis(text, boto, accio) {
+  $("#avis-t").textContent = text;
+  const b = $("#avis-b"); b.style.display = boto ? "" : "none"; b.textContent = boto || ""; b.onclick = () => { tancaAvis(); accio(); };
+  $("#avis").classList.add("obert");
+}
+function tancaAvis() { $("#avis").classList.remove("obert"); }
+$("#avis-x").onclick = tancaAvis;
+function posaJo() {
+  const d = $("#jo");
+  if (!jo) { d.style.display = "none"; return; }
+  const dins = jo.lat > MAPA.lat0 && jo.lat < MAPA.lat1 && jo.lon > MAPA.lon0 && jo.lon < MAPA.lon1;
+  d.style.display = dins ? "block" : "none";
+  d.style.left = ((jo.lon - MAPA.lon0) / (MAPA.lon1 - MAPA.lon0) * 100) + "%";
+  d.style.top = ((MAPA.lat1 - jo.lat) / (MAPA.lat1 - MAPA.lat0) * 100) + "%";
+  d.style.setProperty("--prec", Math.max(20, Math.min(400, 2 * jo.prec * pxPerMetre())) + "px");
+  return dins;
+}
+function centraJo() { const w = $("#mapwrap"), d = $("#jo");
+  w.scrollTo({ left: d.offsetLeft - w.clientWidth / 2, top: d.offsetTop - w.clientHeight / 2, behavior: "smooth" }); }
+function novaPosicio(pos) {
+  jo = { lat: pos.coords.latitude, lon: pos.coords.longitude, prec: pos.coords.accuracy || 30 };
+  const dins = posaJo();
+  // centre on the first fix inside the map; if outside, say so once and centre when arriving
+  if (primer) { if (dins) { primer = false; centraJo(); } else if (primer !== "fora") { primer = "fora"; avis(T[L].fora); } }
+  // near a point: within 35 m (and the fix is good enough); it can warn again after going 80 m away
+  for (const p of PUNTS) {
+    if (OPCIO === "base" && !p.base) continue;
+    const d = metres(jo.lat, jo.lon, p.lat, p.lon);
+    if (d > 80) avisats.delete(p.id);
+    else if (d < 35 && jo.prec < 60 && !avisats.has(p.id)) {
+      avisats.add(p.id);
+      avis(T[L].aprop(p.nom[L]), T[L].veure, () => obri(p));
+      if (navigator.vibrate) navigator.vibrate(150);
+    }
+  }
+}
+function paraJo() { if (vigila !== null) navigator.geolocation.clearWatch(vigila); vigila = null; jo = null; posaJo();
+  $("#b-jo").setAttribute("aria-pressed", "false"); }
+$("#b-jo").onclick = () => {
+  if (vigila !== null) { if (jo && posaJo()) centraJo(); else paraJo(); return; }
+  if (!navigator.geolocation) { avis(T[L].nogps); return; }
+  primer = true; $("#b-jo").setAttribute("aria-pressed", "true");
+  vigila = navigator.geolocation.watchPosition(novaPosicio, err => {
+    paraJo(); avis(err.code === 1 ? T[L].nopermis : T[L].nogps);
+  }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+};
+
+addEventListener("resize", () => { mida(); centra(); rotolsAviat(); });
 function centra() { const w = $("#mapwrap"), m = $("#map");
   w.scrollLeft = m.offsetWidth * .5 - w.clientWidth / 2; w.scrollTop = m.offsetHeight * .44 - w.clientHeight / 2; }
-mida(); $("#mapimg").onload = centra;
+mida(); centra(); $("#mapimg").onload = () => { centra(); rotols(); };
 tradueix(); reinicia();
 </script>
 </body>
