@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Manises, ciutat de ceràmica · prototip</title>
+<!-- Prototype for the Museu de Ceràmica de Manises proposal (5 dec 2026, XosoMedia Lab).
+     Static page, no server, no cookies, no external requests. Base map: OpenStreetMap contributors (ODbL). -->
+<style>
+  :root { --crema:#FBF8F1; --paper:#F1E9D8; --cobalt:#1F4A8C; --or:#B8862B; --tinta:#2A2A33; --gris:#8A8478; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--crema); color:var(--tinta);
+               font:17px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  button { font:inherit; cursor:pointer; }
+  header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--cobalt); color:#fff; }
+  header h1 { margin:0; font:700 1.15rem/1.2 Georgia, serif; flex:1; }
+  header small { display:block; font:400 .8rem system-ui, sans-serif; opacity:.85; }
+  .pill { border:1px solid rgba(255,255,255,.6); background:transparent; color:#fff; border-radius:99px; padding:6px 12px; }
+  .pill[aria-pressed="true"] { background:#fff; color:var(--cobalt); }
+  #proto { background:#E8C45C; color:#3a2c00; font-size:.8rem; text-align:center; padding:4px 8px; }
+  main { position:relative; height:calc(100% - 92px); overflow:hidden; }
+  #mapwrap { position:absolute; inset:0; overflow:auto; touch-action:pan-x pan-y; }
+  #map { position:relative; width:1600px; max-width:none; }
+  #map img { display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; }
+  .poi { position:absolute; transform:translate(-50%,-100%); border:0; background:none; padding:0; }
+  .poi .pin { width:56px; height:56px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
+              display:grid; place-items:center; background:var(--gris); border:4px solid #fff;
+              box-shadow:0 3px 8px rgba(0,0,0,.3); }
+  .poi .pin span { transform:rotate(45deg); font-size:24px; filter:grayscale(1); }
+  .poi.restaurat .pin { background:var(--or); }
+  .poi.restaurat .pin span, .poi.info .pin span { filter:none; }
+  .poi.info .pin { background:var(--cobalt); }
+  .poi .lbl { position:absolute; left:50%; top:62px; transform:translateX(-50%); white-space:nowrap;
+              background:rgba(255,253,248,.95); border-radius:8px; padding:2px 8px; font-weight:600; font-size:.9rem;
+              box-shadow:0 1px 3px rgba(0,0,0,.2); }
+  .poi:focus-visible .pin { outline:4px solid #E8C45C; }
+  .poi.restaurable .pin { animation:latix 1.6s ease-in-out infinite; }
+  @keyframes latix { 50% { box-shadow:0 0 0 10px rgba(232,196,92,.55); } }
+  #progres { position:absolute; left:12px; bottom:12px; background:rgba(255,253,248,.95); border-radius:12px;
+             padding:8px 14px; box-shadow:0 2px 6px rgba(0,0,0,.2); font-weight:600; }
+  #credits { position:absolute; right:8px; bottom:6px; font-size:.7rem; color:#555; background:rgba(255,253,248,.85); padding:1px 6px; border-radius:6px; }
+  /* sheet */
+  #fitxa { position:fixed; inset:auto 0 0 0; max-height:88%; overflow:auto; background:#fff; border-radius:18px 18px 0 0;
+           box-shadow:0 -6px 24px rgba(0,0,0,.25); padding:18px 20px 24px; transform:translateY(105%); transition:transform .3s; }
+  #fitxa.obert { transform:none; }
+  @media (min-width:900px) { #fitxa { inset:70px 16px 16px auto; width:470px; max-height:none; border-radius:18px; transform:translateX(110%); }
+                             #fitxa.obert { transform:none; } }
+  #fitxa h2 { margin:0 40px 4px 0; font:700 1.35rem/1.2 Georgia, serif; color:var(--cobalt); }
+  #fitxa .meta { color:var(--gris); font-size:.85rem; margin-bottom:10px; }
+  #tanca { position:absolute; right:12px; top:12px; width:40px; height:40px; border-radius:50%; border:0; background:#eee; font-size:22px; }
+  .foto { aspect-ratio:4/3; border-radius:12px; display:grid; place-items:center; text-align:center; padding:12px;
+          background:repeating-linear-gradient(45deg,#f4efe4 0 12px,#ece5d6 12px 24px); color:#6b6455; font-size:.85rem; margin:10px 0; }
+  .font { font-size:.75rem; color:var(--gris); }
+  .btn { display:inline-block; border:0; border-radius:12px; padding:12px 18px; background:var(--cobalt); color:#fff; font-weight:600; margin:6px 6px 0 0; }
+  .btn.sec { background:#fff; color:var(--cobalt); border:2px solid var(--cobalt); }
+  /* game */
+  #joc { position:fixed; inset:0; background:var(--paper); display:none; flex-direction:column; align-items:center; padding:14px; overflow:auto; }
+  #joc.obert { display:flex; }
+  #joc h2 { margin:6px 0 2px; font:700 1.3rem Georgia, serif; color:var(--cobalt); text-align:center; }
+  #joc p.ins { margin:0 0 10px; text-align:center; max-width:520px; }
+  #facana { width:min(92vw, 520px); }
+  #taulell { margin-top:12px !important; display:grid; grid-template-columns:repeat(3,1fr); gap:3px; width:min(72vw, 330px); margin:0 auto;
+             background:#d9cbb0; padding:3px; border-radius:6px; }
+  .peca { aspect-ratio:1; border:0; padding:0; background:#fff; position:relative; overflow:hidden; border-radius:2px; }
+  .peca svg { position:absolute; width:300%; height:300%; }
+  .peca.sel { outline:4px solid #E8C45C; outline-offset:-4px; z-index:1; }
+  .peca.be::after { content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 2px rgba(184,134,43,.5); }
+  #joc .peus { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:12px; }
+  #fet { font-weight:700; color:#2f6b2f; min-height:1.5em; margin-top:8px; text-align:center; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t="titol">Manises, ciutat de ceràmica<small data-t="sub">Restaura el teu poble</small></h1>
+  <button class="pill" id="b-ca" aria-pressed="true">VAL</button>
+  <button class="pill" id="b-es" aria-pressed="false">CAS</button>
+  <button class="pill" id="b-pc" data-t="pantalla">Pantalla completa</button>
+</header>
+<div id="proto" data-t="proto">Prototip per a la proposta al Museu de Ceràmica de Manises. Il·lustracions i textos provisionals.</div>
+<main>
+  <div id="mapwrap"><div id="map"><img src="mapa.svg" alt="" id="mapimg"></div></div>
+  <div id="progres" aria-live="polite"></div>
+  <div id="credits">© OpenStreetMap contributors (ODbL)</div>
+</main>
+
+<section id="fitxa" role="dialog" aria-modal="false" aria-labelledby="f-nom">
+  <button id="tanca" aria-label="Tanca">×</button>
+  <h2 id="f-nom"></h2>
+  <div class="meta" id="f-meta"></div>
+  <div id="f-cos"></div>
+</section>
+
+<section id="joc" role="dialog" aria-modal="true" aria-labelledby="j-nom">
+  <h2 id="j-nom"></h2>
+  <p class="ins" data-t="ins">Toca dues peces per a canviar-les de lloc fins a recompondre el gerro de la portada.</p>
+  <svg id="facana" viewBox="0 0 520 300" aria-hidden="true"></svg>
+  <div id="taulell" role="grid"></div>
+  <div id="fet" aria-live="polite"></div>
+  <div class="peus">
+    <button class="btn sec" id="j-pista" data-t="pista">Pista</button>
+    <button class="btn sec" id="j-salta" data-t="salta">Veure la fitxa sense jugar</button>
+    <button class="btn sec" id="j-ix" data-t="ix">Tornar al mapa</button>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="reflex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9963A"/><stop offset=".5" stop-color="#E9C46F"/><stop offset="1" stop-color="#9C6A22"/>
+    </linearGradient>
+    <!-- 3x3 panel: the "Alhambra-type" winged vase that the Valldecabres gate carries in relief under its ogee arch
+         (own drawing, in Manises lustreware colours; not a museum piece) -->
+    <symbol id="panell" viewBox="0 0 300 300">
+      <rect width="300" height="300" fill="#FBF6EA"/>
+      <rect x="6" y="6" width="288" height="288" fill="none" stroke="#1F4A8C" stroke-width="8"/>
+      <rect x="18" y="18" width="264" height="264" fill="none" stroke="url(#reflex)" stroke-width="4"/>
+      <g fill="#1F4A8C"><circle cx="34" cy="34" r="8"/><circle cx="266" cy="34" r="8"/><circle cx="34" cy="266" r="8"/><circle cx="266" cy="266" r="8"/></g>
+      <!-- wing handles -->
+      <path d="M118 112 C 70 100, 52 140, 66 186 L 82 176 L 74 160 L 90 156 L 84 138 L 102 136 Z" fill="#1F4A8C"/>
+      <path d="M182 112 C 230 100, 248 140, 234 186 L 218 176 L 226 160 L 210 156 L 216 138 L 198 136 Z" fill="#1F4A8C"/>
+      <!-- body, neck, foot -->
+      <path d="M128 52 H172 L166 84 C 214 108, 218 196, 176 236 L 182 258 H118 L124 236 C 82 196, 86 108, 134 84 Z" fill="url(#reflex)" stroke="#1F4A8C" stroke-width="5"/>
+      <path d="M126 70 H174" stroke="#1F4A8C" stroke-width="5"/>
+      <path d="M104 150 H196 M106 190 H194" stroke="#1F4A8C" stroke-width="5"/>
+      <g fill="#1F4A8C"><circle cx="128" cy="170" r="6"/><circle cx="150" cy="170" r="6"/><circle cx="172" cy="170" r="6"/>
+        <path d="M150 104 l12 20 -12 20 -12 -20z"/><path d="M120 214 h60 l-6 10 h-48z"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+"use strict";
+// ---------- texts ----------
+const T = {
+  ca: { titol:"Manises, ciutat de ceràmica", sub:"Restaura el teu poble", pantalla:"Pantalla completa",
+        proto:"Prototip per a la proposta al Museu de Ceràmica de Manises. Il·lustracions i textos provisionals.",
+        ins:"Toca dues peces per a canviar-les de lloc fins a recompondre el gerro de la portada.",
+        pista:"Pista", salta:"Veure la fitxa sense jugar", ix:"Tornar al mapa", restaura:"Restaura-la",
+        progres:(a,b)=>`Restaurats: ${a} de ${b}`, prompte:"Pròximament", fet:"Restaurada! Gràcies per ajudar Manises.",
+        foto:"Foto del museu<br>(pendent del permís)", aci:"Ací comença la ruta", tanca:"Tanca", veure:"Veure la fitxa",
+        font:"Font" },
+  es: { titol:"Manises, ciudad de cerámica", sub:"Restaura tu pueblo", pantalla:"Pantalla completa",
+        proto:"Prototipo para la propuesta al Museu de Ceràmica de Manises. Ilustraciones y textos provisionales.",
+        ins:"Toca dos piezas para cambiarlas de sitio hasta recomponer el jarrón de la portada.",
+        pista:"Pista", salta:"Ver la ficha sin jugar", ix:"Volver al mapa", restaura:"Restáurala",
+        progres:(a,b)=>`Restaurados: ${a} de ${b}`, prompte:"Próximamente", fet:"¡Restaurada! Gracias por ayudar a Manises.",
+        foto:"Foto del museo<br>(pendiente del permiso)", aci:"Aquí empieza la ruta", tanca:"Cerrar", veure:"Ver la ficha",
+        font:"Fuente" }
+};
+// x,y in % of the base map (computed from OpenStreetMap coordinates by osm_a_svg.py)
+const PUNTS = [
+  { id:"museu", tipus:"info", ico:"🏺", x:66.82, y:32.12,
+    nom:{ ca:"Museu de Ceràmica de Manises", es:"Museu de Ceràmica de Manises" },
+    meta:{ ca:"Carrer del Sagrari, 22 · Museu municipal des de 1967", es:"Calle del Sagrari, 22 · Museo municipal desde 1967" },
+    text:{ ca:"Ocupa una casa senyorial de finals del segle XVIII. A la façana llueix un retaule ceràmic de la Santíssima Trinitat del segle XVIII i una portada gòtica que procedeix del palau de Mossèn Sorell. Dins guarda més de 5.000 peces, la gran majoria fetes a Manises, des del reflex metàl·lic medieval fins a la ceràmica d'avui.",
+           es:"Ocupa una casa señorial de finales del siglo XVIII. En la fachada luce un retablo cerámico de la Santísima Trinidad del siglo XVIII y una portada gótica procedente del palacio de Mossèn Sorell. Dentro guarda más de 5.000 piezas, la gran mayoría hechas en Manises, desde el reflejo metálico medieval hasta la cerámica de hoy." },
+    font:"comunitatvalenciana.com (fitxa del museu); Inventari General del Patrimoni Cultural Valencià, BRL 16764; text pendent de revisió del museu" },
+  { id:"sant-joan", tipus:"prompte", ico:"⛪", x:56.18, y:37.01,
+    nom:{ ca:"Església de Sant Joan Baptista", es:"Iglesia de San Juan Bautista" },
+    meta:{ ca:"Plaça de l'Església · 1734-1751 · Bé de Rellevància Local", es:"Plaza de la Iglesia · 1734-1751 · Bien de Relevancia Local" },
+    text:{ ca:"La seua cúpula està coberta de teules de reflex metàl·lic daurat, un senyal de Manises que es veu des de lluny. Dins conserva el sòcol de taulells original, un viacrucis de taulells de Francisco Dasí i un Sant Sopar d'Arturo Almar (1922). Es va reconstruir després de l'incendi de 1936.",
+           es:"Su cúpula está cubierta de tejas de reflejo metálico dorado, una seña de Manises que se ve desde lejos. Dentro conserva el zócalo de azulejos original, un vía crucis de azulejos de Francisco Dasí y una Santa Cena de Arturo Almar (1922). Se reconstruyó tras el incendio de 1936." },
+    font:"comunitatvalenciana.com; Inventari General del Patrimoni Cultural Valencià, BRL 3793" },
+  { id:"valldecabres", tipus:"joc", ico:"🏭", x:31.36, y:55.23,
+    nom:{ ca:"Portada de la fàbrica Valldecabres", es:"Portada de la fábrica Valldecabres" },
+    meta:{ ca:"Carrer de García Lorca, al costat de l'estació · 1900-1910", es:"Calle García Lorca, junto a la estación · 1900-1910" },
+    text:{ ca:"És la façana que queda de l'antiga fàbrica de ceràmica de Francisco Valldecabres. La portada és neogòtica, inspirada en la Llotja de València, i davall de l'arc conopial porta en relleu un gerro tipus Alhambra, l'emblema de la pisa de reflex metàl·lic que hi feien. L'Ajuntament la va rehabilitar el 2011.",
+           es:"Es la fachada que queda de la antigua fábrica de cerámica de Francisco Valldecabres. La portada es neogótica, inspirada en la Lonja de Valencia, y bajo el arco conopial lleva en relieve un jarrón tipo Alhambra, el emblema de la loza de reflejo metálico que allí se hacía. El Ayuntamiento la rehabilitó en 2011." },
+    font:"elperiodic.com (27/04/2011); Turisme Manises, mapa «Ruta de la Ceràmica»; OpenStreetMap" },
+  { id:"arquets", tipus:"prompte", ico:"🌉", x:64.00, y:89.91,
+    nom:{ ca:"Els Arcs (aqüeducte)", es:"Els Arcs (acueducto)" },
+    meta:{ ca:"Barranc del Salt de l'Aigua · Bé d'Interés Cultural (2006)", es:"Barranco del Salt de l'Aigua · Bien de Interés Cultural (2006)" },
+    text:{ ca:"Vint-i-huit arcs porten l'aigua de la Séquia de Quart per damunt del barranc. Durant segles es va pensar que era romà, però els estudis recents el situen en època islàmica; ja apareix citat el 1273.",
+           es:"Veintiocho arcos llevan el agua de la Acequia de Quart por encima del barranco. Durante siglos se creyó romano, pero los estudios recientes lo sitúan en época islámica; ya aparece citado en 1273." },
+    font:"comunitatvalenciana.com; Inventari, BIC 1066; Decret 55/2006 (BOE 9/6/2006)" }
+];
+let L = "ca";
+const estat = { restaurats: new Set() };
+const $ = s => document.querySelector(s);
+
+function tradueix() {
+  document.documentElement.lang = L;
+  document.querySelectorAll("[data-t]").forEach(e => {
+    const k = e.dataset.t;
+    if (k === "titol") e.firstChild.nodeValue = T[L].titol;
+    else e.textContent = T[L][k];
+  });
+  $("#tanca").setAttribute("aria-label", T[L].tanca);
+  $("#b-ca").setAttribute("aria-pressed", L === "ca"); $("#b-es").setAttribute("aria-pressed", L === "es");
+  pinta();
+}
+
+function pinta() {
+  const map = $("#map");
+  map.querySelectorAll(".poi").forEach(p => p.remove());
+  for (const p of PUNTS) {
+    const b = document.createElement("button");
+    const rest = estat.restaurats.has(p.id);
+    b.className = "poi " + (p.tipus === "info" ? "info" : rest ? "restaurat" : p.tipus === "joc" ? "restaurable" : "");
+    b.style.left = p.x + "%"; b.style.top = p.y + "%";
+    b.innerHTML = `<div class="pin"><span>${p.ico}</span></div><div class="lbl">${p.nom[L]}</div>`;
+    b.setAttribute("aria-label", p.nom[L] + (p.tipus === "prompte" ? " · " + T[L].prompte : ""));
+    b.onclick = () => obri(p);
+    map.appendChild(b);
+  }
+  const total = PUNTS.filter(p => p.tipus === "joc").length;
+  $("#progres").textContent = T[L].progres(estat.restaurats.size, total);
+}
+
+function obri(p) {
+  $("#f-nom").textContent = p.nom[L];
+  $("#f-meta").textContent = p.meta[L] + (p.tipus === "prompte" ? " · " + T[L].prompte : "") + (p.tipus === "info" ? " · " + T[L].aci : "");
+  const rest = estat.restaurats.has(p.id);
+  let h = "";
+  if (p.tipus === "joc" && !rest) h += `<button class="btn" id="f-joc">${T[L].restaura}</button>`;
+  if (p.tipus === "joc") h += `<svg viewBox="0 0 520 300" style="width:100%;margin-top:10px" aria-hidden="true">${facanaSVG(rest ? 1 : 0)}</svg>`;
+  h += `<p>${p.text[L]}</p><div class="foto">${T[L].foto}</div><p class="font">${T[L].font}: ${p.font}</p>`;
+  $("#f-cos").innerHTML = h;
+  const bj = $("#f-joc"); if (bj) bj.onclick = () => joc(p);
+  $("#fitxa").classList.add("obert"); $("#tanca").focus();
+}
+$("#tanca").onclick = () => $("#fitxa").classList.remove("obert");
+
+// ---------- facade: provisional illustration from the written description (neo-Gothic gate inspired by the Llotja,
+// ogee arch with an "Alhambra-type" vase in relief). To be redrawn from our own photo taken from the street.
+function facanaSVG(restaurat) {
+  const pedra = restaurat ? "#E9DCC2" : "#BDB6AA", ombra = restaurat ? "#C9B48E" : "#A39C90",
+        mur = restaurat ? "#D8B48A" : "#B7AFA3", porta = restaurat ? "#5B3E2B" : "#77716A";
+  let s = `<rect x="0" y="30" width="520" height="270" fill="${mur}"/>`;
+  for (let y = 38; y < 300; y += 16) for (let x = (y / 16) % 2 ? -20 : 0; x < 520; x += 40)
+    s += `<rect x="${x + 2}" y="${y}" width="36" height="13" rx="2" fill="${ombra}" opacity=".35"/>`;
+  // jambs and pinnacles
+  s += `<rect x="120" y="96" width="34" height="204" fill="${pedra}" stroke="${ombra}" stroke-width="2"/>`;
+  s += `<rect x="366" y="96" width="34" height="204" fill="${pedra}" stroke="${ombra}" stroke-width="2"/>`;
+  s += `<path d="M118 96 l19 -60 19 60z M364 96 l19 -60 19 60z" fill="${pedra}" stroke="${ombra}" stroke-width="2"/>`;
+  // ogee (conopial) arch, door and tympanum
+  s += `<path d="M154 300 V170 C 154 130, 230 132, 260 70 C 290 132, 366 130, 366 170 V300Z" fill="${pedra}" stroke="${ombra}" stroke-width="3"/>`;
+  s += `<path d="M172 300 V178 H348 V300Z" fill="${porta}"/>`;
+  s += `<path d="M172 172 C 172 146, 236 144, 260 100 C 284 144, 348 146, 348 172Z" fill="${restaurat ? "#F4EAD3" : "#cfc8bc"}" stroke="${ombra}" stroke-width="2"/>`;
+  s += `<path d="M260 70 v-22 M252 56 h16" stroke="${ombra}" stroke-width="4"/>`;
+  s += restaurat ? `<use href="#panell" x="226" y="112" width="68" height="68"/>`
+                 : `<rect x="226" y="112" width="68" height="58" fill="none" stroke="#8f887d" stroke-dasharray="5 4"/>`;
+  s += `<text x="260" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#6b6455">Il·lustració provisional</text>`;
+  return s;
+}
+
+// ---------- mini-game: swap tiles of a 3x3 panel (taps only, no dragging) ----------
+let ordre = [], sel = -1, actual = null;
+function joc(p) {
+  actual = p; $("#fitxa").classList.remove("obert");
+  $("#j-nom").textContent = p.nom[L];
+  $("#facana").innerHTML = facanaSVG(0);
+  do { ordre = [...Array(9).keys()].sort(() => Math.random() - .5); } while (ordre.filter((v, i) => v === i).length > 2);
+  sel = -1; $("#fet").textContent = ""; dibuixaTaulell();
+  $("#joc").classList.add("obert"); $("#taulell .peca").focus();
+}
+function dibuixaTaulell() {
+  const t = $("#taulell"); t.innerHTML = "";
+  ordre.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.className = "peca" + (v === i ? " be" : "") + (i === sel ? " sel" : "");
+    b.setAttribute("aria-label", `Peça ${i + 1}` + (v === i ? ", al seu lloc" : ""));
+    b.innerHTML = `<svg viewBox="0 0 300 300" style="left:${-(v % 3) * 100}%;top:${-Math.floor(v / 3) * 100}%"><use href="#panell"/></svg>`;
+    b.onclick = () => toca(i);
+    t.appendChild(b);
+  });
+}
+function toca(i) {
+  if (sel < 0) { sel = i; }
+  else if (sel === i) { sel = -1; }
+  else { [ordre[sel], ordre[i]] = [ordre[i], ordre[sel]]; sel = -1; }
+  dibuixaTaulell();
+  if (ordre.every((v, k) => v === k)) acaba();
+  else $("#taulell .peca:nth-child(" + (i + 1) + ")").focus();
+}
+$("#j-pista").onclick = () => { const k = ordre.findIndex((v, i) => v !== i); if (k < 0) return;
+  const j = ordre.indexOf(k); [ordre[k], ordre[j]] = [ordre[j], ordre[k]]; sel = -1; dibuixaTaulell(); if (ordre.every((v, i) => v === i)) acaba(); };
+function acaba() {
+  estat.restaurats.add(actual.id);
+  $("#facana").innerHTML = facanaSVG(1);
+  $("#fet").textContent = T[L].fet;
+  setTimeout(() => { $("#joc").classList.remove("obert"); pinta(); obri(actual); }, 1800);
+}
+$("#j-salta").onclick = () => { $("#joc").classList.remove("obert"); obri(actual); };
+$("#j-ix").onclick = () => $("#joc").classList.remove("obert");
+
+// ---------- kiosk: back to the start after 2 minutes without use ----------
+let inactiu;
+function reinicia() { clearTimeout(inactiu); inactiu = setTimeout(() => {
+  $("#joc").classList.remove("obert"); $("#fitxa").classList.remove("obert");
+  estat.restaurats.clear(); L = "ca"; tradueix(); centra(); }, 120000); }
+["pointerdown", "keydown"].forEach(e => addEventListener(e, reinicia, { passive: true }));
+
+$("#b-ca").onclick = () => { L = "ca"; tradueix(); };
+$("#b-es").onclick = () => { L = "es"; tradueix(); };
+$("#b-pc").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+addEventListener("keydown", e => { if (e.key === "Escape") { $("#fitxa").classList.remove("obert"); $("#joc").classList.remove("obert"); } });
+
+function mida() { $("#map").style.width = Math.round(Math.max(1100, Math.min(2000, innerWidth * 1.4))) + "px"; }
+addEventListener("resize", () => { mida(); centra(); });
+function centra() { const w = $("#mapwrap"), m = $("#map");
+  w.scrollLeft = m.offsetWidth * .5 - w.clientWidth / 2; w.scrollTop = m.offsetHeight * .55 - w.clientHeight / 2; }
+mida(); $("#mapimg").onload = centra;
+tradueix(); reinicia();
+</script>
+</body>
+</html>
