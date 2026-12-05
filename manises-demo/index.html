@@ -63,8 +63,58 @@
   #avis .btn { margin:0; padding:8px 12px; white-space:nowrap; }
   #avis .x { border:0; background:none; font-size:22px; color:var(--gris); padding:0 4px; }
   body.quiosc #b-jo { display:none; }
-  #progres { position:absolute; left:12px; bottom:12px; background:rgba(255,253,248,.95); border-radius:12px;
-             padding:8px 14px; box-shadow:0 2px 6px rgba(0,0,0,.2); font-weight:600; }
+  #progres { position:absolute; left:12px; bottom:12px; background:rgba(255,253,248,.95); border-radius:12px; border:2px solid var(--cobalt);
+             color:var(--cobalt); padding:8px 14px; box-shadow:0 2px 6px rgba(0,0,0,.2); font-weight:700; }
+  /* before / after slider */
+  .compara { position:relative; margin-top:10px; border-radius:10px; overflow:hidden; cursor:ew-resize; touch-action:pan-y; user-select:none; }
+  .compara svg { display:block; width:100%; }
+  .compara svg.ara { position:absolute; inset:0; height:100%; clip-path:inset(0 0 0 var(--x, 50%)); }
+  .compara .linia { position:absolute; top:0; bottom:0; left:var(--x, 50%); width:3px; background:#fff; transform:translateX(-50%);
+                    box-shadow:0 0 4px rgba(0,0,0,.5); pointer-events:none; }
+  .compara .linia::after { content:"⇆"; position:absolute; top:50%; left:50%; width:38px; height:38px; transform:translate(-50%,-50%);
+                           border-radius:50%; background:#fff; color:var(--cobalt); font-weight:700; display:grid; place-items:center; box-shadow:0 1px 4px rgba(0,0,0,.4); }
+  .compara input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; pointer-events:none; }
+  .compara:focus-within { outline:4px solid #E8C45C; }
+  .compara .et { position:absolute; bottom:6px; background:rgba(0,0,0,.6); color:#fff; font-size:.75rem; padding:1px 8px; border-radius:6px; pointer-events:none; }
+  .compara .et.e { left:6px; } .compara .et.d { right:6px; }
+  .llisca { font-size:.8rem; color:var(--gris); text-align:center; margin:4px 0 0; }
+  /* passport and postcard */
+  .capa { position:fixed; inset:0; z-index:30; background:rgba(20,20,30,.55); display:none; align-items:center; justify-content:center; padding:14px; }
+  .capa.obert { display:flex; }
+  .caixa { position:relative; background:var(--crema); border-radius:18px; width:100%; max-width:580px; max-height:94%; overflow:auto;
+           padding:18px 18px 20px; box-shadow:0 8px 30px rgba(0,0,0,.35); }
+  .caixa h2 { margin:0 46px 4px 0; font:700 1.3rem/1.2 Georgia, serif; color:var(--cobalt); }
+  .caixa .tanca-c { position:absolute; right:12px; top:12px; width:40px; height:40px; border-radius:50%; border:0; background:#eee; font-size:22px; }
+  .caixa .nota { font-size:.85rem; color:var(--gris); margin:4px 0; }
+  .segells { display:grid; grid-template-columns:repeat(auto-fill, minmax(92px, 1fr)); gap:10px; margin:12px 0; }
+  .segell { aspect-ratio:1; border-radius:50%; border:3px dashed #c8c0b0; background:transparent; color:#a49c8c; padding:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:.7rem; line-height:1.15; }
+  .segell .i { font-size:26px; filter:grayscale(1); opacity:.45; }
+  .segell.posat { border:4px double var(--cobalt); color:var(--cobalt); background:rgba(31,74,140,.07); font-weight:700; transform:rotate(var(--r, -6deg)); }
+  .segell.posat .i { filter:none; opacity:1; }
+  .segell.nou { animation:segell .6s ease-out; }
+  @keyframes segell { 0% { transform:scale(1.9) rotate(-25deg); opacity:0; } }
+  #pos-img { width:100%; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.25); margin-top:8px; }
+  /* other mini-games: border (sanefa) and missing letters */
+  #zona { margin-top:12px; display:none; flex-direction:column; align-items:center; gap:14px; width:min(94vw, 560px); }
+  #zona.obert { display:flex; }
+  .fris { display:grid; grid-template-columns:repeat(8, 1fr); width:100%; background:#d9cbb0; padding:3px; border-radius:6px; }
+  .fris > * { aspect-ratio:1; position:relative; }
+  .fris svg { display:block; width:100%; height:100%; }
+  .fris .buit { background:#efe7d6; outline:2px dashed #8f887d; outline-offset:-5px; }
+  .fris .buit.prox { background:#f6e7b5; }
+  .tria { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .tria button { width:66px; height:66px; border:3px solid #fff; border-radius:8px; padding:0; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.22); }
+  .tria button svg { display:block; width:100%; height:100%; }
+  .tria button.ll { font:700 30px Georgia, serif; color:var(--cobalt); background:#FBF6EA; }
+  .tria button:disabled { opacity:.3; }
+  .tria button.mal { animation:mal .35s; }
+  @keyframes mal { 25% { transform:translateX(-7px); } 75% { transform:translateX(7px); } }
+  .retol { display:grid; grid-template-columns:repeat(10, 1fr); gap:2px; width:100%; padding:6px; background:var(--or); border-radius:6px; }
+  .retol span { aspect-ratio:1; background:#FBF6EA; display:grid; place-items:center; border-radius:2px;
+                font:700 clamp(18px, 5.4vw, 32px) Georgia, serif; color:var(--cobalt); }
+  .retol span.buit { background:#efe7d6; color:transparent; outline:2px dashed #8f887d; outline-offset:-5px; }
+  .retol span.buit.prox { background:#f6e7b5; }
   #credits { position:absolute; right:8px; bottom:6px; font-size:.7rem; color:#555; background:rgba(255,253,248,.85); padding:1px 6px; border-radius:6px; }
   /* sheet */
   #fitxa { position:fixed; z-index:10; inset:auto 0 0 0; max-height:88%; overflow:auto; background:#fff; border-radius:18px 18px 0 0;
@@ -112,7 +162,7 @@
   <div id="zoom"><button id="z-mes" aria-label="Amplia el mapa">+</button><button id="z-menys" aria-label="Redueix el mapa">−</button></div>
   <button id="b-jo" aria-pressed="false" aria-label="On soc?">📍</button>
   <div id="avis" role="status"><span id="avis-t"></span><button class="btn" id="avis-b"></button><button class="x" id="avis-x" aria-label="Tanca">×</button></div>
-  <div id="progres" aria-live="polite"></div>
+  <button id="progres" aria-live="polite"></button>
   <div id="credits">© OpenStreetMap contributors (ODbL)</div>
 </main>
 
@@ -125,14 +175,35 @@
 
 <section id="joc" role="dialog" aria-modal="true" aria-labelledby="j-nom">
   <h2 id="j-nom"></h2>
-  <p class="ins" data-t="ins">Toca dues peces per a canviar-les de lloc fins a recompondre el gerro de la portada.</p>
+  <p class="ins" id="j-ins"></p>
   <svg id="facana" viewBox="0 0 520 300" aria-hidden="true"></svg>
   <div id="taulell" role="grid"></div>
+  <div id="zona"></div>
   <div id="fet" aria-live="polite"></div>
   <div class="peus">
     <button class="btn sec" id="j-pista" data-t="pista">Pista</button>
     <button class="btn sec" id="j-salta" data-t="salta">Veure la fitxa sense jugar</button>
     <button class="btn sec" id="j-ix" data-t="ix">Tornar al mapa</button>
+  </div>
+</section>
+
+<section id="passaport" class="capa" role="dialog" aria-modal="true" aria-labelledby="pa-tit">
+  <div class="caixa">
+    <button class="tanca-c" aria-label="Tanca">×</button>
+    <h2 id="pa-tit"></h2>
+    <p class="nota" id="pa-compte"></p>
+    <div class="segells" id="pa-segells"></div>
+    <p class="nota" id="pa-nota"></p>
+    <div id="pa-peus"></div>
+  </div>
+</section>
+
+<section id="postal" class="capa" role="dialog" aria-modal="true" aria-labelledby="po-tit">
+  <div class="caixa">
+    <button class="tanca-c" aria-label="Tanca">×</button>
+    <h2 id="po-tit"></h2>
+    <img id="pos-img" alt="">
+    <div id="po-peus"></div>
   </div>
 </section>
 
@@ -167,17 +238,45 @@
 const T = {
   ca: { titol:"Manises, ciutat de ceràmica", sub:"Restaura el teu poble", pantalla:"Pantalla completa",
         proto:"Prototip per a la proposta al Museu de Ceràmica de Manises. Il·lustracions i textos provisionals.",
-        ins:"Toca dues peces per a canviar-les de lloc fins a recompondre el gerro de la portada.",
+        ins_panell:"Toca dues peces per a canviar-les de lloc fins a recompondre el gerro de la portada.",
+        ins_sanefa:"Completa la sanefa de taulells: tria la peça que segueix el dibuix. Es repetix cada quatre peces.",
+        ins_lletres:"Al rètol de ceràmica de l'Ajuntament li falten lletres. Toca les que falten.",
+        mal:"Esta no hi va. Prova'n una altra.", blau:"blava", or:"daurada", amunt:"cap amunt", avall:"cap avall", buit:"buit",
         pista:"Pista", salta:"Veure la fitxa sense jugar", ix:"Tornar al mapa", restaura:"Restaura-la",
-        progres:(a,b)=>`Restaurats: ${a} de ${b}`, prompte:"Pròximament", fet:"Restaurada! Gràcies per ajudar Manises.",
+        passaport:"Passaport", prompte:"Pròximament", fet:"Restaurada! Gràcies per ajudar Manises.",
+        abans:"Desgastada", ara:"Restaurada", llisca:"Llisca per a comparar", compara:"Comparar desgastada i restaurada",
+        paTit:"Passaport de la Ruta de la Ceràmica", segells:(a,b)=>`${a} de ${b} segells`,
+        paNota:"Cada punt restaurat posa un segell; el museu, en obrir la seua fitxa. Es guarda només en aquest dispositiu.",
+        paNotaQ:"Cada punt restaurat posa un segell; el museu, en obrir la seua fitxa.",
+        paProto:n=>`Al prototip es poden restaurar ${n} punts; la resta arriben en la versió final.`,
+        falten:n=>`Restaura ${n === 1 ? "1 punt més" : n + " punts més"} per a aconseguir la postal.`,
+        veurePostal:"Veure la postal", esborra:"Esborra el passaport",
+        nouSegell:n=>`Nou segell al passaport: ${n}`, veurePass:"Veure el passaport",
+        poTit:"La teua postal de Manises", desa:"Desa la postal", comparteix:"Comparteix",
+        poQuiosc:"Fes-li una foto amb el mòbil per a emportar-te-la.",
+        poFrase:"He restaurat Manises", poRuta:"Ruta de la Ceràmica", poPeu:"xosomedialab.com/manises-demo · prototip",
         foto:"Foto del museu<br>(pendent del permís)", aci:"Ací comença la ruta", tanca:"Tanca", veure:"Veure la fitxa",
         font:"Font", jo:"On soc?", aprop:n=>`Estàs al costat de: ${n}`, fora:"Estàs fora del centre de Manises. El mapa et seguirà quan hi arribes.",
         nopermis:"Sense permís d'ubicació. El mapa funciona igual.", nogps:"Aquest dispositiu no dona la ubicació. El mapa funciona igual." },
   es: { titol:"Manises, ciudad de cerámica", sub:"Restaura tu pueblo", pantalla:"Pantalla completa",
         proto:"Prototipo para la propuesta al Museu de Ceràmica de Manises. Ilustraciones y textos provisionales.",
-        ins:"Toca dos piezas para cambiarlas de sitio hasta recomponer el jarrón de la portada.",
+        ins_panell:"Toca dos piezas para cambiarlas de sitio hasta recomponer el jarrón de la portada.",
+        ins_sanefa:"Completa la cenefa de azulejos: elige la pieza que sigue el dibujo. Se repite cada cuatro piezas.",
+        ins_lletres:"Al rótulo de cerámica del Ayuntamiento le faltan letras. Toca las que faltan.",
+        mal:"Esa no va ahí. Prueba con otra.", blau:"azul", or:"dorada", amunt:"hacia arriba", avall:"hacia abajo", buit:"vacío",
         pista:"Pista", salta:"Ver la ficha sin jugar", ix:"Volver al mapa", restaura:"Restáurala",
-        progres:(a,b)=>`Restaurados: ${a} de ${b}`, prompte:"Próximamente", fet:"¡Restaurada! Gracias por ayudar a Manises.",
+        passaport:"Pasaporte", prompte:"Próximamente", fet:"¡Restaurada! Gracias por ayudar a Manises.",
+        abans:"Desgastada", ara:"Restaurada", llisca:"Desliza para comparar", compara:"Comparar desgastada y restaurada",
+        paTit:"Pasaporte de la Ruta de la Cerámica", segells:(a,b)=>`${a} de ${b} sellos`,
+        paNota:"Cada punto restaurado pone un sello; el museo, al abrir su ficha. Se guarda solo en este dispositivo.",
+        paNotaQ:"Cada punto restaurado pone un sello; el museo, al abrir su ficha.",
+        paProto:n=>`En el prototipo se pueden restaurar ${n} puntos; el resto llegan en la versión final.`,
+        falten:n=>`Restaura ${n === 1 ? "1 punto más" : n + " puntos más"} para conseguir la postal.`,
+        veurePostal:"Ver la postal", esborra:"Borrar el pasaporte",
+        nouSegell:n=>`Nuevo sello en el pasaporte: ${n}`, veurePass:"Ver el pasaporte",
+        poTit:"Tu postal de Manises", desa:"Guardar la postal", comparteix:"Compartir",
+        poQuiosc:"Hazle una foto con el móvil para llevártela.",
+        poFrase:"He restaurado Manises", poRuta:"Ruta de la Cerámica", poPeu:"xosomedialab.com/manises-demo · prototipo",
         foto:"Foto del museo<br>(pendiente del permiso)", aci:"Aquí empieza la ruta", tanca:"Cerrar", veure:"Ver la ficha",
         font:"Fuente", jo:"¿Dónde estoy?", aprop:n=>`Estás junto a: ${n}`, fora:"Estás fuera del centro de Manises. El mapa te seguirá cuando llegues.",
         nopermis:"Sin permiso de ubicación. El mapa funciona igual.", nogps:"Este dispositivo no da la ubicación. El mapa funciona igual." }
@@ -211,7 +310,7 @@ const PUNTS = [
     text:{ ca:"L'estació de la línia València-Llíria, en servei des de 1889, té la façana decorada amb taulells pintats d'estil del segle XVIII. Hui és l'oficina de turisme i el punt de partida de la Ruta de la Ceràmica.",
            es:"La estación de la línea Valencia-Llíria, en servicio desde 1889, tiene la fachada decorada con azulejos pintados de estilo dieciochesco. Hoy es la oficina de turismo y el punto de partida de la Ruta de la Cerámica." },
     font:"turisme.dival.es; Ruta de la Ceràmica al teu aire (manises.es)" },
-  { id:"valldecabres", tipus:"joc", ico:"🏭", lat:39.49023, lon:-0.45955, base:true, lbl:"amunt",
+  { id:"valldecabres", tipus:"joc", joc:"panell", ico:"🏭", lat:39.49023, lon:-0.45955, base:true, lbl:"amunt",
     nom:{ ca:"Portada de la fàbrica Valldecabres", es:"Portada de la fábrica Valldecabres" },
     meta:{ ca:"Carrer de García Lorca · 1900-1910", es:"Calle García Lorca · 1900-1910" },
     text:{ ca:"És la façana que queda de l'antiga fàbrica de ceràmica de Francisco Valldecabres. La portada és neogòtica, inspirada en la Llotja de València, i davall de l'arc conopial porta en relleu un gerro tipus Alhambra, l'emblema de la pisa de reflex metàl·lic que hi feien. L'Ajuntament la va rehabilitar el 2011.",
@@ -229,7 +328,7 @@ const PUNTS = [
     text:{ ca:"Ací es depurava l'aigua potable de València: arribava del Túria, passava per basses que la decantaven i la filtraven i baixava a un depòsit soterrani. Hui és un parc amb panells ceràmics d'història valenciana, una sala d'exposicions a les antigues voltes i, al costat, el mercat amb panells d'estil del XVIII.",
            es:"Aquí se depuraba el agua potable de Valencia: llegaba del Turia, pasaba por balsas que la decantaban y filtraban y bajaba a un depósito subterráneo. Hoy es un parque con paneles cerámicos de historia valenciana, una sala de exposiciones en las antiguas bóvedas y, al lado, el mercado con paneles de estilo dieciochesco." },
     font:"Catàleg C-3.07; turisme.dival.es; manisesonline.com" },
-  { id:"portals-sant-joan", tipus:"prompte", ico:"🚪", lat:39.49057, lon:-0.45757, base:true, lbl:"",
+  { id:"portals-sant-joan", tipus:"joc", joc:"sanefa", ico:"🚪", lat:39.49057, lon:-0.45757, base:true, lbl:"",
     nom:{ ca:"Portalades del carrer de Sant Joan", es:"Portadas de la calle Sant Joan" },
     meta:{ ca:"Carrer de Sant Joan, 16, 18 i 21 · 1927-1932", es:"Calle Sant Joan, 16, 18 y 21 · 1927-1932" },
     text:{ ca:"Les portalades de taulells són la façana típica de Manises. Ací n'hi ha tres: una amb motius egipcis i una altra amb un búcar «a candelieri», únic a Manises, totes dues de la fàbrica de Leopoldo Mora (1929), i una al·legoria de la música del taller de Gimeno Martínez.",
@@ -247,7 +346,7 @@ const PUNTS = [
     text:{ ca:"Una de les construccions més antigues del poble, reformada al segle XIX. Conserva les portes gòtiques i la pica baptismal, i des d'ací es veu la cúpula daurada de Sant Joan.",
            es:"Una de las construcciones más antiguas del pueblo, reformada en el siglo XIX. Conserva las puertas góticas y la pila bautismal, y desde aquí se ve la cúpula dorada de San Juan." },
     font:"turisme.dival.es; comunitatvalenciana.com" },
-  { id:"castell", tipus:"prompte", ico:"🏰", lat:39.493129, lon:-0.457175, base:false, lbl:"",
+  { id:"castell", tipus:"joc", joc:"lletres", ico:"🏰", lat:39.493129, lon:-0.457175, base:false, lbl:"",
     nom:{ ca:"Plaça del Castell", es:"Plaza del Castell" },
     meta:{ ca:"Ajuntament · antic castell dels Boïl", es:"Ayuntamiento · antiguo castillo de los Boïl" },
     text:{ ca:"Ací s'alçava el castell-palau dels Boïl, senyors de Manises. Al seu pati es van aprovar el 1746 les ordenances del gremi d'obrers de terra. Es va enderrocar el 1960; els seus taulells «de punta de serra» es guarden al Museu González Martí. L'Ajuntament llueix taulells típics de Manises al frontó.",
@@ -285,8 +384,17 @@ const CURT = { museu:{ ca:"Museu", es:"Museu" }, "sant-joan":{ ca:"Sant Joan", e
   capelleta:{ ca:"Capelleta", es:"Capilla" }, castell:{ ca:"Pl. del Castell", es:"Pl. del Castell" }, "sant-pasqual":{ ca:"Sant Pasqual, 4", es:"Sant Pasqual, 4" },
   avinyo:{ ca:"Aviñó, 11", es:"Aviñó, 11" }, "portals-sagrari":{ ca:"C. del Sagrari", es:"C. del Sagrari" }, major:{ ca:"C. Major", es:"C. Mayor" } };
 let L = "ca";
-const estat = { restaurats: new Set() };
 const $ = s => document.querySelector(s);
+// Kiosk mode (?quiosc): no location button, nothing saved, progress cleared after 2 minutes without use.
+const QUIOSC = new URLSearchParams(location.search).has("quiosc");
+if (QUIOSC) document.body.classList.add("quiosc");
+// Passport: restored points (and the museum, once its sheet is opened). On a phone it is kept in localStorage,
+// only on the device, so the route can be done over several days. Nothing is sent anywhere.
+const CLAU = "manises-passaport-v1";
+const estat = { restaurats: new Set() };
+if (!QUIOSC) try { (JSON.parse(localStorage.getItem(CLAU)) || []).forEach(id => estat.restaurats.add(id)); } catch (e) {}
+function desa() { if (!QUIOSC) try { localStorage.setItem(CLAU, JSON.stringify([...estat.restaurats])); } catch (e) {} }
+const visibles = () => PUNTS.filter(p => OPCIO !== "base" || p.base);
 
 function tradueix() {
   document.documentElement.lang = L;
@@ -318,8 +426,8 @@ function pinta() {
     map.appendChild(b);
   }
   rotols();
-  const total = PUNTS.filter(p => p.tipus === "joc").length;
-  $("#progres").textContent = T[L].progres(estat.restaurats.size, total);
+  const v = visibles();
+  $("#progres").textContent = `🎫 ${T[L].passaport} · ${v.filter(p => estat.restaurats.has(p.id)).length}/${v.length}`;
 }
 
 function obri(p) {
@@ -328,17 +436,48 @@ function obri(p) {
   const rest = estat.restaurats.has(p.id);
   let h = "";
   if (p.tipus === "joc" && !rest) h += `<button class="btn" id="f-joc">${T[L].restaura}</button>`;
-  if (p.tipus === "joc") h += `<svg viewBox="0 0 520 300" style="width:100%;margin-top:10px" aria-hidden="true">${facanaSVG(rest ? 1 : 0)}</svg>`;
+  if (p.tipus === "joc" && rest) h += comparaHTML(p);
+  else if (p.tipus === "joc") h += `<svg viewBox="0 0 520 300" style="width:100%;margin-top:10px" aria-hidden="true">${FACANA[p.joc](0)}</svg>`;
   h += `<p>${p.text[L]}</p><div class="foto">${T[L].foto}</div><p class="font">${T[L].font}: ${p.font}</p>`;
   $("#f-cos").innerHTML = h;
   const bj = $("#f-joc"); if (bj) bj.onclick = () => joc(p);
+  const c = $("#f-cos .compara"); if (c) activaCompara(c);
   $("#fitxa").classList.add("obert"); $("#tanca").focus();
+  // the museum stamp is given by opening its sheet: it is where the route starts
+  if (p.tipus === "info" && !estat.restaurats.has(p.id)) { estat.restaurats.add(p.id); desa(); pinta(); }
 }
 $("#tanca").onclick = () => $("#fitxa").classList.remove("obert");
 
+// ---------- before / after: drag (or arrow keys) to compare the worn and the restored facade ----------
+function comparaHTML(p) {
+  return `<div class="compara" style="--x:50%">
+    <svg viewBox="0 0 520 300" aria-hidden="true">${FACANA[p.joc](0)}</svg>
+    <svg class="ara" viewBox="0 0 520 300" aria-hidden="true">${FACANA[p.joc](1)}</svg>
+    <div class="linia"></div><span class="et e">${T[L].abans}</span><span class="et d">${T[L].ara}</span>
+    <input type="range" min="0" max="100" value="50" aria-label="${T[L].compara}"></div><p class="llisca">${T[L].llisca}</p>`;
+}
+function activaCompara(c) {
+  const inp = c.querySelector("input");
+  const posa = v => { v = Math.max(0, Math.min(100, v)); c.style.setProperty("--x", v + "%"); inp.value = Math.round(v); };
+  const desde = e => { const r = c.getBoundingClientRect(); posa((e.clientX - r.left) / r.width * 100); };
+  let actiu = false;
+  c.addEventListener("pointerdown", e => { actiu = true; c.setPointerCapture(e.pointerId); desde(e); inp.focus({ preventScroll: true }); });
+  c.addEventListener("pointermove", e => { if (actiu) desde(e); });
+  ["pointerup", "pointercancel"].forEach(t => c.addEventListener(t, () => actiu = false));
+  inp.addEventListener("input", () => posa(+inp.value));
+  // a short sweep when it appears, so it is clear that it moves
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const t0 = performance.now();
+    const pas = t => { const k = Math.min(1, (t - t0) / 1400); if (actiu) return;
+      posa(50 + 35 * Math.sin(k * Math.PI * 2) * (1 - k)); if (k < 1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  }
+}
+
 // ---------- facade: provisional illustration from the written description (neo-Gothic gate inspired by the Llotja,
 // ogee arch with an "Alhambra-type" vase in relief). To be redrawn from our own photo taken from the street.
-function facanaSVG(restaurat) {
+const provisional = net => net ? "" : `<text x="260" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#6b6455">Il·lustració provisional</text>`;
+function facanaSVG(restaurat, _, net) {
   const pedra = restaurat ? "#E9DCC2" : "#BDB6AA", ombra = restaurat ? "#C9B48E" : "#A39C90",
         mur = restaurat ? "#D8B48A" : "#B7AFA3", porta = restaurat ? "#5B3E2B" : "#77716A";
   let s = `<rect x="0" y="30" width="520" height="270" fill="${mur}"/>`;
@@ -355,19 +494,128 @@ function facanaSVG(restaurat) {
   s += `<path d="M260 70 v-22 M252 56 h16" stroke="${ombra}" stroke-width="4"/>`;
   s += restaurat ? `<use href="#panell" x="226" y="112" width="68" height="68"/>`
                  : `<rect x="226" y="112" width="68" height="58" fill="none" stroke="#8f887d" stroke-dasharray="5 4"/>`;
-  s += `<text x="260" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#6b6455">Il·lustració provisional</text>`;
-  return s;
+  return s + provisional(net);
 }
 
-// ---------- mini-game: swap tiles of a 3x3 panel (taps only, no dragging) ----------
-let ordre = [], sel = -1, actual = null;
+// Border tile (own drawing, not a museum piece). Four kinds that repeat: blue up, blue down, gold up, gold down.
+// The quarter circles at the top corners join with the next tile and make the wave of the border.
+function rajola(k, x, y, s, apagat) {
+  const rot = k % 2 ? 180 : 0, fons = apagat ? "#d3cdc2" : "#FBF6EA", linia = apagat ? "#8a857c" : "#1F4A8C",
+        col = apagat ? "#a29c91" : (Math.floor(k / 2) % 2 ? "url(#reflex)" : "#1F4A8C");
+  return `<g transform="translate(${x} ${y}) scale(${s / 100}) rotate(${rot} 50 50)"><rect width="100" height="100" fill="${fons}"/>` +
+    `<path d="M8 100 A42 42 0 0 1 92 100Z" fill="${col}"/>` +
+    `<path d="M50 100 V62 M50 100 L27 70 M50 100 L73 70 M50 100 L15 85 M50 100 L85 85" stroke="${fons}" stroke-width="4"/>` +
+    `<circle cx="50" cy="24" r="9" fill="${col}"/><path d="M0 0 h12 a12 12 0 0 1 -12 12z M100 0 h-12 a12 12 0 0 0 12 12z" fill="${linia}"/>` +
+    `<rect width="100" height="5" fill="${linia}"/></g>`;
+}
+// Provisional illustration of a typical Manises tiled doorway (jambs and lintel border). To be redrawn from our own photo.
+const FALTEN_SANEFA = [1, 4, 6];
+function portalSVG(restaurat, falten, net) {
+  falten = restaurat ? [] : (falten || FALTEN_SANEFA);
+  const mur = restaurat ? "#EFE6D2" : "#B7AFA3", ombra = restaurat ? "#C9B48E" : "#A39C90", porta = restaurat ? "#6A4A31" : "#77716A";
+  let s = `<rect x="0" y="30" width="520" height="270" fill="${mur}"/>`;
+  s += `<rect x="40" y="70" width="60" height="80" fill="${restaurat ? "#3d5a7a" : "#6f6a63"}" stroke="${ombra}" stroke-width="6"/>`;
+  s += `<rect x="420" y="70" width="60" height="80" fill="${restaurat ? "#3d5a7a" : "#6f6a63"}" stroke="${ombra}" stroke-width="6"/>`;
+  s += `<rect x="134" y="80" width="252" height="40" fill="${ombra}"/>`;
+  for (let i = 0; i < 8; i++) s += falten.includes(i)
+    ? `<rect x="${140 + i * 30}" y="86" width="30" height="30" fill="#cfc8bc" stroke="#8f887d" stroke-dasharray="4 3"/>`
+    : rajola(i % 4, 140 + i * 30, 86, 30, !restaurat);
+  for (let j = 0; j < 6; j++) {
+    s += rajola(j % 2 ? 2 : 0, 160, 120 + j * 30, 30, !restaurat);
+    s += rajola(j % 2 ? 2 : 0, 330, 120 + j * 30, 30, !restaurat);
+  }
+  s += `<rect x="190" y="120" width="140" height="180" fill="${porta}"/><path d="M260 120 V300" stroke="${ombra}" stroke-width="3"/>`;
+  s += `<circle cx="250" cy="210" r="4" fill="${restaurat ? "#E9C46F" : "#999"}"/><circle cx="270" cy="210" r="4" fill="${restaurat ? "#E9C46F" : "#999"}"/>`;
+  return s + provisional(net);
+}
+// Provisional illustration of the town hall pediment with the word "Ajuntament" in ceramic (Catàleg C-3.01).
+const PARAULA = "AJUNTAMENT", FALTEN_LLETRES = [1, 4, 7];
+function frontoSVG(restaurat, falten, net) {
+  falten = restaurat ? [] : (falten || FALTEN_LLETRES);
+  const mur = restaurat ? "#E7D3B0" : "#B7AFA3", pedra = restaurat ? "#F2E8D5" : "#C4BdB2", ombra = restaurat ? "#B99A6A" : "#A39C90";
+  let s = `<rect x="0" y="30" width="520" height="270" fill="#cfd8de"/><rect x="40" y="96" width="440" height="204" fill="${mur}"/>`;
+  s += `<path d="M30 100 L260 38 L490 100Z" fill="${pedra}" stroke="${ombra}" stroke-width="4"/><rect x="26" y="98" width="468" height="10" fill="${ombra}"/>`;
+  s += `<circle cx="260" cy="76" r="14" fill="${restaurat ? "url(#reflex)" : "#aaa49a"}" stroke="${ombra}" stroke-width="3"/>`;
+  s += `<rect x="96" y="114" width="328" height="40" fill="${restaurat ? "#B8862B" : "#9c968c"}"/>`;
+  for (let i = 0; i < 10; i++) {
+    const x = 100 + i * 32;
+    s += falten.includes(i) ? `<rect x="${x}" y="118" width="30" height="32" fill="#cfc8bc" stroke="#8f887d" stroke-dasharray="4 3"/>`
+      : `<rect x="${x}" y="118" width="30" height="32" fill="${restaurat ? "#FBF6EA" : "#d3cdc2"}"/>` +
+        `<text x="${x + 15}" y="142" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="22" fill="${restaurat ? "#1F4A8C" : "#8a857c"}">${PARAULA[i]}</text>`;
+  }
+  for (let i = 0; i < 26; i++) s += rajola(i % 4, 52 + i * 16, 162, 16, !restaurat);
+  for (const x of [80, 200, 380]) s += `<rect x="${x}" y="190" width="60" height="70" fill="${restaurat ? "#3d5a7a" : "#6f6a63"}" stroke="${pedra}" stroke-width="6"/>`;
+  s += `<path d="M290 300 V214 a30 30 0 0 1 60 0 V300Z" fill="${restaurat ? "#6A4A31" : "#77716A"}" stroke="${pedra}" stroke-width="6"/>`;
+  return s + provisional(net);
+}
+const FACANA = { panell: facanaSVG, sanefa: portalSVG, lletres: frontoSVG };
+
+// ---------- mini-games. All of them with simple taps, no dragging ----------
+// panell: swap tiles of a 3x3 panel; sanefa: complete a tile border; lletres: put back the missing letters of a ceramic sign.
+let ordre = [], sel = -1, actual = null, falten = [];
+const barreja = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function joc(p) {
   actual = p; $("#fitxa").classList.remove("obert");
   $("#j-nom").textContent = p.nom[L];
-  $("#facana").innerHTML = facanaSVG(0);
-  do { ordre = [...Array(9).keys()].sort(() => Math.random() - .5); } while (ordre.filter((v, i) => v === i).length > 2);
-  sel = -1; $("#fet").textContent = ""; dibuixaTaulell();
-  $("#joc").classList.add("obert"); $("#taulell .peca").focus();
+  $("#j-ins").textContent = T[L]["ins_" + p.joc];
+  $("#fet").textContent = "";
+  $("#taulell").style.display = p.joc === "panell" ? "" : "none";
+  $("#zona").classList.toggle("obert", p.joc !== "panell");
+  if (p.joc === "panell") {
+    $("#facana").innerHTML = facanaSVG(0);
+    do { ordre = [...Array(9).keys()].sort(() => Math.random() - .5); } while (ordre.filter((v, i) => v === i).length > 2);
+    sel = -1; dibuixaTaulell();
+  } else {
+    const n = p.joc === "sanefa" ? 8 : PARAULA.length;
+    falten = barreja([...Array(n).keys()]).slice(0, p.joc === "sanefa" ? 3 : 4).sort((a, b) => a - b);
+    dibuixaZona(true);
+  }
+  $("#joc").classList.add("obert");
+  $(p.joc === "panell" ? "#taulell .peca" : "#zona .tria button").focus();
+}
+function dibuixaZona(nou) {
+  const p = actual, z = $("#zona");
+  $("#facana").innerHTML = FACANA[p.joc](0, falten);
+  if (p.joc === "sanefa") {
+    let h = `<div class="fris" aria-hidden="true">`;
+    for (let i = 0; i < 8; i++) h += falten.includes(i) ? `<div class="buit${i === falten[0] ? " prox" : ""}"></div>`
+      : `<svg viewBox="0 0 100 100">${rajola(i % 4, 0, 0, 100)}</svg>`;
+    z.innerHTML = h + `</div><div class="tria" id="opc"></div>`;
+    if (nou) z.dataset.opc = JSON.stringify(barreja([0, 1, 2, 3]));
+    for (const k of JSON.parse(z.dataset.opc)) {
+      const b = document.createElement("button");
+      b.innerHTML = `<svg viewBox="0 0 100 100">${rajola(k, 0, 0, 100)}</svg>`;
+      b.setAttribute("aria-label", `${Math.floor(k / 2) ? T[L].or : T[L].blau}, ${k % 2 ? T[L].avall : T[L].amunt}`);
+      b.onclick = () => posa(falten.find(i => i % 4 === k), b);
+      $("#opc").appendChild(b);
+    }
+  } else {
+    let h = `<div class="retol" aria-label="${[...PARAULA].map((c, i) => falten.includes(i) ? T[L].buit : c).join(" ")}">`;
+    for (let i = 0; i < PARAULA.length; i++) h += falten.includes(i) ? `<span class="buit${i === falten[0] ? " prox" : ""}"></span>` : `<span>${PARAULA[i]}</span>`;
+    z.innerHTML = h + `</div><div class="tria" id="opc"></div>`;
+    if (nou) z.dataset.opc = JSON.stringify(barreja([...new Set(falten.map(i => PARAULA[i])), ...barreja([..."BCDLORSP"]).slice(0, 3)]));
+    for (const c of JSON.parse(z.dataset.opc)) {
+      const b = document.createElement("button");
+      b.className = "ll"; b.textContent = c;
+      b.disabled = PARAULA.includes(c) && !falten.some(i => PARAULA[i] === c);   // a letter already put back
+      b.onclick = () => posa(falten.find(i => PARAULA[i] === c), b);
+      $("#opc").appendChild(b);
+    }
+  }
+}
+// put a piece or letter in gap i (the leftmost one that takes it); undefined means it does not fit anywhere
+function posa(i, boto) {
+  if (i === undefined) {
+    $("#fet").textContent = T[L].mal;
+    boto.classList.remove("mal"); void boto.offsetWidth; boto.classList.add("mal");
+    return;
+  }
+  falten = falten.filter(k => k !== i);
+  $("#fet").textContent = "";
+  const idx = [...$("#opc").children].indexOf(boto);
+  dibuixaZona(false);
+  if (!falten.length) return acaba();
+  const b = $("#opc").children[idx]; if (b && !b.disabled) b.focus(); else $("#opc button:not(:disabled)")?.focus();
 }
 function dibuixaTaulell() {
   const t = $("#taulell"); t.innerHTML = "";
@@ -388,13 +636,107 @@ function toca(i) {
   if (ordre.every((v, k) => v === k)) acaba();
   else $("#taulell .peca:nth-child(" + (i + 1) + ")").focus();
 }
-$("#j-pista").onclick = () => { const k = ordre.findIndex((v, i) => v !== i); if (k < 0) return;
+$("#j-pista").onclick = () => {
+  if (actual.joc !== "panell") { if (!falten.length) return; falten = falten.slice(1); dibuixaZona(false); if (!falten.length) acaba(); return; }
+  const k = ordre.findIndex((v, i) => v !== i); if (k < 0) return;
   const j = ordre.indexOf(k); [ordre[k], ordre[j]] = [ordre[j], ordre[k]]; sel = -1; dibuixaTaulell(); if (ordre.every((v, i) => v === i)) acaba(); };
 function acaba() {
-  estat.restaurats.add(actual.id);
-  $("#facana").innerHTML = facanaSVG(1);
+  const nou = !estat.restaurats.has(actual.id), p = actual;
+  estat.restaurats.add(p.id); desa();
+  $("#facana").innerHTML = FACANA[p.joc](1);
   $("#fet").textContent = T[L].fet;
-  setTimeout(() => { $("#joc").classList.remove("obert"); pinta(); obri(actual); }, 1800);
+  setTimeout(() => {
+    if (actual !== p || !$("#joc").classList.contains("obert")) return;
+    $("#joc").classList.remove("obert"); pinta(); obri(p);
+    if (nou) avis(T[L].nouSegell(p.nom[L]), T[L].veurePass, () => passaport(p.id));
+  }, 1800);
+}
+
+// ---------- passport of the route: one stamp per point; the postcard when every playable point is restored ----------
+function passaport(nou) {
+  const v = visibles(), fets = v.filter(p => estat.restaurats.has(p.id)).length;
+  const jugables = v.filter(p => p.tipus === "joc"), queden = jugables.filter(p => !estat.restaurats.has(p.id)).length;
+  $("#pa-tit").textContent = T[L].paTit;
+  $("#pa-compte").textContent = T[L].segells(fets, v.length);
+  const g = $("#pa-segells"); g.innerHTML = "";
+  v.forEach((p, i) => {
+    const b = document.createElement("button"), posat = estat.restaurats.has(p.id);
+    b.className = "segell" + (posat ? " posat" : "") + (p.id === nou ? " nou" : "");
+    b.style.setProperty("--r", (((i * 37) % 17) - 8) + "deg");
+    b.innerHTML = `<span class="i">${p.ico}</span><span>${CURT[p.id][L]}</span>`;
+    b.setAttribute("aria-label", p.nom[L] + (posat ? " ✓" : p.tipus === "prompte" ? " · " + T[L].prompte : ""));
+    b.onclick = () => { $("#passaport").classList.remove("obert"); obri(p); };
+    g.appendChild(b);
+  });
+  $("#pa-nota").textContent = (QUIOSC ? T[L].paNotaQ : T[L].paNota) + " " + T[L].paProto(jugables.length);
+  const peus = $("#pa-peus"); peus.innerHTML = "";
+  if (queden) peus.innerHTML = `<p class="nota"><b>${T[L].falten(queden)}</b></p>`;
+  else { const b = document.createElement("button"); b.className = "btn"; b.textContent = "🖼️ " + T[L].veurePostal; b.onclick = postal; peus.appendChild(b); }
+  if (!QUIOSC && fets) { const b = document.createElement("button"); b.className = "btn sec"; b.textContent = T[L].esborra;
+    b.onclick = () => { estat.restaurats.clear(); desa(); pinta(); passaport(); }; peus.appendChild(b); }
+  $("#passaport").classList.add("obert"); $("#passaport .tanca-c").focus();
+}
+$("#progres").onclick = () => passaport();
+document.querySelectorAll(".capa").forEach(c => {
+  c.querySelector(".tanca-c").onclick = () => c.classList.remove("obert");
+  c.addEventListener("click", e => { if (e.target === c) c.classList.remove("obert"); });
+});
+
+// The postcard is an SVG drawn here (own illustrations, no museum images), turned into a PNG to save or share.
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function postalSVG() {
+  const fets = visibles().filter(p => p.tipus === "joc" && estat.restaurats.has(p.id));
+  const n = fets.length, marge = 70, gap = 28, w = (1200 - 2 * marge - (n - 1) * gap) / n, h = w * 300 / 520;
+  const data = new Date().toLocaleDateString(L === "ca" ? "ca-ES" : "es-ES", { day: "numeric", month: "long", year: "numeric" });
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">${document.querySelector("svg defs").outerHTML}`;
+  s += `<rect width="1200" height="800" fill="#FBF8F1"/><rect x="14" y="14" width="1172" height="772" fill="none" stroke="#1F4A8C" stroke-width="16"/>`;
+  s += `<rect x="34" y="34" width="1132" height="732" fill="none" stroke="#B8862B" stroke-width="4"/>`;
+  for (let i = 0; i < 34; i++) s += rajola(i % 4, 40 + i * 32.5, 44, 32) + rajola(i % 4, 40 + i * 32.5, 724, 32);
+  s += `<text x="600" y="150" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="58" fill="#1F4A8C">${esc(T[L].titol)}</text>`;
+  s += `<text x="600" y="200" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="32" fill="#2A2A33">${esc(T[L].poFrase)}</text>`;
+  const y = 236 + (380 - h) / 2;
+  fets.forEach((p, i) => {
+    const x = marge + i * (w + gap);
+    s += `<rect x="${x - 6}" y="${y - 6}" width="${w + 12}" height="${h + 12}" fill="#fff" stroke="#d9cbb0" stroke-width="2"/>`;
+    s += `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 520 300">${FACANA[p.joc](1, null, true)}</svg>`;
+    s += `<text x="${x + w / 2}" y="${y + h + 40}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="600" font-size="24" fill="#2A2A33">${esc(CURT[p.id][L])}</text>`;
+  });
+  s += `<g transform="translate(1040 640) rotate(-12)"><circle r="64" fill="none" stroke="#1F4A8C" stroke-width="5"/><circle r="54" fill="none" stroke="#1F4A8C" stroke-width="2"/>`;
+  s += `<text y="-14" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#1F4A8C">MANISES</text>`;
+  s += `<text y="10" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1F4A8C">${esc(T[L].poRuta)}</text>`;
+  s += `<text y="32" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="#1F4A8C">${esc(data)}</text></g>`;
+  s += `<text x="70" y="700" font-family="system-ui,sans-serif" font-size="20" fill="#8A8478">${esc(T[L].poPeu)}</text>`;
+  return s + `</svg>`;
+}
+let postalURL = null;
+function postal() {
+  $("#passaport").classList.remove("obert");
+  if (postalURL) URL.revokeObjectURL(postalURL);
+  postalURL = URL.createObjectURL(new Blob([postalSVG()], { type: "image/svg+xml" }));
+  $("#po-tit").textContent = T[L].poTit;
+  $("#pos-img").src = postalURL; $("#pos-img").alt = T[L].poTit;
+  const peus = $("#po-peus"); peus.innerHTML = "";
+  if (QUIOSC) peus.innerHTML = `<p class="nota">${T[L].poQuiosc}</p>`;
+  else {
+    const d = document.createElement("button"); d.className = "btn"; d.textContent = "⬇️ " + T[L].desa;
+    d.onclick = async () => { const b = await postalPNG(); const a = document.createElement("a");
+      a.href = URL.createObjectURL(b); a.download = "postal-manises.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+    peus.appendChild(d);
+    if (navigator.canShare) {
+      const c = document.createElement("button"); c.className = "btn sec"; c.textContent = T[L].comparteix;
+      c.onclick = async () => { const f = new File([await postalPNG()], "postal-manises.png", { type: "image/png" });
+        if (navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: T[L].poTit }).catch(() => {}); };
+      peus.appendChild(c);
+    }
+  }
+  $("#postal").classList.add("obert"); $("#postal .tanca-c").focus();
+}
+async function postalPNG() {
+  const img = new Image();
+  await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; img.src = postalURL; });
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 800;
+  c.getContext("2d").drawImage(img, 0, 0, 1200, 800);
+  return new Promise(ok => c.toBlob(ok, "image/png"));
 }
 $("#j-salta").onclick = () => { $("#joc").classList.remove("obert"); obri(actual); };
 $("#j-ix").onclick = () => $("#joc").classList.remove("obert");
@@ -403,7 +745,9 @@ $("#j-ix").onclick = () => $("#joc").classList.remove("obert");
 let inactiu;
 function reinicia() { clearTimeout(inactiu); inactiu = setTimeout(() => {
   $("#joc").classList.remove("obert"); $("#fitxa").classList.remove("obert");
-  estat.restaurats.clear(); L = "ca"; ZOOM = 1; mida(); paraJo(); tancaAvis(); avisats.clear(); tradueix(); centra(); }, 120000); }
+  document.querySelectorAll(".capa").forEach(c => c.classList.remove("obert"));
+  if (QUIOSC) estat.restaurats.clear();   // on a phone the passport is kept
+  L = "ca"; ZOOM = 1; mida(); paraJo(); tancaAvis(); avisats.clear(); tradueix(); centra(); }, 120000); }
 ["pointerdown", "keydown"].forEach(e => addEventListener(e, reinicia, { passive: true }));
 
 function opcio(o) { OPCIO = o; $("#o-base").setAttribute("aria-pressed", o === "base"); $("#o-ampl").setAttribute("aria-pressed", o === "ampl"); pinta(); }
@@ -412,7 +756,8 @@ $("#o-base").onclick = () => opcio("base"); $("#o-ampl").onclick = () => opcio("
 $("#b-ca").onclick = () => { L = "ca"; tradueix(); };
 $("#b-es").onclick = () => { L = "es"; tradueix(); };
 $("#b-pc").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
-addEventListener("keydown", e => { if (e.key === "Escape") { $("#fitxa").classList.remove("obert"); $("#joc").classList.remove("obert"); } });
+addEventListener("keydown", e => { if (e.key === "Escape") { $("#fitxa").classList.remove("obert"); $("#joc").classList.remove("obert");
+  document.querySelectorAll(".capa").forEach(c => c.classList.remove("obert")); } });
 
 // ---------- zoom and pan: buttons, pinch with two fingers, drag with one finger or the mouse, mouse wheel ----------
 let ZOOM = 1;
@@ -503,8 +848,6 @@ function rotols() {
 // ---------- my location: blue dot, updated while walking; notice near a point. Nothing leaves the device ----------
 // Uses the browser's geolocation only on the device; there is no server, no log and nothing is sent anywhere.
 // Kiosk mode (?quiosc) hides the button.
-const QUIOSC = new URLSearchParams(location.search).has("quiosc");
-if (QUIOSC) document.body.classList.add("quiosc");
 let vigila = null, jo = null, primer = true;
 const avisats = new Set();
 function metres(a, b, c, d) { const R = 6371000, r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.hypot(x, y) * R; }
