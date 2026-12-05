@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Azulejos del Pueblo</title>
+<!-- Destination of the single QR code on printed cards (5 dec 2026): Android goes to Google Play with the
+     origin (?src=) in the install referrer; iPhone and computers go to the web demo. -->
+<script>
+(function () {
+  var src = (new URLSearchParams(location.search).get('src') || 'qr').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30) || 'qr';
+  var play = 'https://play.google.com/store/apps/details?id=com.xosomedialab.azulejos&referrer=' +
+    encodeURIComponent('utm_source=' + src + '&utm_medium=qr');
+  var demo = '/azulejos/demo/';
+  window.AZ_LINKS = { play: play, demo: demo };
+  location.replace(/Android/i.test(navigator.userAgent) ? play : demo);
+})();
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #FBF8F1; color: #282830; font: 18px/1.5 system-ui, sans-serif; text-align: center; }
+  a { display: block; margin: 12px auto; padding: 12px 20px; max-width: 280px; border-radius: 12px;
+      background: #1F4A8C; color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <p>Azulejos del Pueblo</p>
+  <a id="play" href="https://play.google.com/store/apps/details?id=com.xosomedialab.azulejos">Android: Google Play</a>
+  <a href="/azulejos/demo/">iPhone y ordenador: demo</a>
+</main>
+<script>if (window.AZ_LINKS) document.getElementById('play').href = window.AZ_LINKS.play;</script>
+</body>
+</html>
