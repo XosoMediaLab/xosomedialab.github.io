@@ -27,7 +27,7 @@
   #map { position:relative; width:1600px; max-width:none; aspect-ratio:1600/1696; }
   #map img { display:block; width:100%; height:auto; user-select:none; -webkit-user-drag:none; }
   .poi { position:absolute; transform:translate(-50%,-100%); border:0; background:none; padding:0; }
-  .poi .pin { width:46px; height:46px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
+  .poi .pin { position:relative; width:46px; height:46px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
               display:grid; place-items:center; background:var(--gris); border:4px solid #fff;
               box-shadow:0 3px 8px rgba(0,0,0,.3); }
   .ic { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
@@ -45,8 +45,13 @@
   .poi .lbl.amaga { display:none; }
   #map.icones .poi .lbl { display:none; }
   .poi:focus-visible .pin { outline:4px solid #E8C45C; }
-  .poi.restaurable .pin { animation:latix 1.6s ease-in-out infinite; }
-  @keyframes latix { 50% { box-shadow:0 0 0 10px rgba(232,196,92,.55); } }
+  /* the glow of a point still to restore: a ring that only fades in and out. Animating the shadow itself made a phone
+     (Honor 90 Lite) redraw the whole map on every frame: 11 frames a second on the map and 21 in the games. */
+  .poi.restaurable .pin::before { content:""; position:absolute; inset:-4px; border-radius:inherit; pointer-events:none;
+                                  box-shadow:0 0 0 10px rgba(232,196,92,.55); opacity:0; will-change:opacity; animation:latix 1.6s ease-in-out infinite; }
+  @keyframes latix { 50% { opacity:1; } }
+  /* while a game covers the screen, the map under it is not drawn at all */
+  body.jugant #mapwrap { visibility:hidden; }
   #opcions { position:absolute; left:12px; top:12px; display:flex; gap:6px; flex-wrap:wrap; }
   #opcions button { border:2px solid var(--cobalt); background:#fff; color:var(--cobalt); border-radius:99px; padding:6px 12px; font-weight:600; box-shadow:0 1px 4px rgba(0,0,0,.2); }
   #opcions button[aria-pressed="true"] { background:var(--cobalt); color:#fff; }
@@ -193,6 +198,32 @@
                    box-shadow:0 2px 6px rgba(0,0,0,.2); text-align:left; line-height:1.25; }
   .cartes button.mal { animation:mal .35s; }
   #fet.err { color:#8a4b1f; }
+  /* restoring animation: only layers that move or fade, so that a phone's graphics chip does all the work */
+  .rest-anim { position:absolute; pointer-events:none; z-index:1; }
+  .rest-anim > * { position:absolute; }
+  .rest-anim .rv { inset:0; overflow:hidden; transform:translateX(-100%); animation:rvA 1.6s cubic-bezier(.45,0,.25,1) forwards; }
+  .rest-anim .rv > svg { position:absolute; inset:0; width:100%; height:100%; transform:translateX(100%); animation:rvA 1.6s cubic-bezier(.45,0,.25,1) forwards; }
+  @keyframes rvA { to { transform:none; } }
+  .rest-anim .llum { top:0; bottom:0; left:0; width:18%; transform:translateX(-50%);
+                     background:linear-gradient(90deg, rgba(255,243,196,0), rgba(255,255,255,.95), rgba(255,243,196,0));
+                     animation:llum 1.6s cubic-bezier(.45,0,.25,1) forwards, fora .3s 1.6s forwards; }
+  @keyframes llum { to { transform:translateX(506%); } }
+  @keyframes fora { to { opacity:0; } }
+  .rest-anim .esp { width:var(--k); height:var(--k); margin:calc(var(--k) / -2) 0 0 calc(var(--k) / -2); background:#fff; opacity:0;
+                    clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); animation:esp .9s var(--d) both; }
+  @keyframes esp { from, to { opacity:0; transform:scale(.4); } 50% { opacity:1; transform:none; } }
+  .rest-anim .tros { left:50%; top:55%; width:var(--q); height:var(--q); margin:calc(var(--q) / -2) 0 0 calc(var(--q) / -2);
+                     border:2px solid #fff; border-radius:3px; opacity:0; animation:tros 1.3s 1.6s both; }
+  @keyframes tros { 0% { opacity:0; transform:none; } 5% { opacity:1; } 60% { transform:translate(var(--dx), var(--dy)); } 70% { opacity:1; }
+                    100% { opacity:0; transform:translate(calc(var(--dx) * 1.1), calc(var(--dy) + var(--cau))); } }
+  .rest-anim .segell-r { width:var(--r); height:var(--r); margin:calc(var(--r) / -2) 0 0 calc(var(--r) / -2); border-radius:50%;
+                         background:rgba(251,248,241,.88); border:calc(var(--r) * .045) solid #1F4A8C; color:#1F4A8C;
+                         box-shadow:inset 0 0 0 calc(var(--r) * .07) rgba(251,248,241,.88), inset 0 0 0 calc(var(--r) * .088) #1F4A8C;
+                         display:grid; place-content:center; text-align:center; opacity:0; animation:segR .55s 1.85s both; }
+  .rest-anim .segell-r b { font:700 calc(var(--r) * .15)/1 Georgia, serif; }
+  .rest-anim .segell-r span { font:700 calc(var(--r) * .095)/1.4 system-ui, sans-serif; letter-spacing:1px; }
+  @keyframes segR { 0% { opacity:0; transform:rotate(-14deg) scale(2.4); } 20% { opacity:1; } 75% { transform:rotate(-14deg) scale(.92); }
+                    100% { opacity:1; transform:rotate(-14deg); } }
   /* the chosen piece: a cobalt frame above its drawing (an outline would stay under the drawing's own layer) */
   .peca { transition:transform .15s; }
   .peca.sel { outline:0; transform:scale(.9); z-index:2; box-shadow:0 4px 12px rgba(0,0,0,.35); }
@@ -499,6 +530,8 @@ function tradueix() {
 
 // The only point of the demo with its finished drawing (worn and restored)
 const DIBUIX = { valldecabres: "valldecabres", estacio: "estacio" };
+// the drawings are decoded ahead, so that opening a game does not wait for them
+addEventListener("load", () => Object.keys(DIBUIX).forEach(id => ["gris", "color"].forEach(v => { const i = new Image(); i.src = `${id}-${v}.webp`; i.decode?.().catch(() => {}); })));
 function pinta() {
   const map = $("#map");
   map.querySelectorAll(".poi").forEach(p => p.remove());
@@ -654,7 +687,10 @@ const FACANA = { panell: facanaSVG, sanefa: portalSVG, lletres: frontoSVG, crono
 // panell: swap tiles of a 3x3 panel; sanefa: complete a tile border; lletres: put back the missing letters of a ceramic sign.
 let ordre = [], sel = -1, actual = null, falten = [];
 const barreja = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// while a game is open the map under it is hidden (a class kept by an observer: a :has() selector made every tap recalculate the styles of the whole page)
+new MutationObserver(() => document.body.classList.toggle("jugant", $("#joc").classList.contains("obert"))).observe($("#joc"), { attributes: true, attributeFilter: ["class"] });
 function joc(p, vist) {
+  $("#joc .rest-anim")?.remove();
   actual = p; $("#fitxa").classList.remove("obert");
   $("#j-nom").textContent = p.nom[L];
   $("#j-ins").textContent = T[L]["ins_" + p.joc];
@@ -757,8 +793,9 @@ function animaCanvi(a, b) {
   if (menysMov() || !Element.prototype.animate) return;
   const t = $("#taulell").children, ra = t[a].getBoundingClientRect(), rb = t[b].getBoundingClientRect();
   const dx = rb.left - ra.left, dy = rb.top - ra.top, o = { duration: 280, easing: "cubic-bezier(.3,.8,.3,1)" };
-  t[a].animate([{ transform: `translate(${dx}px,${dy}px) scale(.9)`, zIndex: 3 }, { transform: "none", zIndex: 3 }], o);
-  t[b].animate([{ transform: `translate(${-dx}px,${-dy}px)`, zIndex: 2 }, { transform: "none", zIndex: 2 }], o);
+  t[a].style.zIndex = 3; t[b].style.zIndex = 2;   // z-index set apart: inside the keyframes it kept the animation off the graphics chip
+  t[a].animate([{ transform: `translate(${dx}px,${dy}px) scale(.9)` }, { transform: "none" }], o).onfinish = () => t[a].style.zIndex = "";
+  t[b].animate([{ transform: `translate(${-dx}px,${-dy}px)` }, { transform: "none" }], o).onfinish = () => t[b].style.zIndex = "";
 }
 function toca(i) {
   let s = -1;
@@ -787,42 +824,32 @@ function acaba() {
   }, menysMov() ? 1800 : 3800);
 }
 function animaRestaura(p) {
-  const f = $("#facana"), a = { svg: FACANA[p.joc](0) }, b = { svg: FACANA[p.joc](1) }, [w, h] = [520, 300], d = 1.6;
-  f.setAttribute("viewBox", `0 0 ${w} ${h}`);
-  if (menysMov() || !f.setCurrentTime) { f.innerHTML = b.svg; return; }
-  const n = v => v.toFixed(1), at = (t, extra = "") => `begin="${n(t)}s" fill="freeze" ${extra}`;
-  let s = a.svg + `<defs><linearGradient id="rLlum" x1="0" x2="1"><stop offset="0" stop-color="#FFF3C4" stop-opacity="0"/>
-    <stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></linearGradient>
-    <clipPath id="rRev"><rect width="0" height="${h}"><animate attributeName="width" from="0" to="${w}" dur="${d}s" ${at(0)} calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1"/></rect></clipPath></defs>`;
-  s += `<g clip-path="url(#rRev)">${b.svg}</g>`;
-  const bw = w * .09;
-  s += `<rect x="${-bw}" width="${bw * 2}" height="${h}" fill="url(#rLlum)"><animate attributeName="x" from="${-bw}" to="${w - bw}" dur="${d}s" ${at(0)} calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1"/>
-    <animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="${d + .3}s" ${at(0)}/></rect>`;
+  // The restored drawing slides in under a band of light, glints follow the light, tile bits burst out and a postmark lands.
+  // All of it is made of layers that only move or fade: repainting the drawing on every frame made a phone stutter.
+  const f = $("#facana"), j = $("#joc");
+  $("#joc .rest-anim")?.remove();
+  if (menysMov()) { ($("#facana").innerHTML = FACANA[p.joc](1)); return; }
+  const rf = f.getBoundingClientRect(), rj = j.getBoundingClientRect(), w = rf.width, h = rf.height, m = Math.min(w, h), n = v => v.toFixed(1), d = 1.6;
+  const a = document.createElement("div"); a.className = "rest-anim"; a.setAttribute("aria-hidden", "true");
+  a.style.cssText = `left:${n(rf.left - rj.left + j.scrollLeft)}px;top:${n(rf.top - rj.top + j.scrollTop)}px;width:${n(w)}px;height:${n(h)}px`;
+  let s = `<div class="rv">${`<svg viewBox="0 0 520 300">${FACANA[p.joc](1)}</svg>`}</div><div class="llum"></div>`;
   // glints, each one when the light has passed over it
   for (let i = 0; i < 12; i++) {
-    const x = w * (.08 + .84 * Math.random()), y = h * (.12 + .7 * Math.random()), k = Math.min(w, h) * (.025 + .02 * Math.random());
-    s += `<path d="M${n(x)} ${n(y - k)}L${n(x + k * .22)} ${n(y - k * .22)}L${n(x + k)} ${n(y)}L${n(x + k * .22)} ${n(y + k * .22)}L${n(x)} ${n(y + k)}L${n(x - k * .22)} ${n(y + k * .22)}L${n(x - k)} ${n(y)}L${n(x - k * .22)} ${n(y - k * .22)}Z" fill="#fff" opacity="0">
-      <animate attributeName="opacity" values="0;1;0" dur=".9s" ${at(d * x / w + .15 + Math.random() * .3)}/></path>`;
+    const x = .08 + .84 * Math.random(), y = .12 + .7 * Math.random(), k = m * (.05 + .04 * Math.random());
+    s += `<i class="esp" style="left:${n(x * 100)}%;top:${n(y * 100)}%;--k:${n(k)}px;--d:${n(d * x + .15 + Math.random() * .3)}s"></i>`;
   }
   // small tile pieces burst out of the facade
-  const cx = w / 2, cy = h * .55, q = Math.min(w, h) * .035, cols = ["#1F4A8C", "#E9C46F", "#B8862B", "#1F4A8C", "#FBF6EA"];
+  const q = m * .07, cols = ["#1F4A8C", "#E9C46F", "#B8862B", "#1F4A8C", "#FBF6EA"];
   for (let i = 0; i < 18; i++) {
-    const ang = Math.PI * 2 * i / 18 + Math.random() * .3, r = Math.min(w, h) * (.32 + .2 * Math.random());
-    const dx = Math.cos(ang) * r, dy = Math.sin(ang) * r * .8 - h * .05;
-    s += `<rect x="${n(cx - q / 2)}" y="${n(cy - q / 2)}" width="${n(q)}" height="${n(q)}" rx="${n(q * .15)}" fill="${cols[i % 5]}" stroke="#fff" stroke-width="${n(q * .08)}" opacity="0">
-      <animateTransform attributeName="transform" type="translate" values="0 0;${n(dx)} ${n(dy)};${n(dx * 1.1)} ${n(dy + h * .12)}" keyTimes="0;.6;1" dur="1.3s" ${at(d)}/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.7;1" dur="1.3s" ${at(d)}/></rect>`;
+    const ang = Math.PI * 2 * i / 18 + Math.random() * .3, r = m * (.32 + .2 * Math.random());
+    s += `<i class="tros" style="--q:${n(q)}px;background:${cols[i % 5]};--dx:${n(Math.cos(ang) * r)}px;--dy:${n(Math.sin(ang) * r * .8 - h * .05)}px;--cau:${n(h * .12)}px"></i>`;
   }
   // the postmark
-  const r = Math.min(w, h) * .15, sx = w - r * 1.35, sy = r * 1.3;
-  s += `<g opacity="0" transform="translate(${n(sx)} ${n(sy)})"><g transform="rotate(-14)">
-    <animateTransform attributeName="transform" type="scale" values="2.4;.92;1" keyTimes="0;.75;1" dur=".55s" ${at(d + .25)} additive="sum"/>
-    <circle r="${n(r)}" fill="#FBF8F1" fill-opacity=".88" stroke="#1F4A8C" stroke-width="${n(r * .09)}"/><circle r="${n(r * .8)}" fill="none" stroke="#1F4A8C" stroke-width="${n(r * .035)}"/>
-    <text y="${n(-r * .12)}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${n(r * .3)}" fill="#1F4A8C">MANISES</text>
-    <text y="${n(r * .3)}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="${n(r * .19)}" letter-spacing="1" fill="#1F4A8C">${T[L].segellRest}</text></g>
-    <animate attributeName="opacity" values="0;1" dur=".2s" ${at(d + .25)}/></g>`;
-  f.innerHTML = s;
-  f.setCurrentTime(0); f.unpauseAnimations();
+  const r = m * .3;
+  s += `<div class="segell-r" style="--r:${n(r)}px;left:${n(w - r * .675)}px;top:${n(r * .65)}px"><b>MANISES</b><span>${T[L].segellRest}</span></div>`;
+  a.innerHTML = s; j.appendChild(a);
+  // once the light has passed, the facade under the layers is the restored one
+  setTimeout(() => { if (actual === p && j.contains(a)) ($("#facana").innerHTML = FACANA[p.joc](1)); }, d * 1000 + 50);
 }
 
 // ---------- the station game, as in the full prototype: tap the facts of the town in their order ----------
