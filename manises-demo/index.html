@@ -10,6 +10,7 @@
 <style>
   :root { --crema:#FBF8F1; --paper:#F1E9D8; --cobalt:#1F4A8C; --or:#B8862B; --tinta:#2A2A33; --gris:#8A8478; }
   * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
   html, body { margin:0; height:100%; background:var(--crema); color:var(--tinta);
                font:17px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
   button { font:inherit; cursor:pointer; }
@@ -140,7 +141,7 @@
   #joc.obert { display:flex; }
   #joc h2 { margin:6px 0 2px; font:700 1.3rem Georgia, serif; color:var(--cobalt); text-align:center; }
   #joc p.ins { margin:0 0 10px; text-align:center; max-width:520px; }
-  #facana { width:min(92vw, 520px); }
+  #facana { width:min(92vw, 520px); flex:none; max-height:34vh; }
   #taulell { margin-top:12px !important; display:grid; grid-template-columns:repeat(3,1fr); gap:3px; width:min(72vw, 330px); margin:0 auto;
              background:#d9cbb0; padding:3px; border-radius:6px; }
   .peca { aspect-ratio:1; border:0; padding:0; background:#fff; position:relative; overflow:hidden; border-radius:2px; }
@@ -160,6 +161,8 @@
   .poi .dib { position:absolute; left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); width:88px; height:65px; border:3px solid #fff;
               border-radius:8px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.3); background:#fff; }
   #map .poi .dib img { width:100%; height:100%; object-fit:cover; }
+  /* the station is just below Valldecabres: its drawing goes under the pin, so that the two do not cover each other */
+  .poi[data-id="estacio"] .dib { top:calc(100% + 6px); bottom:auto; }
   .poi.restaurat .dib { border-color:#E8C45C; }
   #map.icones .poi .dib { display:none; }
   #b-1945 { position:absolute; right:12px; top:176px; height:48px; padding:0 10px; border-radius:12px; border:0; background:#fff; color:var(--cobalt);
@@ -174,6 +177,27 @@
   #facana { contain:paint; will-change:transform; }
   .peca { contain:paint; }
   .peca svg { left:0; top:0; will-change:transform; }
+  .visual { width:100%; display:flex; justify-content:center; }
+  .visual svg { width:100%; max-width:440px; height:auto; display:block; }
+  .passos { list-style:none; margin:0; padding:0; width:100%; display:grid; gap:6px; }
+  .passos li { display:flex; align-items:center; gap:10px; min-height:44px; padding:6px 10px; border-radius:10px;
+               background:#efe7d6; outline:2px dashed #b9b09f; outline-offset:-4px; color:transparent; }
+  .passos li b { flex:none; width:58px; height:32px; border-radius:16px; display:grid; place-items:center; background:#fff; color:var(--gris); font:700 .95rem Georgia, serif; }
+  .passos li.prox { background:#f6e7b5; }
+  .passos li.ok { background:#fff; outline:0; color:var(--tinta); box-shadow:0 1px 3px rgba(0,0,0,.15); }
+  .passos li.nou { animation:entra .35s ease-out; }
+  .passos li.ok b { background:var(--cobalt); color:#fff; }
+  @keyframes entra { 0% { transform:translateY(-6px); opacity:0; } }
+  .cartes { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .cartes button { border:0; border-radius:10px; padding:10px 14px; background:#fff; color:var(--tinta); font-weight:600; max-width:260px;
+                   box-shadow:0 2px 6px rgba(0,0,0,.2); text-align:left; line-height:1.25; }
+  .cartes button.mal { animation:mal .35s; }
+  #fet.err { color:#8a4b1f; }
+  /* the chosen piece: a cobalt frame above its drawing (an outline would stay under the drawing's own layer) */
+  .peca { transition:transform .15s; }
+  .peca.sel { outline:0; transform:scale(.9); z-index:2; box-shadow:0 4px 12px rgba(0,0,0,.35); }
+  .peca.sel::before { content:""; position:absolute; inset:0; z-index:2; border:4px solid var(--cobalt); box-shadow:inset 0 0 0 2px #fff; border-radius:2px; }
+  .peca.be::after { z-index:1; }
 </style>
 </head>
 <body>
@@ -279,7 +303,8 @@ const T = {
         mal:"Esta no hi va. Prova'n una altra.", blau:"blava", or:"daurada", amunt:"cap amunt", avall:"cap avall", buit:"buit",
         pista:"Pista", salta:"Veure la fitxa sense jugar", ix:"Tornar al mapa", restaura:"Restaura-la",
         passaport:"Passaport", prompte:"Pròximament", fet:"Restaurat. Ara pots llegir-ne la història.",
-        veureJoc:"Veure el joc resolt", tornaJugar:"Tornar a jugar", tornaFitxa:"Tornar a la fitxa", vistFet:"Ja està restaurat. Així va quedar.",
+        veureJoc:"Veure el joc resolt", tornaJugar:"Tornar a jugar", tornaFitxa:"Tornar a la fitxa", vistFet:"Ja està restaurat. Així va quedar.", segellRest:"RESTAURAT",
+        ins_cronologia:"Ací començava el viatge en tren. Ordena estos fets de Manises, del més antic al més recent.",
         abans:"Desgastada", ara:"Restaurada", llisca:"Llisca per a comparar", compara:"Comparar desgastada i restaurada",
         paTit:"Passaport de la Ruta de la Ceràmica", segells:(a,b)=>`${a} de ${b} segells`,
         paNota:"Cada punt restaurat posa un segell; el museu, en obrir la seua fitxa. Es guarda només en aquest dispositiu.",
@@ -307,7 +332,8 @@ const T = {
         mal:"Esa no va ahí. Prueba con otra.", blau:"azul", or:"dorada", amunt:"hacia arriba", avall:"hacia abajo", buit:"vacío",
         pista:"Pista", salta:"Ver la ficha sin jugar", ix:"Volver al mapa", restaura:"Restáurala",
         passaport:"Pasaporte", prompte:"Próximamente", fet:"Restaurado. Ahora puedes leer su historia.",
-        veureJoc:"Ver el juego resuelto", tornaJugar:"Volver a jugar", tornaFitxa:"Volver a la ficha", vistFet:"Ya está restaurado. Así quedó.",
+        veureJoc:"Ver el juego resuelto", tornaJugar:"Volver a jugar", tornaFitxa:"Volver a la ficha", vistFet:"Ya está restaurado. Así quedó.", segellRest:"RESTAURADO",
+        ins_cronologia:"Aquí empezaba el viaje en tren. Ordena estos hechos de Manises, del más antiguo al más reciente.",
         abans:"Desgastada", ara:"Restaurada", llisca:"Desliza para comparar", compara:"Comparar desgastada y restaurada",
         paTit:"Pasaporte de la Ruta de la Cerámica", segells:(a,b)=>`${a} de ${b} sellos`,
         paNota:"Cada punto restaurado pone un sello; el museo, al abrir su ficha. Se guarda solo en este dispositivo.",
@@ -346,7 +372,7 @@ const PUNTS = [
     text:{ ca:"Antiga fàbrica i casa de la família Huerta Aviñó. La façana és de taulells blau cobalt sobre blanc, amb escenes del comerç i la fabricació pensades com a publicitat de la casa. Hui acull el Museu de la Fotografia i el Jutjat de Pau.",
            es:"Antigua fábrica y casa de la familia Huerta Aviñó. La fachada es de azulejos azul cobalto sobre blanco, con escenas del comercio y la fabricación pensadas como publicidad de la casa. Hoy acoge el Museo de la Fotografía y el Juzgado de Paz." },
     font:"turisme.dival.es; Ruta de la Ceràmica; Catàleg C-2.41 i C-3.28; manises.es (Jutjat de Pau)" },
-  { id:"estacio", tipus:"prompte", ico:"tren", lat:39.48962, lon:-0.45906, base:true, lbl:"esq",
+  { id:"estacio", tipus:"joc", joc:"cronologia", ico:"tren", lat:39.48962, lon:-0.45906, base:true, lbl:"esq",
     nom:{ ca:"Antiga Estació", es:"Antigua Estación" },
     meta:{ ca:"Carrer de Murillo · Tourist Info · des de 1889", es:"Calle Murillo · Tourist Info · desde 1889" },
     text:{ ca:"L'estació de la línia València-Llíria, en servei des de 1889, té la façana decorada amb taulells pintats d'estil del segle XVIII. Hui és l'oficina de turisme i el punt de partida de la Ruta de la Ceràmica.",
@@ -472,7 +498,7 @@ function tradueix() {
 }
 
 // The only point of the demo with its finished drawing (worn and restored)
-const DIBUIX = { valldecabres: "valldecabres" };
+const DIBUIX = { valldecabres: "valldecabres", estacio: "estacio" };
 function pinta() {
   const map = $("#map");
   map.querySelectorAll(".poi").forEach(p => p.remove());
@@ -548,9 +574,9 @@ function activaCompara(c) {
 // ---------- facade: provisional illustration from the written description (neo-Gothic gate inspired by the Llotja,
 // ogee arch with an "Alhambra-type" vase in relief). To be redrawn from our own photo taken from the street.
 const provisional = net => net ? "" : `<text x="260" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#6b6455">Il·lustració provisional</text>`;
-function facanaSVG(restaurat) {
-  return `<image href="valldecabres-${restaurat ? "color" : "gris"}.webp" x="0" y="0" width="520" height="300" preserveAspectRatio="xMidYMid slice"/>`;
-}
+// the finished drawings, worn or restored, as images: the lettering looks the same on every phone
+const imatge = (id, restaurat) => `<image href="${id}-${restaurat ? "color" : "gris"}.webp" x="0" y="0" width="520" height="300" preserveAspectRatio="xMidYMid slice"/>`;
+const facanaSVG = restaurat => imatge("valldecabres", restaurat);
 function facanaProvisional(restaurat, _, net) {
   const pedra = restaurat ? "#E9DCC2" : "#BDB6AA", ombra = restaurat ? "#C9B48E" : "#A39C90",
         mur = restaurat ? "#D8B48A" : "#B7AFA3", porta = restaurat ? "#5B3E2B" : "#77716A";
@@ -622,7 +648,7 @@ function frontoSVG(restaurat, falten, net) {
   s += `<path d="M290 300 V214 a30 30 0 0 1 60 0 V300Z" fill="${restaurat ? "#6A4A31" : "#77716A"}" stroke="${pedra}" stroke-width="6"/>`;
   return s + provisional(net);
 }
-const FACANA = { panell: facanaSVG, sanefa: portalSVG, lletres: frontoSVG };
+const FACANA = { panell: facanaSVG, sanefa: portalSVG, lletres: frontoSVG, cronologia: r => imatge("estacio", r) };
 
 // ---------- mini-games. All of them with simple taps, no dragging ----------
 // panell: swap tiles of a 3x3 panel; sanefa: complete a tile border; lletres: put back the missing letters of a ceramic sign.
@@ -638,6 +664,13 @@ function joc(p, vist) {
   $("#j-salta").textContent = vist ? T[L].tornaFitxa : T[L].salta;
   $("#taulell").style.display = p.joc === "panell" ? "" : "none";
   $("#zona").classList.toggle("obert", p.joc !== "panell");
+  $("#fet").classList.remove("err");
+  if (JOCS[p.joc]) {
+    $("#facana").innerHTML = FACANA[p.joc](0); JOCS[p.joc].inicia();
+    if (vist) return mostraResolt(p);
+    $("#joc").classList.add("obert"); $("#zona button")?.focus();
+    return;
+  }
   if (p.joc === "panell") {
     $("#facana").innerHTML = facanaSVG(0);
     do { ordre = [...Array(9).keys()].sort(() => Math.random() - .5); } while (ordre.filter((v, i) => v === i).length > 2);
@@ -652,7 +685,8 @@ function joc(p, vist) {
   $(p.joc === "panell" ? "#taulell .peca" : "#zona .tria button").focus();
 }
 function mostraResolt(p) {
-  if (p.joc === "panell") { ordre = [...Array(9).keys()]; sel = -1; dibuixaTaulell(); }
+  if (JOCS[p.joc]) JOCS[p.joc].resolt();
+  else if (p.joc === "panell") { ordre = [...Array(9).keys()]; sel = -1; dibuixaTaulell(); }
   else { falten = []; dibuixaZona(false); }
   $("#opc")?.remove();
   $("#joc").querySelectorAll("#taulell button").forEach(b => b.disabled = true);
@@ -718,29 +752,130 @@ function dibuixaTaulell() {
     b.firstChild.style.transform = `translate(${-(v % 3) * 100 / 3}%, ${-Math.floor(v / 3) * 100 / 3}%)`;
   });
 }
+// the two swapped pieces fly to each other's place
+function animaCanvi(a, b) {
+  if (menysMov() || !Element.prototype.animate) return;
+  const t = $("#taulell").children, ra = t[a].getBoundingClientRect(), rb = t[b].getBoundingClientRect();
+  const dx = rb.left - ra.left, dy = rb.top - ra.top, o = { duration: 280, easing: "cubic-bezier(.3,.8,.3,1)" };
+  t[a].animate([{ transform: `translate(${dx}px,${dy}px) scale(.9)`, zIndex: 3 }, { transform: "none", zIndex: 3 }], o);
+  t[b].animate([{ transform: `translate(${-dx}px,${-dy}px)`, zIndex: 2 }, { transform: "none", zIndex: 2 }], o);
+}
 function toca(i) {
+  let s = -1;
   if (sel < 0) { sel = i; }
   else if (sel === i) { sel = -1; }
-  else { [ordre[sel], ordre[i]] = [ordre[i], ordre[sel]]; sel = -1; }
+  else { s = sel; [ordre[s], ordre[i]] = [ordre[i], ordre[s]]; sel = -1; }
   dibuixaTaulell();
+  if (s >= 0) animaCanvi(s, i);
   if (ordre.every((v, k) => v === k)) acaba();
   else $("#taulell .peca:nth-child(" + (i + 1) + ")").focus();
 }
 $("#j-pista").onclick = () => {
+  if (JOCS[actual.joc]) return JOCS[actual.joc].pista();
   if (actual.joc !== "panell") { if (!falten.length) return; falten = falten.slice(1); dibuixaZona(false); if (!falten.length) acaba(); return; }
   const k = ordre.findIndex((v, i) => v !== i); if (k < 0) return;
   const j = ordre.indexOf(k); [ordre[k], ordre[j]] = [ordre[j], ordre[k]]; sel = -1; dibuixaTaulell(); if (ordre.every((v, i) => v === i)) acaba(); };
 function acaba() {
   const nou = !estat.restaurats.has(actual.id), p = actual;
   estat.restaurats.add(p.id); desa();
-  $("#facana").innerHTML = FACANA[p.joc](1);
-  $("#fet").textContent = T[L].fet;
+  animaRestaura(p);
+  $("#fet").textContent = T[L].fet; $("#fet").classList.remove("err");
   setTimeout(() => {
     if (actual !== p || !$("#joc").classList.contains("obert")) return;
     $("#joc").classList.remove("obert"); pinta(); obri(p);
     if (nou) avis(T[L].nouSegell(p.nom[L]), T[L].veurePass, () => passaport(p.id));
-  }, 1800);
+  }, menysMov() ? 1800 : 3800);
 }
+function animaRestaura(p) {
+  const f = $("#facana"), a = { svg: FACANA[p.joc](0) }, b = { svg: FACANA[p.joc](1) }, [w, h] = [520, 300], d = 1.6;
+  f.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  if (menysMov() || !f.setCurrentTime) { f.innerHTML = b.svg; return; }
+  const n = v => v.toFixed(1), at = (t, extra = "") => `begin="${n(t)}s" fill="freeze" ${extra}`;
+  let s = a.svg + `<defs><linearGradient id="rLlum" x1="0" x2="1"><stop offset="0" stop-color="#FFF3C4" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></linearGradient>
+    <clipPath id="rRev"><rect width="0" height="${h}"><animate attributeName="width" from="0" to="${w}" dur="${d}s" ${at(0)} calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1"/></rect></clipPath></defs>`;
+  s += `<g clip-path="url(#rRev)">${b.svg}</g>`;
+  const bw = w * .09;
+  s += `<rect x="${-bw}" width="${bw * 2}" height="${h}" fill="url(#rLlum)"><animate attributeName="x" from="${-bw}" to="${w - bw}" dur="${d}s" ${at(0)} calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1"/>
+    <animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="${d + .3}s" ${at(0)}/></rect>`;
+  // glints, each one when the light has passed over it
+  for (let i = 0; i < 12; i++) {
+    const x = w * (.08 + .84 * Math.random()), y = h * (.12 + .7 * Math.random()), k = Math.min(w, h) * (.025 + .02 * Math.random());
+    s += `<path d="M${n(x)} ${n(y - k)}L${n(x + k * .22)} ${n(y - k * .22)}L${n(x + k)} ${n(y)}L${n(x + k * .22)} ${n(y + k * .22)}L${n(x)} ${n(y + k)}L${n(x - k * .22)} ${n(y + k * .22)}L${n(x - k)} ${n(y)}L${n(x - k * .22)} ${n(y - k * .22)}Z" fill="#fff" opacity="0">
+      <animate attributeName="opacity" values="0;1;0" dur=".9s" ${at(d * x / w + .15 + Math.random() * .3)}/></path>`;
+  }
+  // small tile pieces burst out of the facade
+  const cx = w / 2, cy = h * .55, q = Math.min(w, h) * .035, cols = ["#1F4A8C", "#E9C46F", "#B8862B", "#1F4A8C", "#FBF6EA"];
+  for (let i = 0; i < 18; i++) {
+    const ang = Math.PI * 2 * i / 18 + Math.random() * .3, r = Math.min(w, h) * (.32 + .2 * Math.random());
+    const dx = Math.cos(ang) * r, dy = Math.sin(ang) * r * .8 - h * .05;
+    s += `<rect x="${n(cx - q / 2)}" y="${n(cy - q / 2)}" width="${n(q)}" height="${n(q)}" rx="${n(q * .15)}" fill="${cols[i % 5]}" stroke="#fff" stroke-width="${n(q * .08)}" opacity="0">
+      <animateTransform attributeName="transform" type="translate" values="0 0;${n(dx)} ${n(dy)};${n(dx * 1.1)} ${n(dy + h * .12)}" keyTimes="0;.6;1" dur="1.3s" ${at(d)}/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.7;1" dur="1.3s" ${at(d)}/></rect>`;
+  }
+  // the postmark
+  const r = Math.min(w, h) * .15, sx = w - r * 1.35, sy = r * 1.3;
+  s += `<g opacity="0" transform="translate(${n(sx)} ${n(sy)})"><g transform="rotate(-14)">
+    <animateTransform attributeName="transform" type="scale" values="2.4;.92;1" keyTimes="0;.75;1" dur=".55s" ${at(d + .25)} additive="sum"/>
+    <circle r="${n(r)}" fill="#FBF8F1" fill-opacity=".88" stroke="#1F4A8C" stroke-width="${n(r * .09)}"/><circle r="${n(r * .8)}" fill="none" stroke="#1F4A8C" stroke-width="${n(r * .035)}"/>
+    <text y="${n(-r * .12)}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="${n(r * .3)}" fill="#1F4A8C">MANISES</text>
+    <text y="${n(r * .3)}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="${n(r * .19)}" letter-spacing="1" fill="#1F4A8C">${T[L].segellRest}</text></g>
+    <animate attributeName="opacity" values="0;1" dur=".2s" ${at(d + .25)}/></g>`;
+  f.innerHTML = s;
+  f.setCurrentTime(0); f.unpauseAnimations();
+}
+
+// ---------- the station game, as in the full prototype: tap the facts of the town in their order ----------
+// a wrong answer is said in a sober brown, not in the green of a finished game
+function error(t) { $("#fet").textContent = t; $("#fet").classList.add("err"); }
+const sacseja = b => { b.classList.remove("mal"); void b.offsetWidth; b.classList.add("mal"); };
+let J = null;   // state of the game being played
+// Ordering game (museum, station, Els Filtres): tap the steps, or the facts, in their order.
+function ordena(c) {
+  let o; do { o = barreja([...Array(c.passos.length).keys()]); } while (o.every((v, i) => v === i));
+  J = { c, k: 0, ordre: o }; dibuixaOrdena();
+}
+function dibuixaOrdena() {
+  const { c, k, ordre } = J, n = c.passos.length;
+  let h = c.visual ? `<div class="visual" aria-hidden="true">${c.visual(k)}</div><ol class="passos">` : `<ol class="passos">`;
+  for (let i = 0; i < n; i++) h += i < k ? `<li class="ok${i === k - 1 && !J.resolt ? " nou" : ""}"><b>${c.num ? c.num(i) : i + 1}</b><span>${c.passos[i][L]}</span></li>`
+    : `<li class="${i === k ? "prox" : ""}"><b>${c.num ? "?" : i + 1}</b><span class="sr">${T[L].buit}</span></li>`;
+  $("#zona").innerHTML = h + `</ol><div class="cartes" id="opc"></div>`;
+  for (const i of ordre) {
+    if (i < k) continue;
+    const b = document.createElement("button"); b.textContent = c.passos[i][L];
+    b.onclick = () => { if (i !== J.k) { error(T[L].mal); sacseja(b); } else avancaOrdena(); };
+    $("#opc").appendChild(b);
+  }
+}
+function avancaOrdena() {
+  if (!J || J.k >= J.c.passos.length) return;
+  J.k++; $("#fet").textContent = ""; dibuixaOrdena();
+  if (J.k === J.c.passos.length) acaba(); else $("#opc button")?.focus();
+}
+
+// Station: dates of the town, all taken from the sheets of the map.
+const ANYS = [1273, 1734, 1889, 1914, 1967];
+const CRONO = {
+  passos: [
+    { ca:"Primera cita escrita dels Arcs", es:"Primera mención escrita de Els Arcs", en:"First written mention of Els Arcs", fr:"Première mention écrite d'Els Arcs" },
+    { ca:"Comencen les obres de l'església de Sant Joan", es:"Empiezan las obras de la iglesia de San Juan", en:"Work begins on the church of Sant Joan", fr:"Début des travaux de l'église de Sant Joan" },
+    { ca:"Arriba el tren: s'obri esta estació", es:"Llega el tren: se abre esta estación", en:"The train arrives: this station opens", fr:"Le train arrive : cette gare ouvre" },
+    { ca:"Naix l'Escola de Ceràmica", es:"Nace la Escuela de Cerámica", en:"The School of Ceramics opens", fr:"Naissance de l'école de céramique" },
+    { ca:"El museu passa a ser municipal", es:"El museo pasa a ser municipal", en:"The museum becomes municipal", fr:"Le musée devient municipal" } ],
+  num: i => ANYS[i],
+  visual(k) {
+    const x = a => 30 + (a - 1250) / 750 * 380;
+    // one tick per century; the dates go above and below the line in turn, so that close ones do not overlap
+    let s = `<svg viewBox="0 0 440 80"><path d="M20 40H420" stroke="#8A8478" stroke-width="3"/>`;
+    for (let a = 1300; a <= 2000; a += 100) s += `<path d="M${x(a)} 35v10" stroke="#b9b09f" stroke-width="2"/>`;
+    for (let i = 0; i < k; i++) s += `<circle cx="${x(ANYS[i])}" cy="40" r="8" fill="#1F4A8C" stroke="#fff" stroke-width="2"/><text x="${x(ANYS[i])}" y="${i % 2 ? 70 : 22}" text-anchor="middle" font-size="14" font-weight="700" fill="#1F4A8C">${ANYS[i]}</text>`;
+    return s + `</svg>`;
+  } };
+
+const JOCS = { cronologia: { inicia: () => ordena(CRONO), pista: avancaOrdena, resolt: resolOrdena } };
+function resolOrdena() { J.k = J.c.passos.length; J.resolt = true; dibuixaOrdena(); }
+const menysMov = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // ---------- passport of the route: one stamp per point; the postcard when every playable point is restored ----------
 function passaport(nou) {
