@@ -211,6 +211,7 @@
   <div id="fet" aria-live="polite"></div>
   <div class="peus">
     <button class="btn sec" id="j-pista" data-t="pista">Pista</button>
+    <button class="btn" id="j-torna" hidden></button>
     <button class="btn sec" id="j-salta" data-t="salta">Veure la fitxa sense jugar</button>
     <button class="btn sec" id="j-ix" data-t="ix">Tornar al mapa</button>
   </div>
@@ -265,9 +266,10 @@
 "use strict";
 // ---------- texts ----------
 const T = {
-  ca: { zonaEt:"Mapa il·lustrat · mostra", bl1945:"1945", blAudio:"Audioguia", blCam:"Mira-ho amb la càmera", blInclos:"Inclòs a la proposta",
+  ca: { zonaEt:"Mapa il·lustrat · mostra", bl1945:"1945", blAudio:"Audioguia", blCam:"Mira-ho amb la càmera", bl3d:"En 3D", blInclos:"Inclòs a la proposta",
         bl1945T:"Inclòs a la proposta ampliada: la foto aèria de 1945 davall del mapa de hui, amb les fàbriques de ceràmica dels anys vint.",
         blAudioT:"Inclòs a la proposta ampliada: audioguia amb veus de Manises, de terrissers, veïns i personal del museu.",
+        bl3dT:"Ara és un dibuix en 2D. Com a ampliació futura, el monument es podrà veure modelat en 3D, fidel a les fotos.",
         blCamT:"Inclòs a la proposta ampliada: amb la càmera del mòbil, la façana restaurada apareix damunt de la real.",
         titol:"Manises, ciutat de ceràmica", sub:"Restaura el teu poble", pantalla:"Pantalla completa",
         proto:"Prototip per a la proposta al Museu de Ceràmica de Manises. Il·lustracions i textos provisionals.",
@@ -277,6 +279,7 @@ const T = {
         mal:"Esta no hi va. Prova'n una altra.", blau:"blava", or:"daurada", amunt:"cap amunt", avall:"cap avall", buit:"buit",
         pista:"Pista", salta:"Veure la fitxa sense jugar", ix:"Tornar al mapa", restaura:"Restaura-la",
         passaport:"Passaport", prompte:"Pròximament", fet:"Restaurat. Ara pots llegir-ne la història.",
+        veureJoc:"Veure el joc resolt", tornaJugar:"Tornar a jugar", tornaFitxa:"Tornar a la fitxa", vistFet:"Ja està restaurat. Així va quedar.",
         abans:"Desgastada", ara:"Restaurada", llisca:"Llisca per a comparar", compara:"Comparar desgastada i restaurada",
         paTit:"Passaport de la Ruta de la Ceràmica", segells:(a,b)=>`${a} de ${b} segells`,
         paNota:"Cada punt restaurat posa un segell; el museu, en obrir la seua fitxa. Es guarda només en aquest dispositiu.",
@@ -291,9 +294,10 @@ const T = {
         foto:"Foto del museu<br>(pendent del permís)", aci:"Ací comença la ruta", tanca:"Tanca", veure:"Veure la fitxa",
         font:"Font", jo:"On soc?", aprop:n=>`Estàs al costat de: ${n}`, fora:"Estàs fora del centre de Manises. El mapa et seguirà quan hi arribes.",
         nopermis:"Sense permís d'ubicació. El mapa funciona igual.", nogps:"Aquest dispositiu no dona la ubicació. El mapa funciona igual." },
-  es: { zonaEt:"Mapa ilustrado · muestra", bl1945:"1945", blAudio:"Audioguía", blCam:"Míralo con la cámara", blInclos:"Incluido en la propuesta",
+  es: { zonaEt:"Mapa ilustrado · muestra", bl1945:"1945", blAudio:"Audioguía", blCam:"Míralo con la cámara", bl3d:"En 3D", blInclos:"Incluido en la propuesta",
         bl1945T:"Incluido en la propuesta ampliada: la foto aérea de 1945 bajo el mapa de hoy, con las fábricas de cerámica de los años veinte.",
         blAudioT:"Incluido en la propuesta ampliada: audioguía con voces de Manises, de alfareros, vecinos y personal del museo.",
+        bl3dT:"Ahora es un dibujo en 2D. Como ampliación futura, el monumento se podrá ver modelado en 3D, fiel a las fotos.",
         blCamT:"Incluido en la propuesta ampliada: con la cámara del móvil, la fachada restaurada aparece sobre la real.",
         titol:"Manises, ciudad de cerámica", sub:"Restaura tu pueblo", pantalla:"Pantalla completa",
         proto:"Prototipo para la propuesta al Museu de Ceràmica de Manises. Ilustraciones y textos provisionales.",
@@ -303,6 +307,7 @@ const T = {
         mal:"Esa no va ahí. Prueba con otra.", blau:"azul", or:"dorada", amunt:"hacia arriba", avall:"hacia abajo", buit:"vacío",
         pista:"Pista", salta:"Ver la ficha sin jugar", ix:"Volver al mapa", restaura:"Restáurala",
         passaport:"Pasaporte", prompte:"Próximamente", fet:"Restaurado. Ahora puedes leer su historia.",
+        veureJoc:"Ver el juego resuelto", tornaJugar:"Volver a jugar", tornaFitxa:"Volver a la ficha", vistFet:"Ya está restaurado. Así quedó.",
         abans:"Desgastada", ara:"Restaurada", llisca:"Desliza para comparar", compara:"Comparar desgastada y restaurada",
         paTit:"Pasaporte de la Ruta de la Cerámica", segells:(a,b)=>`${a} de ${b} sellos`,
         paNota:"Cada punto restaurado pone un sello; el museo, al abrir su ficha. Se guarda solo en este dispositivo.",
@@ -423,6 +428,7 @@ const ICONES = {
   cascos: "M4 15v-3a8 8 0 0 1 16 0v3 M4 15h3v5H5a1 1 0 0 1-1-1z M20 15h-3v5h2a1 1 0 0 0 1-1z",
   camera: "M4 8h3l2-3h6l2 3h3v11H4z M12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",
   candau: "M6 11h12v10H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+  cub: "M12 3l8 4.5v9L12 21l-8-4.5v-9z M4 7.5l8 4.5 8-4.5 M12 12v9",
   vas: "M9.5 3h5 M10.5 3v3C6.5 8 6.5 15 9.5 18L9 21h6l-.5-3c3-3 3-10-1-12V3 M7.5 11C4.5 10.5 4.5 7 7.8 7 M16.5 11c3-.5 3-4-.3-4 M8 13h8",
   esglesia: "M12 2v4 M10 4h4 M7 11a5 5 0 0 1 10 0 M5 11h14 M6 11v10 M18 11v10 M4 21h16 M10 21v-4a2 2 0 0 1 4 0v4",
   edifici: "M4 21V7h16v14 M3 21h18 M3 7l9-4 9 4 M7 10h3v3H7z M14 10h3v3h-3z M7 16h3v3H7z M14 16h3v5",
@@ -495,13 +501,14 @@ function obri(p) {
   const rest = estat.restaurats.has(p.id);
   let h = "";
   if (p.tipus === "joc" && !rest) h += `<button class="btn" id="f-joc">${T[L].restaura}</button>`;
-  if (p.tipus === "joc" && rest) h += comparaHTML(p);
+  if (p.tipus === "joc" && rest) h += comparaHTML(p) + `<button class="btn sec" id="f-vist">${T[L].veureJoc}</button>`;
   else if (p.tipus === "joc") h += `<svg viewBox="0 0 520 300" style="width:100%;margin-top:10px" aria-hidden="true">${FACANA[p.joc](0)}</svg>`;
   h += `<p>${p.text[L]}</p><div class="foto">${T[L].foto}</div><p class="font">${T[L].font}: ${p.font}</p>`;
-  h = `<div class="bloc">${xip("cascos", "blAudio")}${xip("camera", "blCam")}</div><p class="bloc-t" id="bloc-t" hidden></p>` + h;
+  h = `<div class="bloc">${xip("cascos", "blAudio")}${xip("camera", "blCam")}${DIBUIX[p.id] ? xip("cub", "bl3d") : ""}</div><p class="bloc-t" id="bloc-t" hidden></p>` + h;
   $("#f-cos").innerHTML = h;
   document.querySelectorAll("#f-cos .xip").forEach(b => b.onclick = () => { const t = $("#bloc-t"); t.textContent = T[L][b.dataset.k + "T"]; t.hidden = false; });
   const bj = $("#f-joc"); if (bj) bj.onclick = () => joc(p);
+  const bv = $("#f-vist"); if (bv) bv.onclick = () => joc(p, true);
   const c = $("#f-cos .compara"); if (c) activaCompara(c);
   $("#fitxa").classList.add("obert"); $("#tanca").focus();
   // the museum stamp is given by opening its sheet: it is where the route starts
@@ -621,11 +628,14 @@ const FACANA = { panell: facanaSVG, sanefa: portalSVG, lletres: frontoSVG };
 // panell: swap tiles of a 3x3 panel; sanefa: complete a tile border; lletres: put back the missing letters of a ceramic sign.
 let ordre = [], sel = -1, actual = null, falten = [];
 const barreja = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function joc(p) {
+function joc(p, vist) {
   actual = p; $("#fitxa").classList.remove("obert");
   $("#j-nom").textContent = p.nom[L];
   $("#j-ins").textContent = T[L]["ins_" + p.joc];
   $("#fet").textContent = "";
+  // "see it solved" shows the finished puzzle, with a button to play it again
+  $("#j-pista").hidden = !!vist; $("#j-torna").hidden = !vist; $("#j-torna").textContent = T[L].tornaJugar;
+  $("#j-salta").textContent = vist ? T[L].tornaFitxa : T[L].salta;
   $("#taulell").style.display = p.joc === "panell" ? "" : "none";
   $("#zona").classList.toggle("obert", p.joc !== "panell");
   if (p.joc === "panell") {
@@ -637,9 +647,20 @@ function joc(p) {
     falten = barreja([...Array(n).keys()]).slice(0, p.joc === "sanefa" ? 3 : 4).sort((a, b) => a - b);
     dibuixaZona(true);
   }
+  if (vist) return mostraResolt(p);
   $("#joc").classList.add("obert");
   $(p.joc === "panell" ? "#taulell .peca" : "#zona .tria button").focus();
 }
+function mostraResolt(p) {
+  if (p.joc === "panell") { ordre = [...Array(9).keys()]; sel = -1; dibuixaTaulell(); }
+  else { falten = []; dibuixaZona(false); }
+  $("#opc")?.remove();
+  $("#joc").querySelectorAll("#taulell button").forEach(b => b.disabled = true);
+  $("#facana").innerHTML = FACANA[p.joc](1);
+  $("#fet").textContent = T[L].vistFet;
+  $("#joc").classList.add("obert"); $("#j-torna").focus();
+}
+$("#j-torna").onclick = () => joc(actual);
 function dibuixaZona(nou) {
   const p = actual, z = $("#zona");
   $("#facana").innerHTML = FACANA[p.joc](0, falten);
@@ -692,7 +713,7 @@ function dibuixaTaulell() {
       b.innerHTML = `<svg viewBox="0 0 300 300"><use href="#panell"/></svg>`; b.onclick = () => toca(i); t.appendChild(b); } }
   ordre.forEach((v, i) => {
     const b = t.children[i];
-    b.className = "peca" + (v === i ? " be" : "") + (i === sel ? " sel" : "");
+    b.className = "peca" + (v === i ? " be" : "") + (i === sel ? " sel" : ""); b.disabled = false;
     b.setAttribute("aria-label", `Peça ${i + 1}` + (v === i ? ", al seu lloc" : ""));
     b.firstChild.style.transform = `translate(${-(v % 3) * 100 / 3}%, ${-Math.floor(v / 3) * 100 / 3}%)`;
   });
