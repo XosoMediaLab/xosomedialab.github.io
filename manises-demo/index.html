@@ -170,6 +170,10 @@
   .xip .ic { width:18px; height:18px; }
   .xip .ic.candau { width:14px; height:14px; opacity:.75; }
   .bloc-t { font-size:.88rem; color:#6f6a63; background:#faf7f1; border-left:3px solid #E8C45C; padding:6px 10px; margin:0 0 8px; border-radius:0 6px 6px 0; }
+  /* the game must answer at once on a phone: the facade and each piece go on their own layer */
+  #facana { contain:paint; will-change:transform; }
+  .peca { contain:paint; }
+  .peca svg { left:0; top:0; will-change:transform; }
 </style>
 </head>
 <body>
@@ -681,14 +685,16 @@ function posa(i, boto) {
   const b = $("#opc").children[idx]; if (b && !b.disabled) b.focus(); else $("#opc button:not(:disabled)")?.focus();
 }
 function dibuixaTaulell() {
-  const t = $("#taulell"); t.innerHTML = "";
+  // The 9 buttons are built once per game; a swap only moves each piece's drawing (a cheap transform, no repaint)
+  const t = $("#taulell");
+  if (t.children.length !== 9) { t.innerHTML = "";
+    for (let i = 0; i < 9; i++) { const b = document.createElement("button"); b.className = "peca";
+      b.innerHTML = `<svg viewBox="0 0 300 300"><use href="#panell"/></svg>`; b.onclick = () => toca(i); t.appendChild(b); } }
   ordre.forEach((v, i) => {
-    const b = document.createElement("button");
+    const b = t.children[i];
     b.className = "peca" + (v === i ? " be" : "") + (i === sel ? " sel" : "");
     b.setAttribute("aria-label", `Peça ${i + 1}` + (v === i ? ", al seu lloc" : ""));
-    b.innerHTML = `<svg viewBox="0 0 300 300" style="left:${-(v % 3) * 100}%;top:${-Math.floor(v / 3) * 100}%"><use href="#panell"/></svg>`;
-    b.onclick = () => toca(i);
-    t.appendChild(b);
+    b.firstChild.style.transform = `translate(${-(v % 3) * 100 / 3}%, ${-Math.floor(v / 3) * 100 / 3}%)`;
   });
 }
 function toca(i) {
