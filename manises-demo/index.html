@@ -37,7 +37,8 @@
   .poi.esq .lbl { top:50%; left:auto; right:52px; transform:translateY(-50%); }
   .poi.dreta .lbl { top:50%; left:52px; transform:translateY(-50%); }
   .poi.amplia .pin { border-style:dashed; }
-  .poi .lbl { position:absolute; left:50%; top:52px; transform:translateX(-50%); white-space:nowrap;
+  .poi .lbl { position:absolute; left:50%; top:52px; transform:translateX(-50%); white-space:pre-line; width:max-content; max-width:12em;
+              text-align:center; line-height:1.15;
               background:rgba(255,253,248,.95); border-radius:8px; padding:2px 8px; font-weight:600; font-size:.9rem;
               box-shadow:0 1px 3px rgba(0,0,0,.2); font-size:var(--lf, .9rem); }
   .poi .lbl.amaga { display:none; }
@@ -90,7 +91,7 @@
   .segell { aspect-ratio:1; border-radius:50%; border:3px dashed #c8c0b0; background:transparent; color:#a49c8c; padding:6px;
             display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; font-size:.7rem; line-height:1.15; }
   .segell .ic { width:28px; height:28px; opacity:.5; margin-bottom:3px; }
-  .segell .n { font:600 .68rem/1.15 Georgia, serif; letter-spacing:.02em; }
+  .segell .n { font:600 .68rem/1.15 Georgia, serif; letter-spacing:.02em; white-space:pre-line; }
   /* a postmark: double ring, small caps and the ink a little uneven */
   .segell.posat { border:3px solid var(--cobalt); outline:1.5px solid var(--cobalt); outline-offset:-8px; color:var(--cobalt);
                   background:radial-gradient(circle at 30% 30%, rgba(31,74,140,.05), rgba(31,74,140,.1)); transform:rotate(var(--r, -6deg)); }
@@ -154,7 +155,7 @@
   #map #mapimg { filter:saturate(.5) brightness(1.04); }
   #mostra { position:absolute; left:18.75%; top:44.811%; width:43.75%; height:31.25%; pointer-events:none; filter:drop-shadow(0 3px 8px rgba(60,40,20,.35)); }
   #map #mostra img { width:100%; height:100%; }
-  #mostra-et { position:absolute; left:46%; top:45.7%; transform:translateX(-50%); background:rgba(255,255,255,.94); color:var(--cobalt);
+  #mostra-et { position:absolute; left:62.2%; top:44.811%; transform:translate(-100%, calc(-100% - 4px)); background:rgba(255,255,255,.94); color:var(--cobalt);
              font-size:13px; font-weight:600; padding:3px 10px; border-radius:99px; box-shadow:0 1px 4px rgba(0,0,0,.2); pointer-events:none; white-space:nowrap; }
   .poi .dib { position:absolute; left:50%; bottom:calc(100% + 6px); transform:translateX(-50%); width:88px; height:65px; border:3px solid #fff;
               border-radius:8px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.3); background:#fff; }
@@ -349,7 +350,7 @@ const PUNTS = [
            es:"Es la fachada que queda de la antigua fábrica de cerámica de Francisco Valldecabres. La portada es neogótica, inspirada en la Lonja de Valencia, y bajo el arco conopial lleva en relieve un jarrón tipo Alhambra, el emblema de la loza de reflejo metálico que allí se hacía. El Ayuntamiento la rehabilitó en 2011." },
     font:"elperiodic.com (27/04/2011); Ruta de la Ceràmica; OpenStreetMap" },
   { id:"osma", tipus:"prompte", ico:"escola", lat:39.489674, lon:-0.457789, base:true, lbl:"",
-    nom:{ ca:"Escola de Ceràmica i Guillem d'Osma", es:"Escuela de Cerámica y Guillem d'Osma" },
+    nom:{ ca:"Antiga Escola de Ceràmica", es:"Antigua Escuela de Cerámica" },
     meta:{ ca:"Passeig de Guillem d'Osma · escola fundada el 1914", es:"Paseo de Guillem d'Osma · escuela fundada en 1914" },
     text:{ ca:"L'antiga Escola de Ceràmica va nàixer el 1914. Al passeig, el retrat de Guillem d'Osma en altrelleu de reflex metàl·lic (Arturo Almar, 1924-1925) fa de retol del carrer, i les cases veïnes tenen portalades de taulells amb lloros i un xiquet amb raïm.",
            es:"La antigua Escuela de Cerámica nació en 1914. En el paseo, el retrato de Guillem d'Osma en altorrelieve de reflejo metálico (Arturo Almar, 1924-1925) hace de rótulo de la calle, y las casas vecinas tienen portadas de azulejos con loros y un niño con uvas." },
@@ -379,7 +380,7 @@ const PUNTS = [
            es:"Una de las construcciones más antiguas del pueblo, reformada en el siglo XIX. Conserva las puertas góticas y la pila bautismal, y desde aquí se ve la cúpula dorada de San Juan." },
     font:"turisme.dival.es; comunitatvalenciana.com" },
   { id:"castell", tipus:"joc", joc:"lletres", ico:"castell", lat:39.493129, lon:-0.457175, base:false, lbl:"",
-    nom:{ ca:"Plaça del Castell", es:"Plaza del Castell" },
+    nom:{ ca:"Ajuntament i Plaça del Castell", es:"Ayuntamiento y Plaza del Castell" },
     meta:{ ca:"Ajuntament · antic castell dels Boïl", es:"Ayuntamiento · antiguo castillo de los Boïl" },
     text:{ ca:"Ací s'alçava el castell-palau dels Boïl, senyors de Manises. Al seu pati es van aprovar el 1746 les ordenances del gremi d'obrers de terra. Es va enderrocar el 1960; els seus taulells «de punta de serra» es guarden al Museu González Martí. L'Ajuntament llueix taulells típics de Manises al frontó.",
            es:"Aquí se alzaba el castillo-palacio de los Boïl, señores de Manises. En su patio se aprobaron en 1746 las ordenanzas del gremio de alfareros. Se derribó en 1960; sus azulejos «de punta de sierra» se guardan en el Museo González Martí. El Ayuntamiento luce azulejos típicos de Manises en el frontón." },
@@ -410,11 +411,7 @@ const PUNTS = [
     font:"Catàleg de Proteccions C-2.54, C-2.39, C-2.40" }
 ];
 // Short names, shown with little zoom.
-const CURT = { museu:{ ca:"Museu", es:"Museu" }, "sant-joan":{ ca:"Sant Joan", es:"San Juan" }, "el-arte":{ ca:"El Arte", es:"El Arte" },
-  estacio:{ ca:"Estació", es:"Estación" }, valldecabres:{ ca:"Valldecabres", es:"Valldecabres" }, osma:{ ca:"Escola d'Osma", es:"Escuela d'Osma" },
-  filtres:{ ca:"Els Filtres", es:"Els Filtres" }, "portals-sant-joan":{ ca:"C. de Sant Joan", es:"C. Sant Joan" }, arcs:{ ca:"Els Arcs", es:"Els Arcs" },
-  capelleta:{ ca:"Capelleta", es:"Capilla" }, castell:{ ca:"Pl. del Castell", es:"Pl. del Castell" }, "sant-pasqual":{ ca:"Sant Pasqual, 4", es:"Sant Pasqual, 4" },
-  avinyo:{ ca:"Aviñó, 11", es:"Aviñó, 11" }, "portals-sagrari":{ ca:"C. del Sagrari", es:"C. del Sagrari" }, major:{ ca:"C. Major", es:"C. Mayor" } };
+const CURT = {museu:{ca:"Museu",es:"Museu"},"sant-joan":{ca:"Església Sant Joan",es:"Iglesia San Juan"},"el-arte":{ca:"El Arte",es:"El Arte"},estacio:{ca:"Estació",es:"Estación"},valldecabres:{ca:"Valldecabres",es:"Valldecabres"},osma:{ca:"Antiga escola\nde ceràmica",es:"Antigua escuela\nde cerámica"},filtres:{ca:"Els Filtres",es:"Els Filtres"},"portals-sant-joan":{ca:"C. de Sant Joan",es:"C. Sant Joan"},arcs:{ca:"Els Arcs",es:"Els Arcs"},capelleta:{ca:"Capelleta",es:"Capilla"},castell:{ca:"Ajuntament i\nPl. del Castell",es:"Ayuntamiento y\nPl. del Castell"},"sant-pasqual":{ca:"Sant Pasqual, 4",es:"Sant Pasqual, 4"},avinyo:{ca:"Aviñó, 11",es:"Aviñó, 11"},"portals-sagrari":{ca:"C. del Sagrari",es:"C. del Sagrari"},major:{ca:"C. Major",es:"C. Mayor"}};
 let L = "ca";
 const $ = s => document.querySelector(s);
 // Line icons (own drawing), sober enough for adult visitors as well as school groups.
