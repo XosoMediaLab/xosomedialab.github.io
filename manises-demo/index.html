@@ -815,13 +815,22 @@ $("#j-pista").onclick = () => {
 function acaba() {
   const nou = !estat.restaurats.has(actual.id), p = actual;
   estat.restaurats.add(p.id); desa();
-  animaRestaura(p);
+  // on a phone the drawing is often scrolled out of sight by then: bring it back first, then restore it
+  const espera = mostraFacana();
+  setTimeout(() => { if (actual === p && $("#joc").classList.contains("obert")) animaRestaura(p); }, espera);
   $("#fet").textContent = T[L].fet; $("#fet").classList.remove("err");
   setTimeout(() => {
     if (actual !== p || !$("#joc").classList.contains("obert")) return;
     $("#joc").classList.remove("obert"); pinta(); obri(p);
     if (nou) avis(T[L].nouSegell(p.nom[L]), T[L].veurePass, () => passaport(p.id));
-  }, menysMov() ? 1800 : 3800);
+  }, (menysMov() ? 1800 : 3800) + espera);
+}
+// scrolls the game up until the whole drawing is in sight; returns how long to wait for it
+function mostraFacana() {
+  const j = $("#joc"), f = $("#facana").getBoundingClientRect(), r = j.getBoundingClientRect();
+  if (f.top >= r.top && f.bottom <= r.bottom) return 0;
+  j.scrollTo({ top: Math.max(0, j.scrollTop + f.top - r.top - 12), behavior: menysMov() ? "auto" : "smooth" });
+  return menysMov() ? 0 : 500;
 }
 function animaRestaura(p) {
   // The restored drawing slides in under a band of light, glints follow the light, tile bits burst out and a postmark lands.
