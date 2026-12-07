@@ -3,12 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- VISTA PREVIA: quitar esta línea al publicar en la web real -->
+<meta name="robots" content="noindex, nofollow">
 <title>XosoMedia Lab · Apps, juegos, webs y herramientas útiles</title>
 <meta name="description" content="XosoMedia Lab es un pequeño estudio independiente de Manises (Valencia). Hacemos apps, juegos y webs útiles y gratuitos: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé y Oposición Clara.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="canonical" href="https://xosomedialab.com/">
+<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#1d2433">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="XosoMedia Lab">
@@ -32,311 +35,509 @@
          {"@type":"WebSite","name":"Opodirecta","url":"https://opodirecta.com/"}]}
 </script>
 <style>
-  /* Web del estudio: cabecera con navegación, portada con el motivo de azulejos, proyectos, servicios, apoyo y contacto. */
-  :root { --bg:#F7F5F0; --card:#FFFFFF; --ink:#1D2433; --soft:#5A6378; --line:#E6E1D6;
-          --verde:#2F8F6F; --ambar:#E0A526; --azul:#3A7BD5; --coral:#E06A5A; --accent:#2B5FB0; color-scheme:light; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#141A26; --card:#1D2433; --ink:#ECEFF5; --soft:#A7B0C4; --line:#2E3850; --accent:#8DB0FF; color-scheme:dark; } }
+  /* Web del estudio con la pauta común (7-dic-2026): Inter, portada con escenario de color, banda de cifras,
+     tarjetas con cabecera ilustrada, pasos numerados, «prueba antes» y pie oscuro. Marca: tinta y los 4 colores del azulejo. */
+  @font-face { font-family:"Inter"; src:url("fonts/inter-latin-wght.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+  :root {
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --bg:#FFFFFF; --tint:#F7F6F2; --card:#FFFFFF; --ink:#1D2433; --muted:#4F586C; --line:#E6E3DA;
+    --c:#1D2433; --c2:#36405A; --a:#E3A92E;
+    --verde:#349668; --ambar:#E3A92E; --azul:#3A7CD8; --coral:#E2624E;
+    --g-verde:linear-gradient(135deg,#DDF1E7,#B5DFCB); --g-ambar:linear-gradient(135deg,#FBEFD3,#F3D896);
+    --g-azul:linear-gradient(135deg,#DFE9FA,#B9CEF3); --g-coral:linear-gradient(135deg,#FBE3DE,#F2BBB0); --g-tinta:linear-gradient(135deg,#E6E8EE,#C9CEDA);
+    --btn:#1D2433; --on-btn:#FFFFFF;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#121722; --tint:#171D2A; --card:#1C2331; --ink:#ECEFF5; --muted:#A9B2C5; --line:#2C3549;
+      --g-verde:linear-gradient(135deg,#1E3A30,#24493B); --g-ambar:linear-gradient(135deg,#3E3216,#4A3B19);
+      --g-azul:linear-gradient(135deg,#1D2C47,#233658); --g-coral:linear-gradient(135deg,#43241F,#512C25); --g-tinta:linear-gradient(135deg,#262E3F,#2E374B);
+      --btn:#ECEFF5; --on-btn:#121722;
+      color-scheme:dark;
+    }
+  }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  a { color:var(--accent); }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  img { max-width:100%; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+  .ico { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
 
   /* Cabecera */
-  .top { position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-  .top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:12px; padding-bottom:12px; }
-  .marca { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); }
-  .marca img { width:42px; height:42px; border-radius:10px; }
-  .marca b { font-size:1.2rem; letter-spacing:-.01em; }
-  .marca b span { font-weight:400; }
-  nav { display:flex; gap:4px 18px; flex-wrap:wrap; font-weight:600; font-size:.95rem; }
-  nav a { color:var(--soft); text-decoration:none; }
-  nav a:hover { color:var(--ink); }
-  @media (max-width:640px) { nav { display:none; } }
+  .top { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .top .wrap { display:flex; align-items:center; gap:20px; padding-top:12px; padding-bottom:12px; }
+  .marca { display:flex; align-items:center; gap:11px; text-decoration:none; margin-right:auto; }
+  .marca img { width:38px; height:38px; border-radius:10px; }
+  .marca b { font-size:1.15rem; font-weight:800; letter-spacing:-.02em; }
+  .marca b span { font-weight:500; }
+  nav.sec { display:flex; gap:22px; font-weight:600; font-size:.93rem; }
+  nav.sec a { color:var(--muted); text-decoration:none; }
+  nav.sec a:hover { color:var(--ink); }
+  .pill { background:var(--btn); color:var(--on-btn); border-radius:999px; padding:9px 16px; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
 
   /* Portada */
-  .hero { display:grid; grid-template-columns:1.3fr 1fr; gap:32px; align-items:center; padding:56px 0 40px; }
-  .eyebrow { font:700 .78rem/1.4 system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); margin:0 0 10px; }
-  h1 { font:800 clamp(2rem,5.4vw,3.2rem)/1.08 system-ui,sans-serif; letter-spacing:-.02em; margin:0 0 16px; text-wrap:balance; }
-  .lede { color:var(--soft); font-size:1.1rem; max-width:52ch; margin:0 0 24px; }
-  .cta { display:flex; flex-wrap:wrap; gap:12px; }
-  .btn { display:inline-block; padding:12px 20px; border-radius:999px; font-weight:700; text-decoration:none; }
-  .btn.main { background:var(--ink); color:var(--bg); }
-  .btn.alt { border:2px solid var(--line); color:var(--ink); }
-  .tiles { justify-self:center; width:min(300px,70vw); aspect-ratio:1; display:grid; place-items:center; }
-  .tiles svg { width:100%; height:100%; }
-  @media (max-width:760px) {
-    .hero { grid-template-columns:1fr; padding:24px 0 8px; gap:0; }
-    .tiles { display:none; } /* el logo ya está en la cabecera */
-    .lede { font-size:1rem; margin-bottom:18px; }
-    .cta { gap:8px; } .btn { padding:10px 16px; font-size:.95rem; }
-    /* En el móvil, los proyectos van justo después de la portada y «Cómo trabajamos» después */
-    main.wrap { display:flex; flex-direction:column; } main.wrap > * { min-width:0; width:100%; }
-    main.wrap > .hero { order:-2; margin-bottom:32px; } main.wrap > #proyectos { order:-1; }
-    .datos { grid-template-columns:1fr 1fr; gap:8px; margin-bottom:48px; }
-    .dato { padding:12px 14px; } .dato b { font-size:.98rem; } .dato span { font-size:.85rem; }
-  }
+  .hero-bg { background:linear-gradient(180deg,var(--bg) 0,var(--tint) 100%); }
+  .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:44px; align-items:center; padding:52px 24px 72px; }
+  .kick { display:inline-flex; align-items:center; gap:9px; font-size:.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 13px 6px 7px; }
+  .kick .dot { width:20px; height:20px; border-radius:50%; background:var(--a); display:grid; place-items:center; color:#1D2433; }
+  .kick .dot svg { width:12px; height:12px; stroke-width:3; }
+  h1 { font-weight:800; font-size:clamp(2.5rem,4.4vw,3.5rem); line-height:1.02; letter-spacing:-.035em; margin:20px 0 22px; text-wrap:balance; }
+  .hl { position:relative; white-space:nowrap; }
+  .hl::after { content:""; position:absolute; left:0; right:0; bottom:-.12em; height:.12em; border-radius:4px;
+               background:linear-gradient(90deg,var(--azul) 0 25%,var(--verde) 25% 50%,var(--ambar) 50% 75%,var(--coral) 75%); }
+  .lead { font-size:1.15rem; color:var(--muted); max-width:34em; margin:0 0 28px; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .b1, .b2 { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:14px; padding:15px 24px; font-weight:700; font-size:1rem; text-decoration:none; }
+  .b1 { background:var(--btn); color:var(--on-btn); box-shadow:0 10px 22px rgba(29,36,51,.25); }
+  .b2 { background:var(--card); color:var(--ink); border:1.5px solid var(--line); padding:13.5px 22px; }
+  .b1:hover, .b2:hover { transform:translateY(-1px); }
+  .proof { display:flex; align-items:center; gap:14px; margin-top:28px; font-size:.9rem; color:var(--muted); }
+  .proof .av { display:flex; }
+  .proof .av img { width:34px; height:34px; border-radius:10px; border:3px solid var(--bg); margin-left:-9px; background:var(--card); }
+  .proof .av img:first-child { margin-left:0; }
 
-  .datos { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:0 0 56px; }
-  .dato { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
-  .dato b { display:block; font-size:1.05rem; line-height:1.25; margin-bottom:4px; }
-  .dato span { color:var(--soft); font-size:.92rem; }
+  .stage { position:relative; height:480px; border-radius:28px; background:linear-gradient(140deg,var(--c) 0%,var(--c2) 100%); }
+  .stage::before { content:""; position:absolute; inset:0; border-radius:28px; background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.5px); background-size:20px 20px; -webkit-mask-image:linear-gradient(135deg,#000 0,transparent 70%); mask-image:linear-gradient(135deg,#000 0,transparent 70%); }
+  .ring { position:absolute; right:-36px; top:-36px; width:170px; height:170px; border-radius:50%; border:22px solid var(--a); opacity:.92; }
+  .tiles { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(45deg); display:grid; grid-template-columns:96px 96px; gap:14px; }
+  .tiles i { width:96px; height:96px; border-radius:20px; box-shadow:0 16px 30px rgba(0,0,0,.3); position:relative; overflow:hidden; }
+  .tiles i::after { content:""; position:absolute; inset:14px; border-radius:50%; border:3px solid rgba(255,255,255,.35); }
+  .float { position:absolute; background:#fff; color:#4F586C; border-radius:16px; padding:12px 15px; box-shadow:0 18px 40px rgba(5,12,30,.28); font-size:.8rem; line-height:1.35; }
+  .float b { display:block; color:#1D2433; font-size:1.3rem; letter-spacing:-.02em; line-height:1.2; }
+  .float .t { font-weight:700; color:#1D2433; }
+  .f1 { left:-24px; top:54px; width:178px; }
+  .f2 { right:-22px; bottom:70px; width:196px; }
+  .f3 { left:20px; bottom:24px; display:flex; gap:10px; align-items:center; font-weight:700; color:#1D2433; padding:10px 14px; }
+  .f3 .ic { width:30px; height:30px; border-radius:9px; background:#FBEFD3; color:#8A5A00; display:grid; place-items:center; }
+  .f3 .ic svg { width:17px; height:17px; }
 
-  /* Secciones */
-  section { margin:0 0 64px; scroll-margin-top:80px; }
-  h2 { font:800 clamp(1.5rem,3.4vw,2rem)/1.15 system-ui,sans-serif; letter-spacing:-.015em; margin:0 0 8px; }
-  .intro { color:var(--soft); margin:0 0 24px; max-width:62ch; }
+  /* Banda de cifras */
+  .stats { background:#1D2433; color:#fff; }
+  .stats .wrap { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding-top:30px; padding-bottom:30px; }
+  .stats div div { padding:4px 14px; border-left:1px solid rgba(255,255,255,.13); }
+  .stats .wrap > div:first-child { border-left:0; }
+  .stats .wrap > div { padding:4px 14px; border-left:1px solid rgba(255,255,255,.13); }
+  .stats b { display:block; font-size:2.1rem; font-weight:800; letter-spacing:-.03em; color:var(--a); line-height:1.15; }
+  .stats span { font-size:.9rem; color:#C9D0DF; }
 
-  /* Proyectos */
-  .projs { display:grid; grid-template-columns:repeat(6,1fr); gap:18px; }
-  .projs .proj { grid-column:span 2; }
-  .projs .proj:nth-child(n+4) { grid-column:span 3; }
-  @media (max-width:900px) { .projs { grid-template-columns:repeat(2,1fr); } .projs .proj, .projs .proj:nth-child(n+4) { grid-column:span 1; } .projs .proj:last-child { grid-column:span 2; } }
-  @media (max-width:600px) { .projs { grid-template-columns:1fr; } .projs .proj:last-child { grid-column:span 1; } }
-  .proj { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; display:flex; flex-direction:column; gap:10px; }
-  .cab { display:flex; align-items:center; gap:14px; }
-  .cab img { width:56px; height:56px; border-radius:14px; flex:none; }
-  .cab h3 { margin:0; font-size:1.15rem; line-height:1.2; overflow-wrap:anywhere; }
-  .kind { font:700 .7rem/1.4 system-ui,sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); }
-  .proj p, .destacado p { margin:0; color:var(--soft); flex:1; }
-  .estado { align-self:flex-start; font-size:.8rem; font-weight:700; padding:4px 12px; border-radius:999px; background:var(--line); color:var(--ink); }
-  .estado.ok { background:color-mix(in srgb, var(--verde) 18%, transparent); color:var(--verde); }
-  .estado.pronto { background:color-mix(in srgb, var(--ambar) 25%, transparent); color:#7A5400; }
-  @media (prefers-color-scheme: dark) { .estado.pronto { color:var(--ambar); } }
+  /* Bloques */
+  .block { padding:76px 0; scroll-margin-top:64px; }
+  .block.t { background:var(--tint); }
+  h2 { font-weight:800; font-size:clamp(1.8rem,3.4vw,2.4rem); line-height:1.1; letter-spacing:-.03em; margin:0 0 10px; }
+  .sub { color:var(--muted); margin:0 0 32px; max-width:46em; }
+  .kind { font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+
+  /* Cómo trabajamos (datos) */
+  .datos { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .dato { display:flex; gap:14px; align-items:flex-start; }
+  .dato .ic { width:44px; height:44px; border-radius:13px; display:grid; place-items:center; flex:none; }
+  .dato b { display:block; font-size:1rem; line-height:1.3; margin-bottom:2px; }
+  .dato span { color:var(--muted); font-size:.9rem; line-height:1.45; display:block; }
+
+  /* Tarjetas con cabecera ilustrada */
+  .cards { display:grid; grid-template-columns:repeat(6,1fr); gap:20px; }
+  .card { grid-column:span 2; border-radius:20px; border:1px solid var(--line); overflow:hidden; background:var(--card); box-shadow:0 8px 24px rgba(16,27,46,.06); display:flex; flex-direction:column; }
+  .cards .card:nth-child(n+4) { grid-column:span 3; }
+  .card .art { height:126px; position:relative; overflow:hidden; }
+  .card .art img { position:absolute; right:20px; bottom:-18px; width:96px; height:96px; border-radius:24px; box-shadow:0 12px 26px rgba(16,27,46,.22); transform:rotate(-6deg); }
+  .tagc { position:absolute; left:18px; top:16px; background:rgba(255,255,255,.94); color:#1D2433; border-radius:999px; padding:5px 12px; font-size:.75rem; font-weight:800; }
+  .card .in { padding:20px 22px 22px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card h3 { font-size:1.2rem; font-weight:800; letter-spacing:-.015em; margin:0; line-height:1.25; overflow-wrap:anywhere; }
+  .card p { margin:0; color:var(--muted); font-size:.95rem; flex:1; }
   .chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
-  .chips li { font-size:.8rem; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--soft); }
-  .go { font-weight:700; text-decoration:none; }
+  .chips li { font-size:.78rem; font-weight:600; padding:3px 10px; border-radius:999px; background:var(--tint); border:1px solid var(--line); color:var(--muted); }
+  .go { font-weight:800; font-size:.93rem; text-decoration:none; color:var(--ink); }
   .go:hover { text-decoration:underline; }
+  .gv { background:var(--g-verde); } .ga { background:var(--g-ambar); } .gz { background:var(--g-azul); } .gc { background:var(--g-coral); } .gt { background:var(--g-tinta); }
 
   /* Tienda */
-  .tienda { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:18px; }
-  .prod { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
-  .prod > img, .prod > .vis { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--line); }
-  .prod > .vis { display:flex; align-items:center; justify-content:center; background:#DCEBE3; }
-  .prod > .vis img { width:45%; height:auto; border-radius:22%; }
-  .prod > .vis.libro { background:#DDE6F3; }
-  .prod > .vis.libro img { width:auto; height:82%; border-radius:4px; box-shadow:0 10px 24px rgba(15,30,60,.28); }
-  .nota { font-size:.82rem; color:var(--soft); margin:0; }
-  .prod div.tx { padding:18px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .prod h3 { margin:0; font-size:1.1rem; line-height:1.25; }
-  .prod p { margin:0; color:var(--soft); flex:1; }
+  .tienda { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:20px; }
+  .prod { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 8px 24px rgba(16,27,46,.06); }
+  .prod > img, .prod > .vis { width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; display:block; }
+  .prod > .vis { display:flex; align-items:center; justify-content:center; }
+  .prod > .vis img { width:96px; height:96px; border-radius:24px; box-shadow:0 12px 26px rgba(16,27,46,.22); }
+  .prod > .vis.libro img { width:auto; height:84%; border-radius:4px; box-shadow:0 14px 28px rgba(15,30,60,.32); transform:rotate(-3deg); }
+  .prod .tx { padding:20px 22px 22px; display:flex; flex-direction:column; gap:9px; flex:1; }
+  .prod h3 { margin:0; font-size:1.13rem; font-weight:800; letter-spacing:-.01em; line-height:1.28; }
+  .prod p { margin:0; color:var(--muted); font-size:.95rem; flex:1; }
+  .precio { align-self:flex-start; font-weight:800; font-size:.88rem; padding:4px 12px; border-radius:999px; background:#FBEFD3; color:#7A5300; }
+  @media (prefers-color-scheme: dark) { .precio { background:#3E3216; color:#F3D27E; } }
+  .nota { font-size:.8rem; color:var(--muted); margin:0; }
+  .prod .nota { flex:0; }
 
   /* Servicios */
-  .servs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:18px; }
-  .serv { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; border-top:6px solid var(--c,var(--azul)); display:flex; flex-direction:column; gap:8px; }
+  .servs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:20px; }
+  .serv { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:9px; box-shadow:0 8px 24px rgba(16,27,46,.06); }
+  .serv .ic { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; color:#1D2433; margin-bottom:6px; }
   .serv:last-child:nth-child(odd) { grid-column:1/-1; }
-  .serv h3 { margin:0; font-size:1.1rem; }
-  .serv p { margin:0; color:var(--soft); flex:1; }
-  .precio { font-weight:800; }
+  .serv h3 { margin:0; font-size:1.13rem; font-weight:800; letter-spacing:-.01em; }
+  .serv p { margin:0; color:var(--muted); font-size:.95rem; flex:1; }
+
+  /* Pasos */
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:44px; }
+  .step { background:var(--card); border-radius:20px; padding:24px; border:1px solid var(--line); }
+  .step .n { width:48px; height:48px; border-radius:14px; background:var(--btn); color:var(--on-btn); font-weight:800; font-size:1.25rem; display:grid; place-items:center; margin-bottom:14px; box-shadow:0 8px 18px rgba(29,36,51,.22); }
+  .step:nth-child(2) .n { background:var(--a); color:#1D2433; }
+  .step h3 { font-size:1.08rem; font-weight:800; margin:0 0 6px; }
+  .step p { margin:0; color:var(--muted); font-size:.95rem; }
+
+  /* Prueba antes */
+  .try { display:grid; grid-template-columns:1fr 1.05fr; gap:44px; align-items:center; }
+  .shot { position:relative; border-radius:24px; overflow:hidden; box-shadow:0 22px 48px rgba(16,27,46,.18); background:var(--g-azul); }
+  .shot img { display:block; width:100%; height:auto; aspect-ratio:728/456; object-fit:cover; }
+  .shot .tagc { top:14px; left:14px; }
+  .checks { list-style:none; padding:0; margin:22px 0 28px; }
+  .checks li { padding:7px 0 7px 36px; position:relative; font-weight:600; }
+  .checks li::before { content:""; position:absolute; left:0; top:8px; width:24px; height:24px; border-radius:8px; background:var(--a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D2433' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/15px no-repeat; }
 
   /* Apoyo y contacto */
-  .apoya { background:var(--card); border:2px solid var(--ambar); border-radius:20px; padding:24px; }
+  .apoya { background:var(--card); border:1px solid var(--line); border-radius:24px; padding:30px; display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center; box-shadow:0 8px 24px rgba(16,27,46,.06); }
+  .apoya .ic { width:60px; height:60px; border-radius:18px; background:var(--g-ambar); display:grid; place-items:center; color:#8A5A00; }
+  .apoya .ic svg { width:28px; height:28px; }
+  .apoya h2 { font-size:1.6rem; }
+  .apoya p { margin:0; color:var(--muted); }
   .apoya ul { list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
-  .apoya a { display:inline-block; padding:10px 18px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; }
-  @media (prefers-color-scheme: dark) { .apoya a { color:#141A26; } }
-  .contacto { background:var(--ink); color:var(--bg); border-radius:20px; padding:32px; display:flex; flex-wrap:wrap; gap:16px 32px; align-items:center; justify-content:space-between; }
-  .contacto h2 { color:inherit; }
-  .contacto p { margin:0; opacity:.85; max-width:52ch; }
-  .contacto a.btn { background:var(--bg); color:var(--ink); }
-  footer { border-top:1px solid var(--line); padding:24px 0 48px; color:var(--soft); font-size:.92rem; display:flex; flex-wrap:wrap; gap:8px 24px; }
+  .apoya ul a { display:inline-block; padding:9px 16px; border-radius:12px; border:1.5px solid var(--line); text-decoration:none; font-weight:700; font-size:.93rem; }
+  .apoya ul a:hover { border-color:var(--a); }
+  .contacto { background:linear-gradient(140deg,#1D2433,#36405A); color:#fff; border-radius:28px; padding:40px; display:flex; flex-wrap:wrap; gap:20px 36px; align-items:center; justify-content:space-between; position:relative; overflow:hidden; }
+  .contacto::after { content:""; position:absolute; right:-50px; bottom:-60px; width:170px; height:170px; border-radius:50%; border:22px solid var(--a); opacity:.85; }
+  .contacto > * { position:relative; z-index:1; }
+  .contacto h2 { color:#fff; }
+  .contacto p { margin:0; color:#C9D0DF; max-width:48ch; }
+  .contacto .b1 { background:#fff; color:#1D2433; margin-right:90px; }
+
+  /* Pie */
+  footer { background:#1D2433; color:#C9D0DF; margin-top:76px; }
+  footer .wrap { display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px; padding-top:30px; padding-bottom:40px; font-size:.9rem; }
+  footer .marca { margin-right:auto; color:#fff; }
+  footer a { color:#C9D0DF; }
+
+  /* Tablet y móvil */
+  @media (max-width:980px) {
+    .hero { grid-template-columns:1fr; gap:30px; padding-top:34px; padding-bottom:52px; }
+    .stage { height:400px; max-width:560px; width:100%; justify-self:center; }
+    .datos { grid-template-columns:1fr 1fr; gap:22px; }
+    .cards { grid-template-columns:1fr 1fr; } .card, .cards .card:nth-child(n+4) { grid-column:span 1; } .cards .card:last-child { grid-column:span 2; }
+    .steps, .try { grid-template-columns:1fr; }
+  }
+  @media (max-width:760px) {
+    body { font-size:16px; }
+    .wrap { padding:0 18px; }
+    .top .wrap { flex-wrap:wrap; gap:8px 12px; padding-bottom:0; }
+    nav.sec { order:3; width:100%; overflow-x:auto; gap:20px; padding:4px 0 10px; scrollbar-width:none; white-space:nowrap; }
+    nav.sec::-webkit-scrollbar { display:none; }
+    .pill { padding:8px 13px; font-size:.8rem; }
+    .hero { padding:24px 18px 44px; gap:26px; }
+    h1 { font-size:2.5rem; margin:16px 0 16px; }
+    .hl { white-space:normal; }
+    .lead { font-size:1.02rem; margin-bottom:22px; }
+    .btns { flex-direction:column; } .b1, .b2 { width:100%; }
+    .proof { margin-top:20px; font-size:.85rem; }
+    .stage { height:350px; border-radius:24px; }
+    .ring { width:120px; height:120px; border-width:16px; right:-24px; top:-24px; }
+    .tiles { grid-template-columns:72px 72px; gap:11px; } .tiles i { width:72px; height:72px; border-radius:16px; } .tiles i::after { inset:11px; }
+    .f1 { left:-6px; top:26px; width:150px; } .f2 { right:-6px; bottom:62px; width:160px; } .f3 { left:12px; bottom:14px; font-size:.75rem; }
+    .float b { font-size:1.1rem; }
+    .stats .wrap { grid-template-columns:1fr 1fr; padding-top:22px; padding-bottom:22px; row-gap:18px; }
+    .stats .wrap > div:nth-child(3) { border-left:0; }
+    .stats b { font-size:1.7rem; }
+    .block { padding:54px 0; }
+    .datos { grid-template-columns:1fr; gap:16px; }
+    .cards { grid-template-columns:1fr; } .cards .card:last-child { grid-column:span 1; }
+    .apoya { grid-template-columns:1fr; padding:24px; }
+    .contacto { padding:30px 24px 34px; }
+    .contacto .b1 { margin-right:0; width:100%; }
+    .contacto::after { width:110px; height:110px; border-width:16px; right:-40px; top:-40px; bottom:auto; }
+    footer { margin-top:54px; }
+  }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.4.1 4 1.7 4.5 4.6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14c-2.5-1.5-5.5-1.5-8 0zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/></symbol>
+  <symbol id="i-castle" viewBox="0 0 24 24"><path d="M4 21V9h3v2h2V9h6v2h2V9h3v12zM10 21v-4a2 2 0 0 1 4 0v4"/><path d="M12 9V4l3 1.5L12 7"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 15h17M9 4v16M15 4v16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5S14.3 18.1 12 20.5C9.7 18.1 8.6 15.3 8.6 12S9.7 5.9 12 3.5z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M8 21h8M12 17v4M7.5 13l3-3.5 2.5 2 3.5-4"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.8 1 .8 2-.1 3M12 3.5c-.8 1 .8 2-.1 3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z"/></symbol>
+</svg>
+
 <header class="top">
   <div class="wrap">
-    <a class="marca" href="#"><img src="logo.svg" alt="" width="42" height="42"><b>XosoMedia <span>Lab</span></b></a>
-    <nav aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#tienda">Tienda</a><a href="#servicios">Servicios</a><a href="#apoya">Apóyanos</a><a href="#contacto">Contacto</a></nav>
+    <a class="marca" href="#"><img src="logo.svg" alt="" width="38" height="38"><b>XosoMedia <span>Lab</span></b></a>
+    <nav class="sec" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#tienda">Tienda</a><a href="#servicios">Servicios</a><a href="#apoya">Apóyanos</a><a href="#contacto">Contacto</a></nav>
+    <a class="pill" href="#contacto">Pide presupuesto</a>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="hero" aria-labelledby="titulo">
-    <div>
-      <p class="eyebrow">Estudio independiente · Manises (Valencia)</p>
-      <h1 id="titulo">Apps, juegos, webs y herramientas útiles, hechos con cariño</h1>
-      <p class="lede">Diseñamos y desarrollamos webs, apps, juegos y software a medida que resuelven problemas reales, desde la idea hasta su publicación y su mantenimiento. Algunos ejemplos son nuestros propios proyectos: fechas y plazos laborales, fichas adaptadas para el aula, el calendario de tu bebé, tests de oposiciones y un juego inspirado en la cerámica mediterránea. Y podemos hacer mucho más.</p>
-      <div class="cta"><a class="btn main" href="#proyectos">Ver proyectos</a><a class="btn alt" href="#tienda">Tienda</a><a class="btn alt" href="#servicios">Servicios</a></div>
-    </div>
-    <div class="tiles" aria-hidden="true">
-      <svg viewBox="0 0 120 120"><g transform="translate(60 60) rotate(45)"><rect x="-38" y="-38" width="34" height="34" rx="6" fill="#2f8f6f"/><rect x="4" y="-38" width="34" height="34" rx="6" fill="#e0a526"/><rect x="-38" y="4" width="34" height="34" rx="6" fill="#3a7bd5"/><rect x="4" y="4" width="34" height="34" rx="6" fill="#e06a5a"/></g></svg>
-    </div>
-  </section>
-
-  <div class="datos" aria-label="Cómo trabajamos">
-    <div class="dato"><b>Fuentes oficiales</b><span>Cada dato, con su boletín o su norma</span></div>
-    <div class="dato"><b>Para todos</b><span>Versiones adaptadas y lenguas cooficiales</span></div>
-    <div class="dato"><b>Empieza gratis</b><span>Lo básico, sin registrarte</span></div>
-    <div class="dato"><b>Hecho en Manises</b><span>Un estudio pequeño e independiente</span></div>
+<main>
+  <div class="hero-bg">
+    <section class="hero wrap" aria-labelledby="titulo">
+      <div>
+        <span class="kick"><span class="dot"><svg class="ico"><use href="#i-check"/></svg></span>Estudio independiente · Manises (Valencia)</span>
+        <h1 id="titulo">Apps, juegos, webs y herramientas útiles, <span class="hl">hechos con cariño</span></h1>
+        <p class="lead">Diseñamos y desarrollamos webs, apps, juegos y software a medida que resuelven problemas reales, desde la idea hasta su publicación y su mantenimiento.</p>
+        <div class="btns"><a class="b1" href="#proyectos">Ver proyectos <svg class="ico"><use href="#i-arrow"/></svg></a><a class="b2" href="#servicios">Servicios a medida</a></div>
+        <div class="proof"><div class="av"><img src="img/azulejos.png" alt="" width="34" height="34"><img src="img/calendariohabil.svg" alt="" width="34" height="34"><img src="img/fichasadaptadas.png" alt="" width="34" height="34"><img src="img/calendariodelbebe.svg" alt="" width="34" height="34"><img src="img/opodirecta.svg" alt="" width="34" height="34"></div>5 proyectos propios, todos con una parte gratuita</div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <span class="ring"></span>
+        <div class="tiles"><i style="background:#349668"></i><i style="background:#E3A92E"></i><i style="background:#3A7CD8"></i><i style="background:#E2624E"></i></div>
+        <div class="float f1"><span class="t">Azulejos del Pueblo</span><b>13 idiomas</b>Juego para Android y demo en el navegador</div>
+        <div class="float f2"><span class="t">calendariohabil.com</span><b>+4.600 municipios</b>Cada festivo, con su boletín oficial</div>
+        <div class="float f3"><span class="ic"><svg class="ico"><use href="#i-book"/></svg></span>Nuestro libro de test, en Amazon</div>
+      </div>
+    </section>
   </div>
 
-  <section id="proyectos" aria-labelledby="proyectos-t">
-    <h2 id="proyectos-t">Proyectos</h2>
-    <p class="intro">Cada proyecto tiene su propia web o app. Todos tienen una parte gratuita.</p>
+  <div class="stats" aria-label="Algunas cifras">
+    <div class="wrap">
+      <div><b>5</b><span>proyectos propios</span></div>
+      <div><b>+4.600</b><span>municipios con sus festivos</span></div>
+      <div><b>13</b><span>idiomas en Azulejos del Pueblo</span></div>
+      <div><b>2.056</b><span>preguntas en nuestro libro de test</span></div>
+    </div>
+  </div>
 
-
-    <div class="projs">
-      <article class="proj" id="azulejos">
-        <div class="cab"><img src="img/azulejos.png" alt="" width="56" height="56"><div><span class="kind">Juego para Android</span><h3>Azulejos del Pueblo</h3></div></div>
-        <p>Ordena azulejos de estilo artesanal y restaura pueblos del Mediterráneo: España, Italia, Grecia y Turquía. El primero, inspirado en la cerámica de Manises.</p>
-        <ul class="chips"><li>13 idiomas</li><li>Pueblos de 4 países</li></ul>
-        <a class="go" href="https://play.google.com/store/apps/details?id=com.xosomedialab.azulejos">Descargar en Google Play →</a>
-        <a class="go" href="azulejos/demo/">Jugar la demo en el navegador, también en iPhone →</a>
-      </article>
-      <article class="proj" id="calendariohabil">
-        <div class="cab"><img src="img/calendariohabil.svg" alt="" width="56" height="56"><div><span class="kind">Web</span><h3>calendariohabil.com</h3></div></div>
-        <p>Festivos nacionales, autonómicos y locales de más de 4.600 municipios, días hábiles, plazos, calendarios escolares y calculadoras laborales. Cada fecha, con su boletín oficial.</p>
-        <ul class="chips"><li>+4.600 municipios</li><li>España y Latinoamérica</li></ul>
-        <a class="go" href="https://calendariohabil.com/">Visitar calendariohabil.com →</a>
-      </article>
-      <article class="proj" id="fichasadaptadas">
-        <div class="cab"><img src="img/fichasadaptadas.png" alt="" width="56" height="56"><div><span class="kind">Web para docentes</span><h3>fichasadaptadas.com</h3></div></div>
-        <p>Fichas imprimibles de Infantil y Primaria para toda la clase y, a la vez, sus versiones adaptadas (TEA, dislexia, TDAH, TEL, baja visión, altas capacidades), con solucionario y en las lenguas cooficiales.</p>
-        <ul class="chips"><li>6 adaptaciones</li><li>5 lenguas</li></ul>
-        <a class="go" href="https://fichasadaptadas.com/">Visitar fichasadaptadas.com →</a>
-      </article>
-      <article class="proj" id="calendariodelbebe">
-        <div class="cab"><img src="img/calendariodelbebe.svg" alt="" width="56" height="56"><div><span class="kind">Web para familias</span><h3>Calendario del Bebé</h3></div></div>
-        <p>Escribe la fecha de nacimiento o la fecha probable de parto y ve las pruebas del embarazo, las vacunas, las revisiones del pediatra y las ayudas de tu comunidad, con fechas y fuentes oficiales.</p>
-        <ul class="chips"><li>Vacunas por comunidad</li><li>Del embarazo a los 2 años</li></ul>
-        <a class="go" href="https://calendariodelbebe.es/">Visitar calendariodelbebe.es →</a>
-      </article>
-      <article class="proj" id="opodirecta">
-        <div class="cab"><img src="img/opodirecta.svg" alt="" width="56" height="56"><div><span class="kind">Web, apps y libros</span><h3>Opodirecta</h3></div></div>
-        <p>Tests de oposiciones con el artículo de la ley y su explicación, simulacros tipo examen y guías: Auxiliar Administrativo del Estado y Administrativo del Estado. Las apps para Android, en pruebas, y los libros de test en papel en Amazon.</p>
-        <ul class="chips"><li>Tests con su artículo</li><li>Web y Android</li></ul>
-        <a class="go" href="https://opodirecta.com/">Visitar opodirecta.com →</a>
-      </article>
+  <section class="block" aria-label="Cómo trabajamos">
+    <div class="wrap datos">
+      <div class="dato"><span class="ic gz"><svg class="ico"><use href="#i-doc"/></svg></span><div><b>Fuentes oficiales</b><span>Cada dato, con su boletín o su norma</span></div></div>
+      <div class="dato"><span class="ic gv"><svg class="ico"><use href="#i-people"/></svg></span><div><b>Para todos</b><span>Versiones adaptadas y lenguas cooficiales</span></div></div>
+      <div class="dato"><span class="ic ga"><svg class="ico"><use href="#i-gift"/></svg></span><div><b>Empieza gratis</b><span>Lo básico, sin registrarte</span></div></div>
+      <div class="dato"><span class="ic gc"><svg class="ico"><use href="#i-pin"/></svg></span><div><b>Hecho en Manises</b><span>Un estudio pequeño e independiente</span></div></div>
     </div>
   </section>
 
-  <section id="tienda" aria-labelledby="tienda-t">
-    <h2 id="tienda-t">Tienda</h2>
-    <p class="intro">Lo que hemos preparado para ahorrarte trabajo o para guardar un recuerdo. Lo básico de las webs sigue siendo gratis.</p>
-    <div class="tienda">
-      <article class="prod">
-        <div class="vis libro"><img src="img/libro-age.jpg" alt="Cubierta del libro de Opodirecta para Auxiliar y Administrativo del Estado" width="160" height="240" loading="lazy"></div>
-        <div class="tx">
-        <span class="kind">Opositores · Libro en papel</span>
-        <h3>Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
-        <p>2.056 preguntas con su artículo de la ley, 94 test por temas y 3 simulacros como el examen real. Y el método completo: plan por semanas, cómo elegir respuesta, cuándo dejar en blanco y trampas típicas.</p>
-        <span class="precio">En papel, en Amazon</span>
-        <a class="go" href="https://www.amazon.es/dp/B0HTTZM61S?tag=xosomedialab-21" rel="noopener sponsored">Ver el libro en Amazon →</a>
-        <p class="nota">Enlace de afiliado: si lo compras desde aquí, Amazon nos da una pequeña comisión.</p>
-        </div>
-      </article>
-      <article class="prod">
-        <img src="img/tienda-calendario.jpg" alt="Ejemplo de calendario laboral 2027 con el logo de una empresa" width="800" height="600" loading="lazy">
-        <div class="tx">
-        <span class="kind">Empresas y gestorías</span>
-        <h3>Calendario laboral 2027 con tu logo</h3>
-        <p>Los festivos de tu municipio, tu logo, tus colores y tus días de cierre. En PDF, listo para imprimir y colgar.</p>
-        <span class="precio">Desde 15 €</span>
-        <a class="go" href="https://calendariohabil.com/es/calendario-laboral-empresa/">Ver ejemplos y pedirlo →</a>
-        </div>
-      </article>
-      <article class="prod">
-        <img src="img/tienda-album.jpg" alt="Portada y páginas del álbum Mi primer año" width="800" height="600" loading="lazy">
-        <div class="tx">
-        <span class="kind">Familias</span>
-        <h3>Mi primer año: álbum ilustrado + 16 tarjetas</h3>
-        <p>Álbum de 34 páginas para imprimir, con los datos de tu comunidad, y tarjetas para las fotos de cada mes.</p>
-        <span class="precio">Desde 4,90 €</span>
-        <a class="go" href="https://ko-fi.com/s/7de0f44895">Ver el álbum →</a>
-        </div>
-      </article>
-      <article class="prod">
-        <div class="vis"><img src="img/fichasadaptadas.png" alt="" width="96" height="96"></div>
-        <div class="tx">
-        <span class="kind">Docentes</span>
-        <h3>Packs Pro: planes de refuerzo de Infantil a 6.º</h3>
-        <p>Dislexia, TDAH, TEA, TEL, dificultades en matemáticas, atención, comprensión y altas capacidades. Cada pack es un plan de 7 a 10 semanas con evaluación inicial y final, guía didáctica, resumen para el plan de apoyo y carta a la familia. Las fichas sueltas son gratis.</p>
-        <span class="precio">Desde 4 €</span>
-        <a class="go" href="https://fichasadaptadas.com/packs-pro">Ver los packs →</a>
-        </div>
-      </article>
-      <article class="prod">
-        <div class="vis"><img src="img/fichasadaptadas.png" alt="" width="96" height="96"></div>
-        <div class="tx">
-        <span class="kind">Colegios</span>
-        <h3>Licencia de centro de fichasadaptadas</h3>
-        <p>Para todo el claustro, con una sola factura a nombre del centro.</p>
-        <span class="precio">Desde 149 € al año</span>
-        <a class="go" href="https://fichasadaptadas.com/centros/licencia">Ver la licencia →</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="servicios" aria-labelledby="servicios-t">
-    <h2 id="servicios-t">Servicios</h2>
-    <p class="intro">Lo que hemos construido para nuestros proyectos también lo ponemos al servicio de empresas, centros educativos y entidades.</p>
-    <div class="servs">
-      <article class="serv" style="--c:var(--verde)">
-        <span class="kind">Colegios y equipos de orientación</span>
-        <h3>Fichas a medida para tu centro</h3>
-        <p>Fichas con el logo del centro, adaptadas a vuestra programación o a una necesidad concreta.</p>
-        <span class="precio">Pide presupuesto</span>
-        <a class="go" href="mailto:hola@xosomedialab.com?subject=Fichas%20a%20medida">Escríbenos →</a>
-      </article>
-      <article class="serv" style="--c:var(--azul)">
-        <span class="kind">Ayuntamientos, museos y turismo</span>
-        <h3>Juegos y apps de patrimonio</h3>
-        <p>Un juego o una app sobre la cerámica, la historia o las fiestas de tu pueblo, como hicimos con Azulejos del Pueblo y la cerámica de Manises.</p>
-        <span class="precio">Pide presupuesto</span>
-        <a class="go" href="mailto:hola@xosomedialab.com?subject=Juego%20de%20patrimonio">Escríbenos →</a>
-      </article>
-      <article class="serv" style="--c:var(--verde)">
-        <span class="kind">Pymes y talleres</span>
-        <h3>Tu Excel, en automático</h3>
-        <p>Hojas que se actualizan solas: unen tus datos, revisan errores, calculan y generan el informe del mes. Con criterio de ingeniería y de gestión, y precio cerrado.</p>
-        <span class="precio">Desde 490 €</span>
-        <a class="go" href="mailto:hola@xosomedialab.com?subject=Automatizar%20mi%20Excel">Cuéntanos qué haces a mano →</a>
-      </article>
-      <article class="serv" style="--c:var(--ambar)">
-        <span class="kind">Negocios y entidades</span>
-        <h3>Webs profesionales que se encuentran en Google</h3>
-        <p>Diseño a medida, posicionamiento en Google y en Google Maps, en castellano y valenciano, y mantenimiento incluido. Con el mismo cuidado y la misma tecnología que usamos en nuestros propios proyectos.</p>
-        <span class="precio">A partir de 2027</span>
-        <a class="go" href="mailto:hola@xosomedialab.com?subject=Web%20para%20mi%20negocio">Cuéntanos tu proyecto →</a>
-      </article>
-      <article class="serv" style="--c:var(--coral)">
-        <span class="kind">Industria e ingeniería</span>
-        <h3>Software de escritorio y análisis de datos</h3>
-        <p>Programas a medida para Windows que leen tus datos, automatizan cálculos y generan informes interactivos. Con criterio de ingeniería, instalación sencilla y licencia de uso.</p>
-        <span class="precio">A partir de 2027</span>
-        <a class="go" href="mailto:hola@xosomedialab.com?subject=Software%20a%20medida">Cuéntanos tu caso →</a>
-      </article>
-    </div>
-  </section>
-
-  <section id="apoya" aria-labelledby="apoya-t">
-    <div class="apoya">
-      <h2 id="apoya-t">Apoya nuestros proyectos</h2>
-      <p class="intro" style="margin:0">Lo básico de nuestras webs es gratis y sin registro. Si algún proyecto te ha servido, puedes invitarnos a un café en Ko-fi.</p>
-      <ul>
-        <li><a href="https://ko-fi.com/fichasadaptadas" rel="noopener">fichasadaptadas.com</a></li>
-        <li><a href="https://ko-fi.com/calendariohabil" rel="noopener">calendariohabil.com</a></li>
-        <li><a href="https://ko-fi.com/calendariodelbebe" rel="noopener">Calendario del Bebé</a></li>
-        <li><a href="https://ko-fi.com/opodirecta" rel="noopener">Opodirecta</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="contacto" aria-labelledby="contacto-t">
-    <div class="contacto">
-      <div>
-        <h2 id="contacto-t">¿Hablamos?</h2>
-        <p>Para colaboraciones, prensa, encargos o sugerencias sobre cualquiera de los proyectos, escríbenos. Respondemos en uno o dos días laborables.</p>
+  <section id="proyectos" class="block t" aria-labelledby="proyectos-t">
+    <div class="wrap">
+      <h2 id="proyectos-t">Proyectos</h2>
+      <p class="sub">Algunos ejemplos son nuestros propios proyectos: fechas y plazos laborales, fichas adaptadas para el aula, el calendario de tu bebé, tests de oposiciones y un juego inspirado en la cerámica mediterránea. Y podemos hacer mucho más. Cada proyecto tiene su propia web o app. Todos tienen una parte gratuita.</p>
+      <div class="cards">
+        <article class="card" id="azulejos">
+          <div class="art gz"><span class="tagc">Juego para Android</span><img src="img/azulejos.png" alt="" width="96" height="96"></div>
+          <div class="in">
+            <h3>Azulejos del Pueblo</h3>
+            <p>Ordena azulejos de estilo artesanal y restaura pueblos del Mediterráneo: España, Italia, Grecia y Turquía. El primero, inspirado en la cerámica de Manises.</p>
+            <ul class="chips"><li>13 idiomas</li><li>Pueblos de 4 países</li></ul>
+            <a class="go" href="https://play.google.com/store/apps/details?id=com.xosomedialab.azulejos">Descargar en Google Play →</a>
+            <a class="go" href="azulejos/demo/">Jugar la demo en el navegador, también en iPhone →</a>
+          </div>
+        </article>
+        <article class="card" id="calendariohabil">
+          <div class="art gc"><span class="tagc">Web</span><img src="img/calendariohabil.svg" alt="" width="96" height="96"></div>
+          <div class="in">
+            <h3>calendariohabil.com</h3>
+            <p>Festivos nacionales, autonómicos y locales de más de 4.600 municipios, días hábiles, plazos, calendarios escolares y calculadoras laborales. Cada fecha, con su boletín oficial.</p>
+            <ul class="chips"><li>+4.600 municipios</li><li>España y Latinoamérica</li></ul>
+            <a class="go" href="https://calendariohabil.com/">Visitar calendariohabil.com →</a>
+          </div>
+        </article>
+        <article class="card" id="fichasadaptadas">
+          <div class="art gv"><span class="tagc">Web para docentes</span><img src="img/fichasadaptadas.png" alt="" width="96" height="96"></div>
+          <div class="in">
+            <h3>fichasadaptadas.com</h3>
+            <p>Fichas imprimibles de Infantil y Primaria para toda la clase y, a la vez, sus versiones adaptadas (TEA, dislexia, TDAH, TEL, baja visión, altas capacidades), con solucionario y en las lenguas cooficiales.</p>
+            <ul class="chips"><li>6 adaptaciones</li><li>5 lenguas</li></ul>
+            <a class="go" href="https://fichasadaptadas.com/">Visitar fichasadaptadas.com →</a>
+          </div>
+        </article>
+        <article class="card" id="calendariodelbebe">
+          <div class="art ga"><span class="tagc">Web para familias</span><img src="img/calendariodelbebe.svg" alt="" width="96" height="96"></div>
+          <div class="in">
+            <h3>Calendario del Bebé</h3>
+            <p>Escribe la fecha de nacimiento o la fecha probable de parto y ve las pruebas del embarazo, las vacunas, las revisiones del pediatra y las ayudas de tu comunidad, con fechas y fuentes oficiales.</p>
+            <ul class="chips"><li>Vacunas por comunidad</li><li>Del embarazo a los 2 años</li></ul>
+            <a class="go" href="https://calendariodelbebe.es/">Visitar calendariodelbebe.es →</a>
+          </div>
+        </article>
+        <article class="card" id="opodirecta">
+          <div class="art gt"><span class="tagc">Web, apps y libros</span><img src="img/opodirecta.svg" alt="" width="96" height="96"></div>
+          <div class="in">
+            <h3>Opodirecta</h3>
+            <p>Tests de oposiciones con el artículo de la ley y su explicación, simulacros tipo examen y guías: Auxiliar Administrativo del Estado y Administrativo del Estado. Las apps para Android, en pruebas, y los libros de test en papel en Amazon.</p>
+            <ul class="chips"><li>Tests con su artículo</li><li>Web y Android</li></ul>
+            <a class="go" href="https://opodirecta.com/">Visitar opodirecta.com →</a>
+          </div>
+        </article>
       </div>
-      <a class="btn" href="mailto:hola@xosomedialab.com">hola@xosomedialab.com</a>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="prueba-t">
+    <div class="wrap try">
+      <div>
+        <h2 id="prueba-t">Pruébalo antes de nada</h2>
+        <p class="sub" style="margin-bottom:0">Azulejos del Pueblo se puede jugar en el navegador: ordena los azulejos y restaura el primer pueblo.</p>
+        <ul class="checks"><li>Sin instalar nada</li><li>También en iPhone</li><li>El primero, inspirado en la cerámica de Manises</li></ul>
+        <div class="btns"><a class="b1" href="azulejos/demo/">Jugar la demo <svg class="ico"><use href="#i-arrow"/></svg></a><a class="b2" href="https://play.google.com/store/apps/details?id=com.xosomedialab.azulejos">Google Play</a></div>
+      </div>
+      <a class="shot" href="azulejos/demo/"><span class="tagc">Demo en el navegador</span><img src="azulejos-pueblo.jpg" alt="Pueblo mediterráneo de Azulejos del Pueblo" width="728" height="456" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section id="tienda" class="block t" aria-labelledby="tienda-t">
+    <div class="wrap">
+      <h2 id="tienda-t">Tienda</h2>
+      <p class="sub">Lo que hemos preparado para ahorrarte trabajo o para guardar un recuerdo. Lo básico de las webs sigue siendo gratis.</p>
+      <div class="tienda">
+        <article class="prod">
+          <div class="vis libro gz"><img src="img/libro-age.jpg" alt="Cubierta del libro de Opodirecta para Auxiliar y Administrativo del Estado" width="160" height="240" loading="lazy"></div>
+          <div class="tx">
+            <span class="kind">Opositores · Libro en papel</span>
+            <h3>Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
+            <p>2.056 preguntas con su artículo de la ley, 94 test por temas y 3 simulacros como el examen real. Y el método completo: plan por semanas, cómo elegir respuesta, cuándo dejar en blanco y trampas típicas.</p>
+            <span class="precio">En papel, en Amazon</span>
+            <a class="go" href="https://www.amazon.es/dp/B0HTTZM61S?tag=xosomedialab-21" rel="noopener sponsored">Ver el libro en Amazon →</a>
+            <p class="nota">Enlace de afiliado: si lo compras desde aquí, Amazon nos da una pequeña comisión.</p>
+          </div>
+        </article>
+        <article class="prod">
+          <img src="img/tienda-calendario.jpg" alt="Ejemplo de calendario laboral 2027 con el logo de una empresa" width="800" height="600" loading="lazy">
+          <div class="tx">
+            <span class="kind">Empresas y gestorías</span>
+            <h3>Calendario laboral 2027 con tu logo</h3>
+            <p>Los festivos de tu municipio, tu logo, tus colores y tus días de cierre. En PDF, listo para imprimir y colgar.</p>
+            <span class="precio">Desde 15 €</span>
+            <a class="go" href="https://calendariohabil.com/es/calendario-laboral-empresa/">Ver ejemplos y pedirlo →</a>
+          </div>
+        </article>
+        <article class="prod">
+          <img src="img/tienda-album.jpg" alt="Portada y páginas del álbum Mi primer año" width="800" height="600" loading="lazy">
+          <div class="tx">
+            <span class="kind">Familias</span>
+            <h3>Mi primer año: álbum ilustrado + 16 tarjetas</h3>
+            <p>Álbum de 34 páginas para imprimir, con los datos de tu comunidad, y tarjetas para las fotos de cada mes.</p>
+            <span class="precio">Desde 4,90 €</span>
+            <a class="go" href="https://ko-fi.com/s/7de0f44895">Ver el álbum →</a>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="vis gv"><img src="img/fichasadaptadas.png" alt="" width="96" height="96"></div>
+          <div class="tx">
+            <span class="kind">Docentes</span>
+            <h3>Packs Pro: planes de refuerzo de Infantil a 6.º</h3>
+            <p>Dislexia, TDAH, TEA, TEL, dificultades en matemáticas, atención, comprensión y altas capacidades. Cada pack es un plan de 7 a 10 semanas con evaluación inicial y final, guía didáctica, resumen para el plan de apoyo y carta a la familia. Las fichas sueltas son gratis.</p>
+            <span class="precio">Desde 4 €</span>
+            <a class="go" href="https://fichasadaptadas.com/packs-pro">Ver los packs →</a>
+          </div>
+        </article>
+        <article class="prod">
+          <div class="vis ga"><img src="img/fichasadaptadas.png" alt="" width="96" height="96"></div>
+          <div class="tx">
+            <span class="kind">Colegios</span>
+            <h3>Licencia de centro de fichasadaptadas</h3>
+            <p>Para todo el claustro, con una sola factura a nombre del centro.</p>
+            <span class="precio">Desde 149 € al año</span>
+            <a class="go" href="https://fichasadaptadas.com/centros/licencia">Ver la licencia →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios" class="block" aria-labelledby="servicios-t">
+    <div class="wrap">
+      <h2 id="servicios-t">Servicios</h2>
+      <p class="sub">Lo que hemos construido para nuestros proyectos también lo ponemos al servicio de empresas, centros educativos y entidades.</p>
+      <div class="servs">
+        <article class="serv">
+          <span class="ic gv"><svg class="ico"><use href="#i-pencil"/></svg></span>
+          <span class="kind">Colegios y equipos de orientación</span>
+          <h3>Fichas a medida para tu centro</h3>
+          <p>Fichas con el logo del centro, adaptadas a vuestra programación o a una necesidad concreta.</p>
+          <span class="precio">Pide presupuesto</span>
+          <a class="go" href="mailto:hola@xosomedialab.com?subject=Fichas%20a%20medida">Escríbenos →</a>
+        </article>
+        <article class="serv">
+          <span class="ic gz"><svg class="ico"><use href="#i-castle"/></svg></span>
+          <span class="kind">Ayuntamientos, museos y turismo</span>
+          <h3>Juegos y apps de patrimonio</h3>
+          <p>Un juego o una app sobre la cerámica, la historia o las fiestas de tu pueblo, como hicimos con Azulejos del Pueblo y la cerámica de Manises.</p>
+          <span class="precio">Pide presupuesto</span>
+          <a class="go" href="mailto:hola@xosomedialab.com?subject=Juego%20de%20patrimonio">Escríbenos →</a>
+        </article>
+        <article class="serv">
+          <span class="ic gv"><svg class="ico"><use href="#i-grid"/></svg></span>
+          <span class="kind">Pymes y talleres</span>
+          <h3>Tu Excel, en automático</h3>
+          <p>Hojas que se actualizan solas: unen tus datos, revisan errores, calculan y generan el informe del mes. Con criterio de ingeniería y de gestión, y precio cerrado.</p>
+          <span class="precio">Desde 490 €</span>
+          <a class="go" href="mailto:hola@xosomedialab.com?subject=Automatizar%20mi%20Excel">Cuéntanos qué haces a mano →</a>
+        </article>
+        <article class="serv">
+          <span class="ic ga"><svg class="ico"><use href="#i-globe"/></svg></span>
+          <span class="kind">Negocios y entidades</span>
+          <h3>Webs profesionales que se encuentran en Google</h3>
+          <p>Diseño a medida, posicionamiento en Google y en Google Maps, en castellano y valenciano, y mantenimiento incluido. Con el mismo cuidado y la misma tecnología que usamos en nuestros propios proyectos.</p>
+          <span class="precio">A partir de 2027</span>
+          <a class="go" href="mailto:hola@xosomedialab.com?subject=Web%20para%20mi%20negocio">Cuéntanos tu proyecto →</a>
+        </article>
+        <article class="serv">
+          <span class="ic gc"><svg class="ico"><use href="#i-chart"/></svg></span>
+          <span class="kind">Industria e ingeniería</span>
+          <h3>Software de escritorio y análisis de datos</h3>
+          <p>Programas a medida para Windows que leen tus datos, automatizan cálculos y generan informes interactivos. Con criterio de ingeniería, instalación sencilla y licencia de uso.</p>
+          <span class="precio">A partir de 2027</span>
+          <a class="go" href="mailto:hola@xosomedialab.com?subject=Software%20a%20medida">Cuéntanos tu caso →</a>
+        </article>
+      </div>
+
+      <div class="steps" aria-label="Cómo trabajamos un encargo">
+        <div class="step"><div class="n">1</div><h3>Nos cuentas qué necesitas</h3><p>Por correo, con lo que haces a mano o lo que te gustaría tener.</p></div>
+        <div class="step"><div class="n">2</div><h3>Te damos un presupuesto</h3><p>Antes de empezar sabes qué incluye y cuánto cuesta.</p></div>
+        <div class="step"><div class="n">3</div><h3>Lo hacemos y lo mantenemos</h3><p>Desde la idea hasta su publicación y su mantenimiento.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apoya" class="block t" aria-labelledby="apoya-t">
+    <div class="wrap">
+      <div class="apoya">
+        <span class="ic"><svg class="ico"><use href="#i-cup"/></svg></span>
+        <div>
+          <h2 id="apoya-t">Apoya nuestros proyectos</h2>
+          <p>Lo básico de nuestras webs es gratis y sin registro. Si algún proyecto te ha servido, puedes invitarnos a un café en Ko-fi.</p>
+          <ul>
+            <li><a href="https://ko-fi.com/fichasadaptadas" rel="noopener">fichasadaptadas.com</a></li>
+            <li><a href="https://ko-fi.com/calendariohabil" rel="noopener">calendariohabil.com</a></li>
+            <li><a href="https://ko-fi.com/calendariodelbebe" rel="noopener">Calendario del Bebé</a></li>
+            <li><a href="https://ko-fi.com/opodirecta" rel="noopener">Opodirecta</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="block" aria-labelledby="contacto-t" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="contacto">
+        <div>
+          <h2 id="contacto-t">¿Hablamos?</h2>
+          <p>Para colaboraciones, prensa, encargos o sugerencias sobre cualquiera de los proyectos, escríbenos. Respondemos en uno o dos días laborables.</p>
+        </div>
+        <a class="b1" href="mailto:hola@xosomedialab.com">hola@xosomedialab.com</a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <span>© 2026 XosoMedia Lab · Manises (Valencia)</span>
-  <a href="politica-privacidad.html">Privacidad de Azulejos del Pueblo</a>
-  <a href="privacidad-test-oposiciones.html">Privacidad de las apps de Oposición Clara</a>
+<footer>
+  <div class="wrap">
+    <a class="marca" href="#"><img src="logo.svg" alt="" width="32" height="32"><b>XosoMedia <span>Lab</span></b></a>
+    <span>© 2026 XosoMedia Lab · Manises (Valencia)</span>
+    <a href="politica-privacidad.html">Privacidad de Azulejos del Pueblo</a>
+    <a href="privacidad-test-oposiciones.html">Privacidad de las apps de Oposición Clara</a>
+  </div>
 </footer>
 </body>
 </html>
