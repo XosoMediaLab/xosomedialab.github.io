@@ -114,6 +114,9 @@
   .prod > img, .prod > .vis { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; display:block; background:var(--line); }
   .prod > .vis { display:flex; align-items:center; justify-content:center; background:#DCEBE3; }
   .prod > .vis img { width:45%; height:auto; border-radius:22%; }
+  .prod > .vis.libro { background:#DDE6F3; }
+  .prod > .vis.libro img { width:auto; height:82%; border-radius:4px; box-shadow:0 10px 24px rgba(15,30,60,.28); }
+  .nota { font-size:.82rem; color:var(--soft); margin:0; }
   .prod div.tx { padding:18px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
   .prod h3 { margin:0; font-size:1.1rem; line-height:1.25; }
   .prod p { margin:0; color:var(--soft); flex:1; }
@@ -210,6 +213,17 @@
     <h2 id="tienda-t">Tienda</h2>
     <p class="intro">Lo que hemos preparado para ahorrarte trabajo o para guardar un recuerdo. Lo básico de las webs sigue siendo gratis.</p>
     <div class="tienda">
+      <article class="prod">
+        <div class="vis libro"><img src="img/libro-age.jpg" alt="Cubierta del libro de Opodirecta para Auxiliar y Administrativo del Estado" width="160" height="240" loading="lazy"></div>
+        <div class="tx">
+        <span class="kind">Opositores · Libro en papel</span>
+        <h3>Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
+        <p>2.056 preguntas con su artículo de la ley, 94 test por temas y 3 simulacros como el examen real. Y el método completo: plan por semanas, cómo elegir respuesta, cuándo dejar en blanco y trampas típicas.</p>
+        <span class="precio">En papel, en Amazon</span>
+        <a class="go" href="https://www.amazon.es/dp/B0HTTZM61S?tag=xosomedialab-21" rel="noopener sponsored">Ver el libro en Amazon →</a>
+        <p class="nota">Enlace de afiliado: si lo compras desde aquí, Amazon nos da una pequeña comisión.</p>
+        </div>
+      </article>
       <article class="prod">
         <img src="img/tienda-calendario.jpg" alt="Ejemplo de calendario laboral 2027 con el logo de una empresa" width="800" height="600" loading="lazy">
         <div class="tx">
