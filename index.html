@@ -5,11 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XosoMedia Lab · Apps, juegos, webs y herramientas útiles</title>
 <meta name="description" content="XosoMedia Lab es un pequeño estudio independiente de Manises (Valencia). Hacemos apps, juegos y webs útiles y gratuitos: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé y Oposición Clara.">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180.png">
 <link rel="canonical" href="https://xosomedialab.com/">
-<link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<!--hreflang-->
+<link rel="alternate" hreflang="es" href="https://xosomedialab.com/">
+<link rel="alternate" hreflang="ca-ES-valencia" href="https://xosomedialab.com/va/">
+<link rel="alternate" hreflang="ca" href="https://xosomedialab.com/ca/">
+<link rel="alternate" hreflang="gl" href="https://xosomedialab.com/gl/">
+<link rel="alternate" hreflang="eu" href="https://xosomedialab.com/eu/">
+<link rel="alternate" hreflang="en" href="https://xosomedialab.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://xosomedialab.com/">
+<!--/hreflang-->
+<link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#1d2433">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="XosoMedia Lab">
@@ -35,7 +44,7 @@
 <style>
   /* Web del estudio con la pauta común (7-dic-2026): Inter, portada con escenario de color, banda de cifras,
      tarjetas con cabecera ilustrada, pasos numerados, «prueba antes» y pie oscuro. Marca: tinta y los 4 colores del azulejo. */
-  @font-face { font-family:"Inter"; src:url("fonts/inter-latin-wght.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+  @font-face { font-family:"Inter"; src:url("/fonts/inter-latin-wght.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
   :root {
     --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --bg:#FFFFFF; --tint:#F7F6F2; --card:#FFFFFF; --ink:#1D2433; --muted:#4F586C; --line:#E6E3DA;
@@ -74,6 +83,24 @@
   nav.sec a { color:var(--muted); text-decoration:none; }
   nav.sec a:hover { color:var(--ink); }
   .pill { background:var(--btn); color:var(--on-btn); border-radius:999px; padding:9px 16px; font-size:.86rem; font-weight:700; text-decoration:none; white-space:nowrap; }
+
+  /* Selector de idioma (el mismo de fichasadaptadas.com): bandera + código en la cabecera, lista desplegable y lista en el pie */
+  .bandera { display:inline-block; vertical-align:-3px; border-radius:2px; flex:none; }
+  .idioma { position:relative; flex:none; }
+  .idioma summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:7px; padding:7px 11px 7px 10px; border:1.5px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); font-weight:700; font-size:.82rem; letter-spacing:.02em; white-space:nowrap; }
+  .idioma summary::-webkit-details-marker { display:none; }
+  .idioma summary::after { content:""; width:6px; height:6px; margin:-3px 1px 0 1px; border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(45deg); }
+  .idioma[open] summary::after { margin-top:3px; transform:rotate(-135deg); }
+  .idioma summary:hover, .idioma[open] summary { border-color:var(--muted); }
+  .idioma summary:focus-visible { outline:2px solid var(--azul); outline-offset:2px; }
+  .idioma ul { position:absolute; right:0; top:calc(100% + 8px); z-index:20; list-style:none; margin:0; padding:6px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 14px 34px rgba(16,27,46,.18); min-width:180px; }
+  .idioma li a { display:flex; align-items:center; gap:10px; padding:8px 11px; border-radius:9px; text-decoration:none; font-size:.93rem; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .idioma li a:hover { background:var(--tint); }
+  .idioma li a[aria-current] { background:var(--g-ambar); font-weight:800; }
+  .idiomas-pie { flex-basis:100%; margin:4px 0 0; padding-top:16px; border-top:1px solid rgba(255,255,255,.12); line-height:2; }
+  .idiomas-pie a { text-decoration:none; white-space:nowrap; }
+  .idiomas-pie a:hover { text-decoration:underline; }
+  .idiomas-pie a[aria-current] { color:var(--a); font-weight:700; }
 
   /* Portada */
   .hero-bg { background:linear-gradient(180deg,var(--bg) 0,var(--tint) 100%); }
@@ -239,9 +266,29 @@
   footer .marca { margin-right:auto; color:#fff; }
   footer a { color:#C9D0DF; }
 
+  /* Cabecera en dos filas por debajo de 1100 px (a 768 px la navegación se montaba sobre el nombre):
+     arriba marca, idioma y presupuesto; debajo, la navegación desplazable */
+  @media (max-width:1100px) {
+    .top .wrap { display:grid; grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"marca idioma pill" "nav nav nav"; gap:6px 12px; padding-bottom:0; }
+    .top .marca { grid-area:marca; min-width:0; }
+    .top .idioma { grid-area:idioma; }
+    .top .pill { grid-area:pill; }
+    nav.sec { grid-area:nav; min-width:0; overflow-x:auto; gap:22px; padding:4px 0 10px; scrollbar-width:none; white-space:nowrap; }
+    nav.sec::-webkit-scrollbar { display:none; }
+  }
+  /* Móvil: arriba marca y presupuesto; debajo la navegación y, a su derecha, el idioma */
+  @media (max-width:560px) {
+    .top .wrap { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"marca pill" "nav idioma"; column-gap:10px; }
+    .top .idioma { align-self:start; justify-self:end; margin-top:1px; }
+    .idioma summary { padding:5px 9px 5px 8px; }
+    nav.sec { -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent); }
+  }
+  @media (max-width:380px) {
+    .top .marca { gap:8px; } .top .marca img { width:32px; height:32px; } .top .marca b { font-size:1rem; }
+    .top .pill { padding:7px 11px; font-size:.75rem; }
+  }
   /* Tablet y móvil */
   @media (max-width:980px) {
-    nav.sec { gap:16px; }
     .hero { grid-template-columns:1fr; gap:30px; padding-top:34px; padding-bottom:52px; }
     .stage { height:400px; max-width:560px; width:100%; justify-self:center; }
     .datos { grid-template-columns:1fr 1fr; gap:22px; }
@@ -253,9 +300,7 @@
   @media (max-width:760px) {
     body { font-size:16px; }
     .wrap { padding:0 18px; }
-    .top .wrap { flex-wrap:wrap; gap:8px 12px; padding-bottom:0; }
-    nav.sec { order:3; width:100%; overflow-x:auto; gap:20px; padding:4px 0 10px; scrollbar-width:none; white-space:nowrap; }
-    nav.sec::-webkit-scrollbar { display:none; }
+    nav.sec { gap:20px; }
     .pill { padding:8px 13px; font-size:.8rem; }
     .hero { padding:24px 18px 44px; gap:26px; }
     h1 { font-size:2.5rem; margin:16px 0 16px; }
@@ -308,8 +353,12 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="marca" href="#"><img src="logo.svg" alt="" width="38" height="38"><b>XosoMedia <span>Lab</span></b></a>
+    <a class="marca" href="#"><img src="/logo.svg" alt="" width="38" height="38"><b>XosoMedia <span>Lab</span></b></a>
     <nav class="sec" aria-label="Secciones"><a href="#proyectos">Proyectos</a><a href="#tienda">Tienda</a><a href="#servicios">Servicios</a><a href="#apoya">Apóyanos</a><a href="#contacto">Contacto</a></nav>
+    <!--selector--><details class="idioma">
+      <summary aria-label="Idioma de la web"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#c60b1e"/><rect y="4.5" width="27" height="9" fill="#ffc400"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> <span>ES</span></summary>
+      <ul><li><a href="/" hreflang="es" lang="es" aria-current="true"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#c60b1e"/><rect y="4.5" width="27" height="9" fill="#ffc400"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Español</a></li><li><a href="/va/" hreflang="ca-ES-valencia" lang="ca-ES-valencia"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#fcdd09"/><rect y="2" width="27" height="2" fill="#da121a"/><rect y="6" width="27" height="2" fill="#da121a"/><rect y="10" width="27" height="2" fill="#da121a"/><rect y="14" width="27" height="2" fill="#da121a"/><rect width="6" height="18" fill="#0f47af"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Valencià</a></li><li><a href="/ca/" hreflang="ca" lang="ca"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#fcdd09"/><rect y="2" width="27" height="2" fill="#da121a"/><rect y="6" width="27" height="2" fill="#da121a"/><rect y="10" width="27" height="2" fill="#da121a"/><rect y="14" width="27" height="2" fill="#da121a"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Català</a></li><li><a href="/gl/" hreflang="gl" lang="gl"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#fff"/><path d="M0 0L27 18" stroke="#0099cc" stroke-width="4"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Galego</a></li><li><a href="/eu/" hreflang="eu" lang="eu"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#d52b1e"/><path d="M0 0L27 18M27 0L0 18" stroke="#009b48" stroke-width="2.6"/><path d="M13.5 0V18M0 9H27" stroke="#fff" stroke-width="2.4"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Euskara</a></li><li><a href="/en/" hreflang="en" lang="en"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#012169"/><path d="M0 0L27 18M27 0L0 18" stroke="#fff" stroke-width="3.6"/><path d="M0 0L27 18M27 0L0 18" stroke="#c8102e" stroke-width="1.2"/><path d="M13.5 0V18M0 9H27" stroke="#fff" stroke-width="6"/><path d="M13.5 0V18M0 9H27" stroke="#c8102e" stroke-width="3.6"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> English</a></li></ul>
+    </details><!--/selector-->
     <a class="pill" href="#contacto">Pide presupuesto</a>
   </div>
 </header>
@@ -322,13 +371,13 @@
         <h1 id="titulo">Apps, juegos, webs y herramientas útiles, <span class="hl">hechos con cariño</span></h1>
         <p class="lead">Diseñamos y desarrollamos webs, apps, juegos y software a medida que resuelven problemas reales, desde la idea hasta su publicación y su mantenimiento.</p>
         <div class="btns"><a class="b1" href="#proyectos">Ver proyectos <svg class="ico"><use href="#i-arrow"/></svg></a><a class="b2" href="#tienda">Ver la tienda</a></div>
-        <div class="proof"><div class="av"><img src="img/fichasadaptadas.png" alt="" width="34" height="34"><img src="img/opodirecta.svg" alt="" width="34" height="34"><img src="img/calendariodelbebe.svg" alt="" width="34" height="34"></div>Para el aula, para opositar y para las familias</div>
+        <div class="proof"><div class="av"><img src="/img/fichasadaptadas.png" alt="" width="34" height="34"><img src="/img/opodirecta.svg" alt="" width="34" height="34"><img src="/img/calendariodelbebe.svg" alt="" width="34" height="34"></div>Para el aula, para opositar y para las familias</div>
       </div>
       <div class="stage" aria-hidden="true">
         <span class="ring"></span>
         <div class="sheet s1"><div class="st">Lengua · 2.º · Estándar</div><div class="ln"></div><div class="ln" style="width:82%"></div><div class="ln"></div><div class="ln" style="width:64%"></div><div class="bx"></div><div class="ln"></div><div class="ln" style="width:74%"></div></div>
         <div class="sheet s2"><div class="st">Lengua · 2.º · Adaptada</div><div class="lt"><span>m</span><span>a</span><span>m</span><span>á</span></div><div class="ln gr"></div><div class="ln gr" style="width:70%"></div><div class="pic"><i></i><i></i><i></i></div></div>
-        <img class="cover" src="img/libro-age-v2.jpg" alt="" width="160" height="240">
+        <img class="cover" src="/img/libro-age-v2.jpg" alt="" width="160" height="240">
         <div class="float f1"><span class="t">fichasadaptadas.com</span><b>La misma ficha</b><span class="d">en versión estándar y adaptada: TEA, dislexia, TDAH…</span><span class="dm">estándar y adaptada</span></div>
         <div class="float f2"><span class="t">Opodirecta</span><b>8.015 preguntas</b><span class="d">con su artículo de la ley, y nuestro libro en Amazon</span><span class="dm">con su artículo de la ley</span></div>
       </div>
@@ -359,7 +408,7 @@
       <p class="sub">Algunos ejemplos son nuestros propios proyectos: fichas adaptadas para el aula, tests de oposiciones, el calendario de tu bebé, un juego inspirado en la cerámica mediterránea y fechas y plazos laborales. Y podemos hacer mucho más. Cada proyecto tiene su propia web o app. Todos tienen una parte gratuita.</p>
       <div class="cards">
         <article class="card" id="fichasadaptadas">
-          <div class="art gv"><span class="tagc">Web para docentes</span><img src="img/fichasadaptadas.png" alt="" width="96" height="96"></div>
+          <div class="art gv"><span class="tagc">Web para docentes</span><img src="/img/fichasadaptadas.png" alt="" width="96" height="96"></div>
           <div class="in">
             <h3>fichasadaptadas.com</h3>
             <p>Fichas imprimibles de Infantil y Primaria para toda la clase y, a la vez, sus versiones adaptadas (TEA, dislexia, TDAH, TEL, baja visión, altas capacidades), con solucionario y en las lenguas cooficiales.</p>
@@ -368,7 +417,7 @@
           </div>
         </article>
         <article class="card" id="opodirecta">
-          <div class="art gt"><span class="tagc">Web, apps y libros</span><img src="img/opodirecta.svg" alt="" width="96" height="96"></div>
+          <div class="art gt"><span class="tagc">Web, apps y libros</span><img src="/img/opodirecta.svg" alt="" width="96" height="96"></div>
           <div class="in">
             <h3>Opodirecta</h3>
             <p>Tests de oposiciones con el artículo de la ley y su explicación, simulacros tipo examen y guías: Auxiliar Administrativo del Estado y Administrativo del Estado. Las apps para Android, en pruebas, y los libros de test en papel en Amazon.</p>
@@ -377,7 +426,7 @@
           </div>
         </article>
         <article class="card" id="calendariodelbebe">
-          <div class="art ga"><span class="tagc">Web para familias</span><img src="img/calendariodelbebe.svg" alt="" width="96" height="96"></div>
+          <div class="art ga"><span class="tagc">Web para familias</span><img src="/img/calendariodelbebe.svg" alt="" width="96" height="96"></div>
           <div class="in">
             <h3>Calendario del Bebé</h3>
             <p>Escribe la fecha de nacimiento o la fecha probable de parto y ve las pruebas del embarazo, las vacunas, las revisiones del pediatra y las ayudas de tu comunidad, con fechas y fuentes oficiales.</p>
@@ -386,18 +435,18 @@
           </div>
         </article>
         <article class="card" id="azulejos">
-          <div class="art gz"><span class="tagc">Juego para Android</span><img src="img/azulejos.png" alt="" width="96" height="96"></div>
+          <div class="art gz"><span class="tagc">Juego para Android</span><img src="/img/azulejos.png" alt="" width="96" height="96"></div>
           <div class="in">
             <h3>Azulejos del Pueblo</h3>
             <p>Ordena azulejos de estilo artesanal y restaura pueblos del Mediterráneo: España, Italia, Grecia y Turquía. El primero, inspirado en la cerámica de Manises.</p>
             <ul class="chips"><li>13 idiomas</li><li>Pueblos de 4 países</li></ul>
             <div class="prensa"><b>En prensa:</b> <a href="https://www.levante-emv.com/horta/2026/12/02/vecino-manises-crea-videojuego-llevar-ceramica-todo-mundo-137065354.html" target="_blank" rel="noopener">Levante-EMV</a> · <a href="https://elmeridiano.es/un-vecino-de-manises-convierte-la-tradicion-azulejera-en-un-videojuego/" target="_blank" rel="noopener">El Meridiano</a> · <a href="https://www.elperiodic.com/manises/vecino-manises-crea-videojuego-para-llevar-ceramica-valenciana-todo-mundo_1106433" target="_blank" rel="noopener">El Periòdic</a></div>
             <a class="go" href="https://play.google.com/store/apps/details?id=com.xosomedialab.azulejos">Descargar en Google Play →</a>
-            <a class="go" href="azulejos/demo/">Jugar la demo en el navegador, también en iPhone →</a>
+            <a class="go" href="/azulejos/demo/">Jugar la demo en el navegador, también en iPhone →</a>
           </div>
         </article>
         <article class="card" id="calendariohabil">
-          <div class="art gc"><span class="tagc">Web</span><img src="img/calendariohabil.svg" alt="" width="96" height="96"></div>
+          <div class="art gc"><span class="tagc">Web</span><img src="/img/calendariohabil.svg" alt="" width="96" height="96"></div>
           <div class="in">
             <h3>calendariohabil.com</h3>
             <p>Festivos nacionales, autonómicos y locales de más de 4.600 municipios, días hábiles, plazos, calendarios escolares y calculadoras laborales. Cada fecha, con su boletín oficial.</p>
@@ -434,7 +483,7 @@
       <p class="sub">Lo que hemos preparado para ahorrarte trabajo o para guardar un recuerdo. Lo básico de las webs sigue siendo gratis.</p>
       <div class="tienda">
         <article class="prod">
-          <div class="vis libro gz"><img src="img/libro-age-v2.jpg" alt="Cubierta del libro de Opodirecta para Auxiliar y Administrativo del Estado" width="160" height="240" loading="lazy"></div>
+          <div class="vis libro gz"><img src="/img/libro-age-v2.jpg" alt="Cubierta del libro de Opodirecta para Auxiliar y Administrativo del Estado" width="160" height="240" loading="lazy"></div>
           <div class="tx">
             <span class="kind">Opositores · Libro en papel</span>
             <h3>Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
@@ -465,7 +514,7 @@
           </div>
         </article>
         <article class="prod">
-          <img src="img/tienda-album.jpg" alt="Portada y páginas del álbum Mi primer año" width="800" height="600" loading="lazy">
+          <img src="/img/tienda-album.jpg" alt="Portada y páginas del álbum Mi primer año" width="800" height="600" loading="lazy">
           <div class="tx">
             <span class="kind">Familias</span>
             <h3>Mi primer año: álbum ilustrado + 16 tarjetas</h3>
@@ -475,7 +524,7 @@
           </div>
         </article>
         <article class="prod">
-          <img src="img/tienda-calendario.jpg" alt="Ejemplo de calendario laboral 2027 con el logo de una empresa" width="800" height="600" loading="lazy">
+          <img src="/img/tienda-calendario.jpg" alt="Ejemplo de calendario laboral 2027 con el logo de una empresa" width="800" height="600" loading="lazy">
           <div class="tx">
             <span class="kind">Empresas y gestorías</span>
             <h3>Calendario laboral 2027 con tu logo</h3>
@@ -576,11 +625,21 @@
 
 <footer>
   <div class="wrap">
-    <a class="marca" href="#"><img src="logo.svg" alt="" width="32" height="32"><b>XosoMedia <span>Lab</span></b></a>
+    <a class="marca" href="#"><img src="/logo.svg" alt="" width="32" height="32"><b>XosoMedia <span>Lab</span></b></a>
     <span>© 2026 XosoMedia Lab · Manises (Valencia)</span>
-    <a href="politica-privacidad.html">Privacidad de Azulejos del Pueblo</a>
-    <a href="privacidad-test-oposiciones.html">Privacidad de las apps de Oposición Clara</a>
+    <a href="/politica-privacidad.html">Privacidad de Azulejos del Pueblo</a>
+    <a href="/privacidad-test-oposiciones.html">Privacidad de las apps de Oposición Clara</a>
+    <!--pie--><p class="idiomas-pie"><a href="/" hreflang="es" lang="es" aria-current="true"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#c60b1e"/><rect y="4.5" width="27" height="9" fill="#ffc400"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Español</a> · <a href="/va/" hreflang="ca-ES-valencia" lang="ca-ES-valencia"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#fcdd09"/><rect y="2" width="27" height="2" fill="#da121a"/><rect y="6" width="27" height="2" fill="#da121a"/><rect y="10" width="27" height="2" fill="#da121a"/><rect y="14" width="27" height="2" fill="#da121a"/><rect width="6" height="18" fill="#0f47af"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Valencià</a> · <a href="/ca/" hreflang="ca" lang="ca"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#fcdd09"/><rect y="2" width="27" height="2" fill="#da121a"/><rect y="6" width="27" height="2" fill="#da121a"/><rect y="10" width="27" height="2" fill="#da121a"/><rect y="14" width="27" height="2" fill="#da121a"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Català</a> · <a href="/gl/" hreflang="gl" lang="gl"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#fff"/><path d="M0 0L27 18" stroke="#0099cc" stroke-width="4"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Galego</a> · <a href="/eu/" hreflang="eu" lang="eu"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#d52b1e"/><path d="M0 0L27 18M27 0L0 18" stroke="#009b48" stroke-width="2.6"/><path d="M13.5 0V18M0 9H27" stroke="#fff" stroke-width="2.4"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> Euskara</a> · <a href="/en/" hreflang="en" lang="en"><svg class="bandera" width="21" height="14" viewBox="0 0 27 18" aria-hidden="true" focusable="false"><rect width="27" height="18" fill="#012169"/><path d="M0 0L27 18M27 0L0 18" stroke="#fff" stroke-width="3.6"/><path d="M0 0L27 18M27 0L0 18" stroke="#c8102e" stroke-width="1.2"/><path d="M13.5 0V18M0 9H27" stroke="#fff" stroke-width="6"/><path d="M13.5 0V18M0 9H27" stroke="#c8102e" stroke-width="3.6"/><rect width="27" height="18" fill="none" stroke="rgba(0,0,0,.18)"/></svg> English</a></p><!--/pie-->
   </div>
 </footer>
+<script>
+  /* Selector de idioma: se cierra al pulsar fuera o con Escape */
+  (function () {
+    var d = document.querySelector('details.idioma');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); } });
+  })();
+</script>
 </body>
 </html>

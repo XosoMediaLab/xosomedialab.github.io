@@ -1,0 +1,962 @@
+# Traducciones de /index.html. Cada bloque: la frase tal cual está en el HTML en castellano (es:)
+# y su versión en cada idioma. Si falta un idioma en un bloque, esa frase se queda igual en ese idioma.
+# Orden: lo más concreto antes que lo general (se reemplaza de arriba abajo).
+# Valencià: norma de l'AVL (este, servix, xicotet, tindre...). Català: estàndard de Catalunya.
+
+# ---------- <head> ----------
+es: <title>XosoMedia Lab · Apps, juegos, webs y herramientas útiles</title>
+va: <title>XosoMedia Lab · Apps, jocs, webs i ferramentes útils</title>
+ca: <title>XosoMedia Lab · Apps, jocs, webs i eines útils</title>
+gl: <title>XosoMedia Lab · Apps, xogos, webs e ferramentas útiles</title>
+eu: <title>XosoMedia Lab · Aplikazioak, jokoak, webguneak eta tresna erabilgarriak</title>
+en: <title>XosoMedia Lab · Useful apps, games, websites and tools</title>
+
+es: content="XosoMedia Lab es un pequeño estudio independiente de Manises (Valencia). Hacemos apps, juegos y webs útiles y gratuitos: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé y Oposición Clara.">
+va: content="XosoMedia Lab és un xicotet estudi independent de Manises (València). Fem apps, jocs i webs útils i gratuïts: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé i Oposición Clara.">
+ca: content="XosoMedia Lab és un petit estudi independent de Manises (València). Fem apps, jocs i webs útils i gratuïts: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé i Oposición Clara.">
+gl: content="XosoMedia Lab é un pequeno estudo independente de Manises (Valencia). Facemos apps, xogos e webs útiles e gratuítos: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé e Oposición Clara.">
+eu: content="XosoMedia Lab Manisesko (Valentzia) estudio txiki eta independente bat da. Aplikazio, joko eta webgune erabilgarri eta doakoak egiten ditugu: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé eta Oposición Clara.">
+en: content="XosoMedia Lab is a small independent studio based in Manises (Valencia, Spain). We make useful, free apps, games and websites: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé and Oposición Clara.">
+
+es: content="XosoMedia Lab: apps, juegos, webs y herramientas útiles">
+va: content="XosoMedia Lab: apps, jocs, webs i ferramentes útils">
+ca: content="XosoMedia Lab: apps, jocs, webs i eines útils">
+gl: content="XosoMedia Lab: apps, xogos, webs e ferramentas útiles">
+eu: content="XosoMedia Lab: aplikazioak, jokoak, webguneak eta tresna erabilgarriak">
+en: content="XosoMedia Lab: useful apps, games, websites and tools">
+
+es: content="Pequeño estudio independiente de España: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé y Oposición Clara.">
+va: content="Xicotet estudi independent d'Espanya: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé i Oposición Clara.">
+ca: content="Petit estudi independent d'Espanya: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé i Oposición Clara.">
+gl: content="Pequeno estudo independente de España: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé e Oposición Clara.">
+eu: content="Espainiako estudio txiki eta independentea: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé eta Oposición Clara.">
+en: content="A small independent studio from Spain: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé and Oposición Clara.">
+
+es: Calendario del Bebé y Oposición Clara">
+va: Calendario del Bebé i Oposición Clara">
+ca: Calendario del Bebé i Oposición Clara">
+gl: Calendario del Bebé e Oposición Clara">
+eu: Calendario del Bebé eta Oposición Clara">
+en: Calendario del Bebé and Oposición Clara">
+
+# ---------- Cabecera ----------
+es: aria-label="Secciones"
+va: aria-label="Seccions"
+ca: aria-label="Seccions"
+gl: aria-label="Seccións"
+eu: aria-label="Atalak"
+en: aria-label="Sections"
+
+es: >Proyectos</a>
+va: >Projectes</a>
+ca: >Projectes</a>
+gl: >Proxectos</a>
+eu: >Proiektuak</a>
+en: >Projects</a>
+
+es: >Tienda</a>
+va: >Tenda</a>
+ca: >Botiga</a>
+gl: >Tenda</a>
+eu: >Denda</a>
+en: >Shop</a>
+
+es: >Servicios</a>
+va: >Serveis</a>
+ca: >Serveis</a>
+gl: >Servizos</a>
+eu: >Zerbitzuak</a>
+en: >Services</a>
+
+es: >Apóyanos</a>
+va: >Dona'ns suport</a>
+ca: >Dona'ns suport</a>
+gl: >Apóianos</a>
+eu: >Lagun gaitzazu</a>
+en: >Support us</a>
+
+es: >Contacto</a>
+va: >Contacte</a>
+ca: >Contacte</a>
+eu: >Kontaktua</a>
+en: >Contact</a>
+
+es: >Pide presupuesto<
+va: >Demana pressupost<
+ca: >Demana pressupost<
+gl: >Pide orzamento<
+eu: >Eskatu aurrekontua<
+en: >Get a quote<
+
+# ---------- Portada ----------
+es: Estudio independiente · Manises (Valencia)
+va: Estudi independent · Manises (València)
+ca: Estudi independent · Manises (València)
+gl: Estudo independente · Manises (Valencia)
+eu: Estudio independentea · Manises (Valentzia)
+en: Independent studio · Manises (Valencia)
+
+es: >Apps, juegos, webs y herramientas útiles, <span class="hl">hechos con cariño</span>
+va: >Apps, jocs, webs i ferramentes útils, <span class="hl">fets amb estima</span>
+ca: >Apps, jocs, webs i eines útils, <span class="hl">fets amb estima</span>
+gl: >Apps, xogos, webs e ferramentas útiles, <span class="hl">feitos con agarimo</span>
+eu: >Aplikazio, joko, webgune eta tresna erabilgarriak, <span class="hl">maitasunez eginak</span>
+en: >Useful apps, games, websites and tools, <span class="hl">made with care</span>
+
+es: Diseñamos y desarrollamos webs, apps, juegos y software a medida que resuelven problemas reales, desde la idea hasta su publicación y su mantenimiento.
+va: Dissenyem i desenvolupem webs, apps, jocs i programari a mida que resolen problemes reals, des de la idea fins a la publicació i el manteniment.
+ca: Dissenyem i desenvolupem webs, apps, jocs i programari a mida que resolen problemes reals, des de la idea fins a la publicació i el manteniment.
+gl: Deseñamos e desenvolvemos webs, apps, xogos e software á medida que resolven problemas reais, desde a idea ata a súa publicación e o seu mantemento.
+eu: Arazo errealak konpontzen dituzten webguneak, aplikazioak, jokoak eta neurrira egindako softwarea diseinatu eta garatzen ditugu, ideiatik hasi eta argitaratu eta mantentzeraino.
+en: We design and build websites, apps, games and custom software that solve real problems, from the first idea to launch and ongoing maintenance.
+
+es: >Ver proyectos <svg
+va: >Veure els projectes <svg
+ca: >Veure els projectes <svg
+gl: >Ver proxectos <svg
+eu: >Ikusi proiektuak <svg
+en: >See our projects <svg
+
+es: >Ver la tienda<
+va: >Veure la tenda<
+ca: >Veure la botiga<
+gl: >Ver a tenda<
+eu: >Ikusi denda<
+en: >Visit the shop<
+
+es: Para el aula, para opositar y para las familias
+va: Per a l'aula, per a opositar i per a les famílies
+ca: Per a l'aula, per a les oposicions i per a les famílies
+gl: Para a aula, para opositar e para as familias
+eu: Ikasgelarako, oposizioetarako eta familientzat
+en: For teachers, civil service candidates and families
+
+es: >Lengua · 2.º · Estándar<
+va: >Lectura 2n · Estàndard<
+ca: >Lectura 2n · Estàndard<
+gl: >Lingua · 2.º · Estándar<
+eu: >2. maila · Estandarra<
+en: >Reading · Y2 · Standard<
+
+es: >Lengua · 2.º · Adaptada<
+va: >Lectura 2n · Adaptada<
+ca: >Lectura 2n · Adaptada<
+gl: >Lingua · 2.º · Adaptada<
+eu: >2. maila · Egokitua<
+en: >Reading · Y2 · Adapted<
+
+es: <span>m</span><span>a</span><span>m</span><span>á</span>
+va: <span>m</span><span>a</span><span>m</span><span>a</span>
+ca: <span>m</span><span>a</span><span>m</span><span>a</span>
+eu: <span>a</span><span>m</span><span>a</span>
+en: <span>m</span><span>u</span><span>m</span>
+
+es: <b>La misma ficha</b><span class="d">en versión estándar y adaptada: TEA, dislexia, TDAH…</span><span class="dm">estándar y adaptada</span>
+va: <b>La mateixa fitxa</b><span class="d">en versió estàndard i adaptada: TEA, dislèxia, TDAH…</span><span class="dm">estàndard i adaptada</span>
+ca: <b>La mateixa fitxa</b><span class="d">en versió estàndard i adaptada: TEA, dislèxia, TDAH…</span><span class="dm">estàndard i adaptada</span>
+gl: <b>A mesma ficha</b><span class="d">en versión estándar e adaptada: TEA, dislexia, TDAH…</span><span class="dm">estándar e adaptada</span>
+eu: <b>Fitxa bera</b><span class="d">bertsio estandarrean eta egokituan: TEA, dislexia, TDAH…</span><span class="dm">estandarra eta egokitua</span>
+en: <b>One worksheet</b><span class="d">in standard and adapted versions: autism, dyslexia, ADHD…</span><span class="dm">standard and adapted</span>
+
+es: <b>8.015 preguntas</b><span class="d">con su artículo de la ley, y nuestro libro en Amazon</span><span class="dm">con su artículo de la ley</span>
+va: <b>8.015 preguntes</b><span class="d">amb el seu article de la llei, i el nostre llibre a Amazon</span><span class="dm">amb el seu article de la llei</span>
+ca: <b>8.015 preguntes</b><span class="d">amb el seu article de la llei, i el nostre llibre a Amazon</span><span class="dm">amb el seu article de la llei</span>
+gl: <b>8.015 preguntas</b><span class="d">co seu artigo da lei, e o noso libro en Amazon</span><span class="dm">co seu artigo da lei</span>
+eu: <b>8.015 galdera</b><span class="d">bakoitza legearen artikuluarekin, eta gure liburua Amazonen</span><span class="dm">legearen artikuluarekin</span>
+en: <b>8,015 questions</b><span class="d">each with its legal article, plus our book on Amazon</span><span class="dm">each with its legal article</span>
+
+# ---------- Cifras ----------
+es: aria-label="Algunas cifras"
+va: aria-label="Algunes xifres"
+ca: aria-label="Algunes xifres"
+gl: aria-label="Algunhas cifras"
+eu: aria-label="Zenbait datu"
+en: aria-label="Some figures"
+
+es: <b>+11.000</b><span>fichas usadas desde noviembre</span>
+va: <b>+11.000</b><span>fitxes utilitzades des de novembre</span>
+ca: <b>+11.000</b><span>fitxes utilitzades des del novembre</span>
+gl: <b>+11.000</b><span>fichas usadas desde novembro</span>
+eu: <b>+11.000</b><span>fitxa erabilita azarotik</span>
+en: <b>11,000+</b><span>worksheets used since November</span>
+
+es: <span>adaptaciones de cada ficha</span>
+va: <span>adaptacions de cada fitxa</span>
+ca: <span>adaptacions de cada fitxa</span>
+gl: <span>adaptacións de cada ficha</span>
+eu: <span>egokitzapen fitxa bakoitzeko</span>
+en: <span>adapted versions of every worksheet</span>
+
+es: <b>8.015</b><span>preguntas de oposiciones con su artículo</span>
+va: <b>8.015</b><span>preguntes d'oposicions amb el seu article</span>
+ca: <b>8.015</b><span>preguntes d'oposicions amb el seu article</span>
+gl: <b>8.015</b><span>preguntas de oposicións co seu artigo</span>
+eu: <b>8.015</b><span>oposizio-galdera, bakoitza bere artikuluarekin</span>
+en: <b>8,015</b><span>civil service exam questions with their legal article</span>
+
+es: <b>2.056</b><span>preguntas en nuestro libro en papel</span>
+va: <b>2.056</b><span>preguntes al nostre llibre en paper</span>
+ca: <b>2.056</b><span>preguntes al nostre llibre en paper</span>
+gl: <b>2.056</b><span>preguntas no noso libro en papel</span>
+eu: <b>2.056</b><span>galdera gure paperezko liburuan</span>
+en: <b>2,056</b><span>questions in our printed book</span>
+
+# ---------- Cómo trabajamos ----------
+es: aria-label="Cómo trabajamos un encargo"
+va: aria-label="Com treballem un encàrrec"
+ca: aria-label="Com treballem un encàrrec"
+gl: aria-label="Como traballamos un encargo"
+eu: aria-label="Nola lantzen dugun enkargu bat"
+en: aria-label="How we handle a project"
+
+es: aria-label="Cómo trabajamos"
+va: aria-label="Com treballem"
+ca: aria-label="Com treballem"
+gl: aria-label="Como traballamos"
+eu: aria-label="Nola egiten dugun lan"
+en: aria-label="How we work"
+
+es: <b>Fuentes oficiales</b><span>Cada dato, con su boletín o su norma</span>
+va: <b>Fonts oficials</b><span>Cada dada, amb el seu butlletí o la seua norma</span>
+ca: <b>Fonts oficials</b><span>Cada dada, amb el seu butlletí o la seva norma</span>
+gl: <b>Fontes oficiais</b><span>Cada dato, co seu boletín ou a súa norma</span>
+eu: <b>Iturri ofizialak</b><span>Datu bakoitza, bere aldizkari edo arauarekin</span>
+en: <b>Official sources</b><span>Every fact backed by its official gazette or regulation</span>
+
+es: <b>Para todos</b><span>Versiones adaptadas y lenguas cooficiales</span>
+va: <b>Per a tothom</b><span>Versions adaptades i llengües cooficials</span>
+ca: <b>Per a tothom</b><span>Versions adaptades i llengües cooficials</span>
+gl: <b>Para todos</b><span>Versións adaptadas e linguas cooficiais</span>
+eu: <b>Guztientzat</b><span>Bertsio egokituak eta hizkuntza koofizialak</span>
+en: <b>For everyone</b><span>Adapted versions and Spain's co-official languages</span>
+
+es: <b>Empieza gratis</b><span>Lo básico, sin registrarte</span>
+va: <b>Comença gratis</b><span>El bàsic, sense registrar-te</span>
+ca: <b>Comença gratis</b><span>El bàsic, sense haver-te de registrar</span>
+gl: <b>Comeza gratis</b><span>O básico, sen rexistrarte</span>
+eu: <b>Hasi doan</b><span>Oinarrizkoa, erregistratu gabe</span>
+en: <b>Start for free</b><span>The basics, no sign-up needed</span>
+
+es: <b>Hecho en Manises</b><span>Un estudio pequeño e independiente</span>
+va: <b>Fet a Manises</b><span>Un estudi xicotet i independent</span>
+ca: <b>Fet a Manises</b><span>Un estudi petit i independent</span>
+gl: <b>Feito en Manises</b><span>Un estudo pequeno e independente</span>
+eu: <b>Manisesen egina</b><span>Estudio txiki eta independentea</span>
+en: <b>Made in Manises</b><span>A small, independent studio</span>
+
+# ---------- Proyectos ----------
+es: >Proyectos</h2>
+va: >Projectes</h2>
+ca: >Projectes</h2>
+gl: >Proxectos</h2>
+eu: >Proiektuak</h2>
+en: >Projects</h2>
+
+es: Algunos ejemplos son nuestros propios proyectos: fichas adaptadas para el aula, tests de oposiciones, el calendario de tu bebé, un juego inspirado en la cerámica mediterránea y fechas y plazos laborales. Y podemos hacer mucho más. Cada proyecto tiene su propia web o app. Todos tienen una parte gratuita.
+va: Ací tens alguns dels nostres projectes: fitxes adaptades per a l'aula, tests d'oposicions, el calendari del teu nadó, un joc inspirat en la ceràmica mediterrània i dates i terminis laborals. I podem fer molt més. Cada projecte té la seua pròpia web o app, i tots tenen una part gratuïta.
+ca: Aquí tens alguns dels nostres projectes: fitxes adaptades per a l'aula, tests d'oposicions, el calendari del teu nadó, un joc inspirat en la ceràmica mediterrània i dates i terminis laborals. I podem fer molt més. Cada projecte té la seva pròpia web o app, i tots tenen una part gratuïta.
+gl: Velaquí algúns dos nosos proxectos: fichas adaptadas para a aula, tests de oposicións, o calendario do teu bebé, un xogo inspirado na cerámica mediterránea e datas e prazos laborais. E podemos facer moito máis. Cada proxecto ten a súa propia web ou app, e todos teñen unha parte gratuíta.
+eu: Hona hemen gure proiektu batzuk: ikasgelarako fitxa egokituak, oposizio-testak, zure haurraren egutegia, Mediterraneoko zeramikan oinarritutako joko bat eta lan-arloko datak eta epeak. Eta askoz gehiago egin dezakegu. Proiektu bakoitzak bere webgunea edo aplikazioa du, eta guztiek dute doako zati bat.
+en: Here are some of our own projects: adapted worksheets for the classroom, practice tests for Spanish civil service exams, your baby's calendar, a game inspired by Mediterranean ceramics, and work-related dates and deadlines. And we can do much more. Each project has its own website or app, and every one has a free part.
+
+es: >Web para docentes<
+va: >Web per a docents<
+ca: >Web per a docents<
+gl: >Web para docentes<
+eu: >Irakasleentzako webgunea<
+en: >Website for teachers<
+
+es: Fichas imprimibles de Infantil y Primaria para toda la clase y, a la vez, sus versiones adaptadas (TEA, dislexia, TDAH, TEL, baja visión, altas capacidades), con solucionario y en las lenguas cooficiales.
+va: Fitxes imprimibles d'Infantil i Primària per a tota la classe i, alhora, les seues versions adaptades (TEA, dislèxia, TDAH, TEL, baixa visió, altes capacitats), amb solucionari i en les llengües cooficials.
+ca: Fitxes imprimibles d'Infantil i Primària per a tota la classe i, alhora, les seves versions adaptades (TEA, dislèxia, TDAH, TEL, baixa visió, altes capacitats), amb solucionari i en les llengües cooficials.
+gl: Fichas imprimibles de Infantil e Primaria para toda a clase e, á vez, as súas versións adaptadas (TEA, dislexia, TDAH, TEL, baixa visión, altas capacidades), con solucionario e nas linguas cooficiais.
+eu: Haur eta Lehen Hezkuntzako fitxa inprimagarriak klase osoarentzat eta, aldi berean, horien bertsio egokituak (TEA, dislexia, TDAH, TEL, ikusmen urria, gaitasun handiak), soluzioekin eta hizkuntza koofizialetan.
+en: Printable worksheets for early years and primary school for the whole class and, alongside them, adapted versions (autism, dyslexia, ADHD, DLD, low vision, gifted learners), with answer keys and in Spain's co-official languages.
+
+es: <li>6 adaptaciones</li><li>5 lenguas</li>
+va: <li>6 adaptacions</li><li>5 llengües</li>
+ca: <li>6 adaptacions</li><li>5 llengües</li>
+gl: <li>6 adaptacións</li><li>5 linguas</li>
+eu: <li>6 egokitzapen</li><li>5 hizkuntza</li>
+en: <li>6 adaptations</li><li>5 languages</li>
+
+es: <a class="go" href="https://fichasadaptadas.com/">Visitar fichasadaptadas.com →</a>
+va: <a class="go" href="https://fichasadaptadas.com/va/">Visita fichasadaptadas.com →</a>
+ca: <a class="go" href="https://fichasadaptadas.com/ca/">Visita fichasadaptadas.com →</a>
+gl: <a class="go" href="https://fichasadaptadas.com/gl/">Visitar fichasadaptadas.com →</a>
+eu: <a class="go" href="https://fichasadaptadas.com/eu/">Bisitatu fichasadaptadas.com →</a>
+en: <a class="go" href="https://fichasadaptadas.com/">Visit fichasadaptadas.com →</a>
+
+es: >Web, apps y libros<
+va: >Web, apps i llibres<
+ca: >Web, apps i llibres<
+gl: >Web, apps e libros<
+eu: >Webgunea, aplikazioak eta liburuak<
+en: >Website, apps and books<
+
+es: Tests de oposiciones con el artículo de la ley y su explicación, simulacros tipo examen y guías: Auxiliar Administrativo del Estado y Administrativo del Estado. Las apps para Android, en pruebas, y los libros de test en papel en Amazon.
+va: Tests d'oposicions amb l'article de la llei i la seua explicació, simulacres com l'examen real i guies: Auxiliar Administratiu de l'Estat i Administratiu de l'Estat. Les apps per a Android, en proves, i els llibres de tests en paper, a Amazon.
+ca: Tests d'oposicions amb l'article de la llei i la seva explicació, simulacres com l'examen real i guies: Auxiliar Administratiu de l'Estat i Administratiu de l'Estat. Les apps per a Android, en proves, i els llibres de tests en paper, a Amazon.
+gl: Tests de oposicións co artigo da lei e a súa explicación, simulacros tipo exame e guías: Auxiliar Administrativo do Estado e Administrativo do Estado. As apps para Android, en probas, e os libros de tests en papel, en Amazon.
+eu: Oposizio-testak legearen artikuluarekin eta azalpenarekin, azterketa-simulakroak eta gidak: Estatuko Administrari Laguntzailea eta Estatuko Administraria. Android-erako aplikazioak, proba-fasean, eta paperezko test-liburuak, Amazonen.
+en: Spanish civil service exam tests with the relevant legal article and an explanation, mock exams and guides: Auxiliar Administrativo del Estado and Administrativo del Estado. Android apps in testing, and printed test books on Amazon.
+
+es: <li>Tests con su artículo</li><li>Web y Android</li>
+va: <li>Tests amb el seu article</li><li>Web i Android</li>
+ca: <li>Tests amb el seu article</li><li>Web i Android</li>
+gl: <li>Tests co seu artigo</li><li>Web e Android</li>
+eu: <li>Testak artikuluarekin</li><li>Webgunea eta Android</li>
+en: <li>Tests with legal articles</li><li>Web and Android</li>
+
+es: >Web para familias<
+va: >Web per a famílies<
+ca: >Web per a famílies<
+gl: >Web para familias<
+eu: >Familientzako webgunea<
+en: >Website for families<
+
+es: Escribe la fecha de nacimiento o la fecha probable de parto y ve las pruebas del embarazo, las vacunas, las revisiones del pediatra y las ayudas de tu comunidad, con fechas y fuentes oficiales.
+va: Escriu la data de naixement o la data prevista del part i consulta les proves de l'embaràs, les vacunes, les revisions del pediatre i les ajudes de la teua comunitat, amb dates i fonts oficials.
+ca: Escriu la data de naixement o la data prevista del part i consulta les proves de l'embaràs, les vacunes, les revisions del pediatre i els ajuts de la teva comunitat, amb dates i fonts oficials.
+gl: Escribe a data de nacemento ou a data probable de parto e consulta as probas do embarazo, as vacinas, as revisións do pediatra e as axudas da túa comunidade, con datas e fontes oficiais.
+eu: Idatzi jaiotze-data edo erditzeko data probablea, eta ikusi haurdunaldiko probak, txertoak, pediatraren azterketak eta zure erkidegoko laguntzak, data eta iturri ofizialekin.
+en: Enter the date of birth or due date and see pregnancy tests, vaccinations, paediatric check-ups and the financial support available in your region of Spain, with dates and official sources.
+
+es: <li>Vacunas por comunidad</li><li>Del embarazo a los 3 años</li>
+va: <li>Vacunes per comunitat</li><li>De l'embaràs als 3 anys</li>
+ca: <li>Vacunes per comunitat</li><li>De l'embaràs als 3 anys</li>
+gl: <li>Vacinas por comunidade</li><li>Do embarazo aos 3 anos</li>
+eu: <li>Txertoak erkidegoka</li><li>Haurdunalditik 3 urtera arte</li>
+en: <li>Vaccines by region</li><li>From pregnancy to age 3</li>
+
+es: <a class="go" href="https://calendariodelbebe.es/">Visitar calendariodelbebe.es →</a>
+va: <a class="go" href="https://calendariodelbebe.es/va/">Visita calendariodelbebe.es →</a>
+ca: <a class="go" href="https://calendariodelbebe.es/">Visita calendariodelbebe.es →</a>
+gl: <a class="go" href="https://calendariodelbebe.es/">Visitar calendariodelbebe.es →</a>
+eu: <a class="go" href="https://calendariodelbebe.es/">Bisitatu calendariodelbebe.es →</a>
+en: <a class="go" href="https://calendariodelbebe.es/en/">Visit calendariodelbebe.es →</a>
+
+es: >Juego para Android<
+va: >Joc per a Android<
+ca: >Joc per a Android<
+gl: >Xogo para Android<
+eu: >Android-erako jokoa<
+en: >Android game<
+
+es: Ordena azulejos de estilo artesanal y restaura pueblos del Mediterráneo: España, Italia, Grecia y Turquía. El primero, inspirado en la cerámica de Manises.
+va: Ordena taulells d'estil artesà i restaura pobles de la Mediterrània: Espanya, Itàlia, Grècia i Turquia. El primer, inspirat en la ceràmica de Manises.
+ca: Ordena rajoles d'estil artesà i restaura pobles de la Mediterrània: Espanya, Itàlia, Grècia i Turquia. El primer, inspirat en la ceràmica de Manises.
+gl: Ordena azulexos de estilo artesán e restaura vilas do Mediterráneo: España, Italia, Grecia e Turquía. A primeira, inspirada na cerámica de Manises.
+eu: Ordenatu eskulan itxurako azulejuak eta zaharberritu Mediterraneoko herriak: Espainia, Italia, Grezia eta Turkia. Lehena, Manisesko zeramikan oinarritua.
+en: Sort handcrafted-style tiles and restore Mediterranean villages in Spain, Italy, Greece and Turkey. The first one is inspired by the ceramics of Manises.
+
+es: <li>13 idiomas</li><li>Pueblos de 4 países</li>
+va: <li>13 idiomes</li><li>Pobles de 4 països</li>
+ca: <li>13 idiomes</li><li>Pobles de 4 països</li>
+gl: <li>13 idiomas</li><li>Vilas de 4 países</li>
+eu: <li>13 hizkuntza</li><li>4 herrialdetako herriak</li>
+en: <li>13 languages</li><li>Villages in 4 countries</li>
+
+es: <b>En prensa:</b>
+va: <b>A la premsa:</b>
+ca: <b>A la premsa:</b>
+gl: <b>Na prensa:</b>
+eu: <b>Prentsan:</b>
+en: <b>In the press:</b>
+
+es: >Descargar en Google Play →<
+va: >Descarrega'l a Google Play →<
+ca: >Descarrega'l a Google Play →<
+gl: >Descargar en Google Play →<
+eu: >Deskargatu Google Playn →<
+en: >Get it on Google Play →<
+
+es: >Jugar la demo en el navegador, también en iPhone →<
+va: >Juga a la demo en el navegador, també en iPhone →<
+ca: >Juga a la demo al navegador, també a l'iPhone →<
+gl: >Xoga á demo no navegador, tamén en iPhone →<
+eu: >Jokatu demoa nabigatzailean, iPhonen ere bai →<
+en: >Play the demo in your browser, iPhone included →<
+
+es: <span class="tagc">Web</span>
+eu: <span class="tagc">Webgunea</span>
+en: <span class="tagc">Website</span>
+
+es: Festivos nacionales, autonómicos y locales de más de 4.600 municipios, días hábiles, plazos, calendarios escolares y calculadoras laborales. Cada fecha, con su boletín oficial.
+va: Festius nacionals, autonòmics i locals de més de 4.600 municipis, dies hàbils, terminis, calendaris escolars i calculadores laborals. Cada data, amb el seu butlletí oficial.
+ca: Festius nacionals, autonòmics i locals de més de 4.600 municipis, dies hàbils, terminis, calendaris escolars i calculadores laborals. Cada data, amb el seu butlletí oficial.
+gl: Festivos nacionais, autonómicos e locais de máis de 4.600 concellos, días hábiles, prazos, calendarios escolares e calculadoras laborais. Cada data, co seu boletín oficial.
+eu: 4.600 udalerri baino gehiagotako jai nazional, autonomiko eta lokalak, egun baliodunak, epeak, eskola-egutegiak eta lan-kalkulagailuak. Data bakoitza, bere aldizkari ofizialarekin.
+en: National, regional and local public holidays for more than 4,600 municipalities, working days, deadlines, school calendars and employment calculators. Every date backed by its official gazette.
+
+es: <li>+4.600 municipios</li><li>España y Latinoamérica</li>
+va: <li>+4.600 municipis</li><li>Espanya i Llatinoamèrica</li>
+ca: <li>+4.600 municipis</li><li>Espanya i Llatinoamèrica</li>
+gl: <li>+4.600 concellos</li><li>España e Latinoamérica</li>
+eu: <li>4.600 udalerri baino gehiago</li><li>Espainia eta Latinoamerika</li>
+en: <li>4,600+ municipalities</li><li>Spain and Latin America</li>
+
+es: >Visitar calendariohabil.com →<
+va: >Visita calendariohabil.com →<
+ca: >Visita calendariohabil.com →<
+eu: >Bisitatu calendariohabil.com →<
+en: >Visit calendariohabil.com →<
+
+es: >Visitar opodirecta.com →<
+va: >Visita opodirecta.com →<
+ca: >Visita opodirecta.com →<
+eu: >Bisitatu opodirecta.com →<
+en: >Visit opodirecta.com →<
+
+# ---------- Pruébalo ----------
+es: >Pruébalo antes de nada<
+va: >Prova-ho primer<
+ca: >Prova-ho primer<
+gl: >Próbao antes de nada<
+eu: >Probatu lehenengo<
+en: >Try it first<
+
+es: Así es una pregunta de Opodirecta: la respuesta, el artículo de la ley y la explicación, siempre juntos.
+va: Així és una pregunta d'Opodirecta: la resposta, l'article de la llei i l'explicació, sempre junts.
+ca: Així és una pregunta d'Opodirecta: la resposta, l'article de la llei i l'explicació, sempre junts.
+gl: Así é unha pregunta de Opodirecta: a resposta, o artigo da lei e a explicación, sempre xuntos.
+eu: Horrelakoa da Opodirectako galdera bat: erantzuna, legearen artikulua eta azalpena, beti batera.
+en: This is what an Opodirecta question looks like: the answer, the legal article and the explanation, always together.
+
+es: <li>Cada respuesta, con su artículo del BOE</li><li>Sin registro ni pago</li><li>En el móvil o en el ordenador</li>
+va: <li>Cada resposta, amb el seu article del BOE</li><li>Sense registre ni pagament</li><li>Al mòbil o a l'ordinador</li>
+ca: <li>Cada resposta, amb el seu article del BOE</li><li>Sense registre ni pagament</li><li>Al mòbil o a l'ordinador</li>
+gl: <li>Cada resposta, co seu artigo do BOE</li><li>Sen rexistro nin pagamento</li><li>No móbil ou no ordenador</li>
+eu: <li>Erantzun bakoitza, BOEko bere artikuluarekin</li><li>Erregistrorik eta ordainketarik gabe</li><li>Mugikorrean edo ordenagailuan</li>
+en: <li>Every answer with its article from the BOE (Spain's official gazette)</li><li>No sign-up, no payment</li><li>On your phone or computer</li>
+
+es: >Haz un test gratis <svg
+va: >Fes un test gratis <svg
+ca: >Fes un test gratis <svg
+gl: >Fai un test gratis <svg
+eu: >Egin test bat doan <svg
+en: >Take a free test <svg
+
+es: <a class="b2" href="https://fichasadaptadas.com/">Ver las fichas</a>
+va: <a class="b2" href="https://fichasadaptadas.com/va/">Veure les fitxes</a>
+ca: <a class="b2" href="https://fichasadaptadas.com/ca/">Veure les fitxes</a>
+gl: <a class="b2" href="https://fichasadaptadas.com/gl/">Ver as fichas</a>
+eu: <a class="b2" href="https://fichasadaptadas.com/eu/">Ikusi fitxak</a>
+en: <a class="b2" href="https://fichasadaptadas.com/">See the worksheets</a>
+
+es: Pregunta de muestra</span>
+va: Pregunta de mostra</span>
+ca: Pregunta de mostra</span>
+gl: Pregunta de mostra</span>
+eu: Galdera adibidea</span>
+en: Sample question</span>
+
+es: Si la norma no fija otro plazo, ¿cuál es el plazo máximo para resolver un procedimiento?
+va: Si la norma no fixa un altre termini, quin és el termini màxim per a resoldre un procediment?
+ca: Si la norma no fixa cap altre termini, quin és el termini màxim per resoldre un procediment?
+gl: Se a norma non fixa outro prazo, cal é o prazo máximo para resolver un procedemento?
+eu: Arauak beste eperik ezartzen ez badu, zein da prozedura bat ebazteko gehieneko epea?
+en: If the rules set no other time limit, what is the maximum time allowed to resolve an administrative procedure?
+
+es: <em>A</em>1 mes</div>
+eu: <em>A</em>Hilabete 1</div>
+en: <em>A</em>1 month</div>
+
+es: <em>B</em>3 meses</div>
+va: <em>B</em>3 mesos</div>
+ca: <em>B</em>3 mesos</div>
+eu: <em>B</em>3 hilabete</div>
+en: <em>B</em>3 months</div>
+
+es: <em>C</em>6 meses</div>
+va: <em>C</em>6 mesos</div>
+ca: <em>C</em>6 mesos</div>
+eu: <em>C</em>6 hilabete</div>
+en: <em>C</em>6 months</div>
+
+es: <b>Artículo 21.3 de la Ley 39/2015</b>Cuando las normas reguladoras no fijen el plazo máximo, este será de tres meses.
+va: <b>Article 21.3 de la Llei 39/2015</b>Quan les normes reguladores no fixen el termini màxim, este serà de tres mesos.
+ca: <b>Article 21.3 de la Llei 39/2015</b>Quan les normes reguladores no fixin el termini màxim, aquest serà de tres mesos.
+gl: <b>Artigo 21.3 da Lei 39/2015</b>Cando as normas reguladoras non fixen o prazo máximo, este será de tres meses.
+eu: <b>39/2015 Legearen 21.3 artikulua</b>Arau erregulatzaileek gehieneko eperik ezartzen ez badute, hiru hilabetekoa izango da.
+en: <b>Article 21.3 of Law 39/2015</b>Where the governing rules do not set a maximum time limit, it shall be three months.
+
+# ---------- Tienda ----------
+es: >Tienda</h2>
+va: >Tenda</h2>
+ca: >Botiga</h2>
+gl: >Tenda</h2>
+eu: >Denda</h2>
+en: >Shop</h2>
+
+es: Lo que hemos preparado para ahorrarte trabajo o para guardar un recuerdo. Lo básico de las webs sigue siendo gratis.
+va: El que hem preparat per a estalviar-te faena o per a guardar un record. El bàsic de les webs continua sent gratis.
+ca: El que hem preparat per estalviar-te feina o per guardar un record. El bàsic de les webs continua sent gratuït.
+gl: O que preparamos para aforrarche traballo ou para gardar un recordo. O básico das webs segue a ser gratis.
+eu: Lana aurrezteko edo oroigarri bat gordetzeko prestatu duguna. Webguneetako oinarrizkoa doakoa da oraindik ere.
+en: Things we've made to save you work or to keep as a memento. The basics on our websites are still free.
+
+es: alt="Cubierta del libro de Opodirecta para Auxiliar y Administrativo del Estado"
+va: alt="Coberta del llibre d'Opodirecta per a Auxiliar i Administratiu de l'Estat"
+ca: alt="Coberta del llibre d'Opodirecta per a Auxiliar i Administratiu de l'Estat"
+gl: alt="Cuberta do libro de Opodirecta para Auxiliar e Administrativo do Estado"
+eu: alt="Opodirectaren liburuaren azala, Estatuko Administrari Laguntzaile eta Administrarirako"
+en: alt="Cover of the Opodirecta book for the Auxiliar and Administrativo del Estado exams"
+
+es: >Opositores · Libro en papel<
+va: >Opositors · Llibre en paper<
+ca: >Opositors · Llibre en paper<
+gl: >Opositores · Libro en papel<
+eu: >Opositoreak · Paperezko liburua<
+en: >Exam candidates · Printed book in Spanish<
+
+es: 2.056 preguntas con su artículo de la ley, 94 test por temas y 3 simulacros como el examen real. Y el método completo: plan por semanas, cómo elegir respuesta, cuándo dejar en blanco y trampas típicas.
+va: 2.056 preguntes amb el seu article de la llei, 94 tests per temes i 3 simulacres com l'examen real. I el mètode complet: pla per setmanes, com triar la resposta, quan deixar-la en blanc i els paranys típics.
+ca: 2.056 preguntes amb el seu article de la llei, 94 tests per temes i 3 simulacres com l'examen real. I el mètode complet: pla setmanal, com triar la resposta, quan deixar-la en blanc i els paranys més habituals.
+gl: 2.056 preguntas co seu artigo da lei, 94 tests por temas e 3 simulacros coma o exame real. E o método completo: plan por semanas, como escoller a resposta, cando deixala en branco e as trampas típicas.
+eu: 2.056 galdera legearen artikuluarekin, gaikako 94 test eta benetako azterketaren moduko 3 simulakro. Eta metodo osoa: asteko plana, erantzuna nola aukeratu, noiz utzi zuri eta ohiko tranpak.
+en: 2,056 questions with their legal article, 94 topic tests and 3 mock exams just like the real one. Plus the full method: a week-by-week plan, how to choose an answer, when to leave one blank and the usual traps.
+
+es: >En papel, en Amazon<
+va: >En paper, a Amazon<
+ca: >En paper, a Amazon<
+eu: >Paperean, Amazonen<
+en: >Paperback, on Amazon<
+
+es: >Ver el libro en Amazon →<
+va: >Veure el llibre a Amazon →<
+ca: >Veure el llibre a Amazon →<
+gl: >Ver o libro en Amazon →<
+eu: >Ikusi liburua Amazonen →<
+en: >See the book on Amazon →<
+
+es: Enlace de afiliado: si lo compras desde aquí, Amazon nos da una pequeña comisión.
+va: Enllaç d'afiliat: si el compres des d'ací, Amazon ens dona una xicoteta comissió.
+ca: Enllaç d'afiliat: si el compres des d'aquí, Amazon ens dona una petita comissió.
+gl: Ligazón de afiliado: se o compras desde aquí, Amazon dános unha pequena comisión.
+eu: Afiliatu-esteka: hemendik erosten baduzu, Amazonek komisio txiki bat ematen digu.
+en: Affiliate link: if you buy through it, Amazon pays us a small commission.
+
+es: <b>Pack Pro</b>Dislexia · 1.º</span>
+va: <b>Pack Pro</b>Dislèxia · 1r</span>
+ca: <b>Pack Pro</b>Dislèxia · 1r</span>
+eu: <b>Pack Pro</b>Dislexia · 1. maila</span>
+en: <b>Pack Pro</b>Dyslexia · Year 1</span>
+
+es: <b>Pack Pro</b>TDAH · Matemáticas</span>
+va: <b>Pack Pro</b>TDAH · Matemàtiques</span>
+ca: <b>Pack Pro</b>TDAH · Matemàtiques</span>
+eu: <b>Pack Pro</b>TDAH · Matematika</span>
+en: <b>Pack Pro</b>ADHD · Maths</span>
+
+es: <b>Pack Pro</b>TEA · Inicio de curso</span>
+va: <b>Pack Pro</b>TEA · Inici de curs</span>
+ca: <b>Pack Pro</b>TEA · Inici de curs</span>
+eu: <b>Pack Pro</b>TEA · Ikasturte-hasiera</span>
+en: <b>Pack Pro</b>Autism · Start of term</span>
+
+es: <span class="kind">Docentes</span>
+va: <span class="kind">Docents</span>
+ca: <span class="kind">Docents</span>
+eu: <span class="kind">Irakasleak</span>
+en: <span class="kind">Teachers</span>
+
+es: <h3>Packs Pro: planes de refuerzo de Infantil a 6.º</h3>
+va: <h3>Packs Pro: plans de reforç d'Infantil a 6é</h3>
+ca: <h3>Packs Pro: plans de reforç d'Infantil a 6è</h3>
+gl: <h3>Packs Pro: plans de reforzo de Infantil a 6.º</h3>
+eu: <h3>Pack Pro: errefortzu-planak, Haur Hezkuntzatik Lehen Hezkuntzako 6. mailara arte</h3>
+en: <h3>Packs Pro: support plans from early years to the end of primary school</h3>
+
+es: Dislexia, TDAH, TEA, TEL, dificultades en matemáticas, atención, comprensión y altas capacidades. Cada pack es un plan de 7 a 10 semanas con evaluación inicial y final, guía didáctica, resumen para el plan de apoyo y carta a la familia. Las fichas sueltas son gratis.
+va: Dislèxia, TDAH, TEA, TEL, dificultats en matemàtiques, atenció, comprensió i altes capacitats. Cada pack és un pla de 7 a 10 setmanes amb avaluació inicial i final, guia didàctica, resum per al pla de suport i carta a la família. Les fitxes soltes són gratis.
+ca: Dislèxia, TDAH, TEA, TEL, dificultats en matemàtiques, atenció, comprensió i altes capacitats. Cada pack és un pla de 7 a 10 setmanes amb avaluació inicial i final, guia didàctica, resum per al pla de suport i carta a la família. Les fitxes soltes són gratuïtes.
+gl: Dislexia, TDAH, TEA, TEL, dificultades en matemáticas, atención, comprensión e altas capacidades. Cada pack é un plan de 7 a 10 semanas con avaliación inicial e final, guía didáctica, resumo para o plan de apoio e carta á familia. As fichas soltas son gratis.
+eu: Dislexia, TDAH, TEA, TEL, matematikako zailtasunak, arreta, ulermena eta gaitasun handiak. Pack bakoitza 7 eta 10 aste bitarteko plan bat da: hasierako eta amaierako ebaluazioa, gida didaktikoa, laguntza-planerako laburpena eta familiarentzako gutuna. Fitxa solteak doakoak dira.
+en: Dyslexia, ADHD, autism, DLD, difficulties with maths, attention and comprehension, and gifted learners. Each pack is a 7- to 10-week plan with initial and final assessments, a teaching guide, a summary for the support plan and a letter for families. Individual worksheets are free.
+
+es: >Desde 149 € al año<
+va: >Des de 149 € l'any<
+ca: >Des de 149 € l'any<
+gl: >Desde 149 € ao ano<
+eu: >Urtean 149 €-tik aurrera<
+en: >From €149 a year<
+
+es: >Desde 4,90 €<
+va: >Des de 4,90 €<
+ca: >Des de 4,90 €<
+eu: >4,90 €-tik aurrera<
+en: >From €4.90<
+
+es: >Desde 490 €<
+va: >Des de 490 €<
+ca: >Des de 490 €<
+eu: >490 €-tik aurrera<
+en: >From €490<
+
+es: >Desde 15 €<
+va: >Des de 15 €<
+ca: >Des de 15 €<
+eu: >15 €-tik aurrera<
+en: >From €15<
+
+es: >Desde 4 €<
+va: >Des de 4 €<
+ca: >Des de 4 €<
+eu: >4 €-tik aurrera<
+en: >From €4<
+
+es: >Ver los packs →<
+va: >Veure els packs →<
+ca: >Veure els packs →<
+gl: >Ver os packs →<
+eu: >Ikusi pack-ak →<
+en: >See the packs →<
+
+es: <span class="lt2">Licencia de centro</span><span class="row"><i></i>Todo el claustro</span><span class="row"><i></i>Equipo directivo</span><span class="row"><i></i>Una sola factura</span>
+va: <span class="lt2">Llicència de centre</span><span class="row"><i></i>Tot el claustre</span><span class="row"><i></i>Equip directiu</span><span class="row"><i></i>Una sola factura</span>
+ca: <span class="lt2">Llicència de centre</span><span class="row"><i></i>Tot el claustre</span><span class="row"><i></i>Equip directiu</span><span class="row"><i></i>Una sola factura</span>
+gl: <span class="lt2">Licenza de centro</span><span class="row"><i></i>Todo o claustro</span><span class="row"><i></i>Equipo directivo</span><span class="row"><i></i>Unha soa factura</span>
+eu: <span class="lt2">Ikastetxe-lizentzia</span><span class="row"><i></i>Klaustro osoa</span><span class="row"><i></i>Zuzendaritza-taldea</span><span class="row"><i></i>Faktura bakarra</span>
+en: <span class="lt2">School licence</span><span class="row"><i></i>All teaching staff</span><span class="row"><i></i>Leadership team</span><span class="row"><i></i>A single invoice</span>
+
+es: <span class="kind">Colegios</span>
+va: <span class="kind">Col·legis</span>
+ca: <span class="kind">Escoles</span>
+gl: <span class="kind">Colexios</span>
+eu: <span class="kind">Ikastetxeak</span>
+en: <span class="kind">Schools</span>
+
+es: <h3>Licencia de centro de fichasadaptadas</h3>
+va: <h3>Llicència de centre de fichasadaptadas</h3>
+ca: <h3>Llicència de centre de fichasadaptadas</h3>
+gl: <h3>Licenza de centro de fichasadaptadas</h3>
+eu: <h3>fichasadaptadas-en ikastetxe-lizentzia</h3>
+en: <h3>fichasadaptadas school licence</h3>
+
+es: Para todo el claustro, con una sola factura a nombre del centro.
+va: Per a tot el claustre, amb una sola factura a nom del centre.
+ca: Per a tot el claustre, amb una sola factura a nom del centre.
+gl: Para todo o claustro, cunha soa factura a nome do centro.
+eu: Klaustro osoarentzat, faktura bakar batekin ikastetxearen izenean.
+en: For all your teaching staff, with a single invoice in the school's name.
+
+es: >Ver la licencia →<
+va: >Veure la llicència →<
+ca: >Veure la llicència →<
+gl: >Ver a licenza →<
+eu: >Ikusi lizentzia →<
+en: >See the licence →<
+
+es: alt="Portada y páginas del álbum Mi primer año"
+va: alt="Portada i pàgines de l'àlbum Mi primer año"
+ca: alt="Portada i pàgines de l'àlbum Mi primer año"
+gl: alt="Portada e páxinas do álbum Mi primer año"
+eu: alt="Mi primer año albumaren azala eta orriak"
+en: alt="Cover and pages of the Mi primer año album"
+
+es: <span class="kind">Familias</span>
+va: <span class="kind">Famílies</span>
+ca: <span class="kind">Famílies</span>
+eu: <span class="kind">Familiak</span>
+en: <span class="kind">Families</span>
+
+es: <h3>Mi primer año: álbum ilustrado + 16 tarjetas</h3>
+va: <h3>Mi primer año: àlbum il·lustrat + 16 targetes</h3>
+ca: <h3>Mi primer año: àlbum il·lustrat + 16 targetes</h3>
+gl: <h3>Mi primer año: álbum ilustrado + 16 tarxetas</h3>
+eu: <h3>Mi primer año: album ilustratua + 16 txartel</h3>
+en: <h3>Mi primer año (My first year): illustrated album + 16 cards</h3>
+
+es: Álbum de 34 páginas para imprimir, con los datos de tu comunidad, y tarjetas para las fotos de cada mes.
+va: Àlbum de 34 pàgines per a imprimir, amb les dades de la teua comunitat, i targetes per a les fotos de cada mes.
+ca: Àlbum de 34 pàgines per imprimir, amb les dades de la teva comunitat, i targetes per a les fotos de cada mes.
+gl: Álbum de 34 páxinas para imprimir, cos datos da túa comunidade, e tarxetas para as fotos de cada mes.
+eu: Inprimatzeko 34 orrialdeko albuma, zure erkidegoko datuekin, eta hilabete bakoitzeko argazkietarako txartelak.
+en: A 34-page printable album in Spanish with information for your region, plus cards for each month's photos.
+
+es: >Ver el álbum →<
+va: >Veure l'àlbum →<
+ca: >Veure l'àlbum →<
+gl: >Ver o álbum →<
+eu: >Ikusi albuma →<
+en: >See the album →<
+
+es: alt="Ejemplo de calendario laboral 2027 con el logo de una empresa"
+va: alt="Exemple de calendari laboral 2027 amb el logotip d'una empresa"
+ca: alt="Exemple de calendari laboral 2027 amb el logotip d'una empresa"
+gl: alt="Exemplo de calendario laboral 2027 co logotipo dunha empresa"
+eu: alt="Enpresa baten logotipoa duen 2027ko lan-egutegiaren adibidea"
+en: alt="Example 2027 work calendar with a company logo"
+
+es: <span class="kind">Empresas y gestorías</span>
+va: <span class="kind">Empreses i gestories</span>
+ca: <span class="kind">Empreses i gestories</span>
+gl: <span class="kind">Empresas e xestorías</span>
+eu: <span class="kind">Enpresak eta gestoriak</span>
+en: <span class="kind">Businesses and accountancy firms</span>
+
+es: <h3>Calendario laboral 2027 con tu logo</h3>
+va: <h3>Calendari laboral 2027 amb el teu logotip</h3>
+ca: <h3>Calendari laboral 2027 amb el teu logotip</h3>
+gl: <h3>Calendario laboral 2027 co teu logotipo</h3>
+eu: <h3>2027ko lan-egutegia zure logotipoarekin</h3>
+en: <h3>2027 work calendar with your logo</h3>
+
+es: Los festivos de tu municipio, tu logo, tus colores y tus días de cierre. En PDF, listo para imprimir y colgar.
+va: Els festius del teu municipi, el teu logotip, els teus colors i els teus dies de tancament. En PDF, preparat per a imprimir i penjar.
+ca: Els festius del teu municipi, el teu logotip, els teus colors i els teus dies de tancament. En PDF, a punt per imprimir i penjar.
+gl: Os festivos do teu concello, o teu logotipo, as túas cores e os teus días de peche. En PDF, listo para imprimir e colgar.
+eu: Zure udalerriko jaiegunak, zure logotipoa, zure koloreak eta itxiera-egunak. PDFn, inprimatu eta zintzilikatzeko prest.
+en: Your local public holidays, your logo, your colours and your closing days. As a PDF, ready to print and hang up.
+
+es: >Ver ejemplos y pedirlo →<
+va: >Veure exemples i demanar-lo →<
+ca: >Veure exemples i demanar-lo →<
+gl: >Ver exemplos e pedilo →<
+eu: >Ikusi adibideak eta eskatu →<
+en: >See examples and order →<
+
+# ---------- Servicios ----------
+es: >Servicios</h2>
+va: >Serveis</h2>
+ca: >Serveis</h2>
+gl: >Servizos</h2>
+eu: >Zerbitzuak</h2>
+en: >Services</h2>
+
+es: Lo que hemos construido para nuestros proyectos también lo ponemos al servicio de empresas, centros educativos y entidades.
+va: El que hem construït per als nostres projectes també ho posem al servei d'empreses, centres educatius i entitats.
+ca: El que hem construït per als nostres projectes també ho posem al servei d'empreses, centres educatius i entitats.
+gl: O que construímos para os nosos proxectos tamén o poñemos ao servizo de empresas, centros educativos e entidades.
+eu: Gure proiektuetarako eraiki duguna enpresen, ikastetxeen eta erakundeen esku ere jartzen dugu.
+en: What we've built for our own projects, we also offer to businesses, schools and organisations.
+
+es: <span class="kind">Colegios y equipos de orientación</span>
+va: <span class="kind">Col·legis i equips d'orientació</span>
+ca: <span class="kind">Escoles i equips d'orientació</span>
+gl: <span class="kind">Colexios e equipos de orientación</span>
+eu: <span class="kind">Ikastetxeak eta orientazio-taldeak</span>
+en: <span class="kind">Schools and learning support teams</span>
+
+es: <h3>Fichas a medida para tu centro</h3>
+va: <h3>Fitxes a mida per al teu centre</h3>
+ca: <h3>Fitxes a mida per al teu centre</h3>
+gl: <h3>Fichas á medida para o teu centro</h3>
+eu: <h3>Zure ikastetxerako neurrira egindako fitxak</h3>
+en: <h3>Custom worksheets for your school</h3>
+
+es: Fichas con el logo del centro, adaptadas a vuestra programación o a una necesidad concreta.
+va: Fitxes amb el logotip del centre, adaptades a la vostra programació o a una necessitat concreta.
+ca: Fitxes amb el logotip del centre, adaptades a la vostra programació o a una necessitat concreta.
+gl: Fichas co logotipo do centro, adaptadas á vosa programación ou a unha necesidade concreta.
+eu: Ikastetxearen logotipoa duten fitxak, zuen programaziora edo behar zehatz batera egokituak.
+en: Worksheets with your school's logo, tailored to your teaching plan or to a specific need.
+
+es: subject=Fichas%20a%20medida"
+va: subject=Fitxes%20a%20mida"
+ca: subject=Fitxes%20a%20mida"
+gl: subject=Fichas%20%C3%A1%20medida"
+eu: subject=Neurrirako%20fitxak"
+en: subject=Custom%20worksheets"
+
+es: >Escríbenos →<
+va: >Escriu-nos →<
+ca: >Escriu-nos →<
+eu: >Idatzi iezaguzu →<
+en: >Write to us →<
+
+es: <span class="kind">Ayuntamientos, museos y turismo</span>
+va: <span class="kind">Ajuntaments, museus i turisme</span>
+ca: <span class="kind">Ajuntaments, museus i turisme</span>
+gl: <span class="kind">Concellos, museos e turismo</span>
+eu: <span class="kind">Udalak, museoak eta turismoa</span>
+en: <span class="kind">Councils, museums and tourism</span>
+
+es: <h3>Juegos y apps de patrimonio</h3>
+va: <h3>Jocs i apps de patrimoni</h3>
+ca: <h3>Jocs i apps de patrimoni</h3>
+gl: <h3>Xogos e apps de patrimonio</h3>
+eu: <h3>Ondareari buruzko jokoak eta aplikazioak</h3>
+en: <h3>Heritage games and apps</h3>
+
+es: Un juego o una app sobre la cerámica, la historia o las fiestas de tu pueblo, como hicimos con Azulejos del Pueblo y la cerámica de Manises.
+va: Un joc o una app sobre la ceràmica, la història o les festes del teu poble, com vam fer amb Azulejos del Pueblo i la ceràmica de Manises.
+ca: Un joc o una app sobre la ceràmica, la història o les festes del teu poble, com vam fer amb Azulejos del Pueblo i la ceràmica de Manises.
+gl: Un xogo ou unha app sobre a cerámica, a historia ou as festas da túa vila, como fixemos con Azulejos del Pueblo e a cerámica de Manises.
+eu: Zure herriko zeramikari, historiari edo jaiei buruzko joko edo aplikazio bat, Azulejos del Pueblo eta Manisesko zeramikarekin egin genuen bezala.
+en: A game or app about your town's ceramics, history or festivals, just as we did with Azulejos del Pueblo and the ceramics of Manises.
+
+es: subject=Juego%20de%20patrimonio"
+va: subject=Joc%20de%20patrimoni"
+ca: subject=Joc%20de%20patrimoni"
+gl: subject=Xogo%20de%20patrimonio"
+eu: subject=Ondare-jokoa"
+en: subject=Heritage%20game"
+
+es: <span class="kind">Pymes y talleres</span>
+va: <span class="kind">Pimes i tallers</span>
+ca: <span class="kind">Pimes i tallers</span>
+gl: <span class="kind">Pemes e talleres</span>
+eu: <span class="kind">ETEak eta tailerrak</span>
+en: <span class="kind">Small businesses and workshops</span>
+
+es: <h3>Tu Excel, en automático</h3>
+va: <h3>El teu Excel, en automàtic</h3>
+ca: <h3>El teu Excel, en automàtic</h3>
+gl: <h3>O teu Excel, en automático</h3>
+eu: <h3>Zure Excela, automatikoki</h3>
+en: <h3>Your Excel, on autopilot</h3>
+
+es: Hojas que se actualizan solas: unen tus datos, revisan errores, calculan y generan el informe del mes. Con criterio de ingeniería y de gestión, y precio cerrado.
+va: Fulls que s'actualitzen sols: ajunten les teues dades, revisen errors, calculen i generen l'informe del mes. Amb criteri d'enginyeria i de gestió, i preu tancat.
+ca: Fulls que s'actualitzen sols: uneixen les teves dades, revisen errors, calculen i generen l'informe del mes. Amb criteri d'enginyeria i de gestió, i preu tancat.
+gl: Follas que se actualizan soas: unen os teus datos, revisan erros, calculan e xeran o informe do mes. Con criterio de enxeñaría e de xestión, e prezo pechado.
+eu: Beren kabuz eguneratzen diren orriak: zure datuak bateratu, akatsak berrikusi, kalkuluak egin eta hileko txostena sortzen dute. Ingeniaritza- eta kudeaketa-irizpidearekin, eta prezio itxian.
+en: Spreadsheets that update themselves: they merge your data, check for errors, run the calculations and produce the monthly report. Built with an engineering and management mindset, at a fixed price.
+
+es: subject=Automatizar%20mi%20Excel">Cuéntanos qué haces a mano →<
+va: subject=Automatitzar%20el%20meu%20Excel">Conta'ns què fas a mà →<
+ca: subject=Automatitzar%20el%20meu%20Excel">Explica'ns què fas a mà →<
+gl: subject=Automatizar%20o%20meu%20Excel">Cóntanos que fas a man →<
+eu: subject=Nire%20Excela%20automatizatu">Kontaiguzu zer egiten duzun eskuz →<
+en: subject=Automate%20my%20Excel">Tell us what you do by hand →<
+
+es: <span class="kind">Negocios y entidades</span>
+va: <span class="kind">Negocis i entitats</span>
+ca: <span class="kind">Negocis i entitats</span>
+gl: <span class="kind">Negocios e entidades</span>
+eu: <span class="kind">Negozioak eta erakundeak</span>
+en: <span class="kind">Businesses and organisations</span>
+
+es: <h3>Webs profesionales que se encuentran en Google</h3>
+va: <h3>Webs professionals que es troben a Google</h3>
+ca: <h3>Webs professionals que es troben a Google</h3>
+gl: <h3>Webs profesionais que se atopan en Google</h3>
+eu: <h3>Googlen aurkitzen diren webgune profesionalak</h3>
+en: <h3>Professional websites people can find on Google</h3>
+
+es: Diseño a medida, posicionamiento en Google y en Google Maps, en castellano y valenciano, y mantenimiento incluido. Con el mismo cuidado y la misma tecnología que usamos en nuestros propios proyectos.
+va: Disseny a mida, posicionament a Google i a Google Maps, en castellà i valencià, i manteniment inclòs. Amb la mateixa cura i la mateixa tecnologia que utilitzem en els nostres projectes.
+ca: Disseny a mida, posicionament a Google i a Google Maps, en castellà i valencià, i manteniment inclòs. Amb la mateixa cura i la mateixa tecnologia que fem servir en els nostres projectes.
+gl: Deseño á medida, posicionamento en Google e en Google Maps, en castelán e valenciano, e mantemento incluído. Co mesmo coidado e a mesma tecnoloxía que usamos nos nosos propios proxectos.
+eu: Neurrirako diseinua, Googlen eta Google Mapsen posizionamendua, gaztelaniaz eta valentzieraz, eta mantentze-lanak barne. Gure proiektuetan erabiltzen dugun arreta eta teknologia berberarekin.
+en: Custom design, visibility on Google and Google Maps, in Spanish and Valencian, with maintenance included. With the same care and technology we use in our own projects.
+
+es: >A partir de 2027<
+eu: >2027tik aurrera<
+en: >From 2027<
+
+es: subject=Web%20para%20mi%20negocio">Cuéntanos tu proyecto →<
+va: subject=Web%20per%20al%20meu%20negoci">Conta'ns el teu projecte →<
+ca: subject=Web%20per%20al%20meu%20negoci">Explica'ns el teu projecte →<
+gl: subject=Web%20para%20o%20meu%20negocio">Cóntanos o teu proxecto →<
+eu: subject=Nire%20negoziorako%20webgunea">Kontaiguzu zure proiektua →<
+en: subject=Website%20for%20my%20business">Tell us about your project →<
+
+es: <span class="kind">Industria e ingeniería</span>
+va: <span class="kind">Indústria i enginyeria</span>
+ca: <span class="kind">Indústria i enginyeria</span>
+gl: <span class="kind">Industria e enxeñaría</span>
+eu: <span class="kind">Industria eta ingeniaritza</span>
+en: <span class="kind">Industry and engineering</span>
+
+es: <h3>Software de escritorio y análisis de datos</h3>
+va: <h3>Programari d'escriptori i anàlisi de dades</h3>
+ca: <h3>Programari d'escriptori i anàlisi de dades</h3>
+gl: <h3>Software de escritorio e análise de datos</h3>
+eu: <h3>Mahaigaineko softwarea eta datuen analisia</h3>
+en: <h3>Desktop software and data analysis</h3>
+
+es: Programas a medida para Windows que leen tus datos, automatizan cálculos y generan informes interactivos. Con criterio de ingeniería, instalación sencilla y licencia de uso.
+va: Programes a mida per a Windows que llegixen les teues dades, automatitzen càlculs i generen informes interactius. Amb criteri d'enginyeria, instal·lació senzilla i llicència d'ús.
+ca: Programes a mida per a Windows que llegeixen les teves dades, automatitzen càlculs i generen informes interactius. Amb criteri d'enginyeria, instal·lació senzilla i llicència d'ús.
+gl: Programas á medida para Windows que len os teus datos, automatizan cálculos e xeran informes interactivos. Con criterio de enxeñaría, instalación sinxela e licenza de uso.
+eu: Windowserako neurrirako programak: zure datuak irakurri, kalkuluak automatizatu eta txosten interaktiboak sortzen dituzte. Ingeniaritza-irizpidearekin, instalazio errazarekin eta erabilera-lizentziarekin.
+en: Custom Windows programs that read your data, automate calculations and generate interactive reports. Engineering-minded, easy to install, with a user licence.
+
+es: subject=Software%20a%20medida">Cuéntanos tu caso →<
+va: subject=Programari%20a%20mida">Conta'ns el teu cas →<
+ca: subject=Programari%20a%20mida">Explica'ns el teu cas →<
+gl: subject=Software%20%C3%A1%20medida">Cóntanos o teu caso →<
+eu: subject=Neurrirako%20softwarea">Kontaiguzu zure kasua →<
+en: subject=Custom%20software">Tell us about your case →<
+
+es: <h3>Nos cuentas qué necesitas</h3><p>Por correo, con lo que haces a mano o lo que te gustaría tener.</p>
+va: <h3>Ens contes què necessites</h3><p>Per correu, amb el que fas a mà o el que t'agradaria tindre.</p>
+ca: <h3>Ens expliques què necessites</h3><p>Per correu, amb el que fas a mà o el que t'agradaria tenir.</p>
+gl: <h3>Cóntasnos que necesitas</h3><p>Por correo, co que fas a man ou o que che gustaría ter.</p>
+eu: <h3>Zer behar duzun kontatzen diguzu</h3><p>Posta elektronikoz: eskuz egiten duzuna edo izan nahiko zenukeena.</p>
+en: <h3>You tell us what you need</h3><p>By email: what you do by hand, or what you'd like to have.</p>
+
+es: <h3>Te damos un presupuesto</h3><p>Antes de empezar sabes qué incluye y cuánto cuesta.</p>
+va: <h3>Et donem un pressupost</h3><p>Abans de començar saps què inclou i quant costa.</p>
+ca: <h3>Et donem un pressupost</h3><p>Abans de començar saps què inclou i quant costa.</p>
+gl: <h3>Dámosche un orzamento</h3><p>Antes de comezar sabes que inclúe e canto custa.</p>
+eu: <h3>Aurrekontua ematen dizugu</h3><p>Hasi aurretik badakizu zer barne hartzen duen eta zenbat balio duen.</p>
+en: <h3>We send you a quote</h3><p>Before we start, you know what's included and what it costs.</p>
+
+es: <h3>Lo hacemos y lo mantenemos</h3><p>Desde la idea hasta su publicación y su mantenimiento.</p>
+va: <h3>Ho fem i ho mantenim</h3><p>Des de la idea fins a la publicació i el manteniment.</p>
+ca: <h3>Ho fem i ho mantenim</h3><p>Des de la idea fins a la publicació i el manteniment.</p>
+gl: <h3>Facémolo e mantémolo</h3><p>Desde a idea ata a súa publicación e o seu mantemento.</p>
+eu: <h3>Egin eta mantendu egiten dugu</h3><p>Ideiatik hasi eta argitaratu eta mantentzeraino.</p>
+en: <h3>We build it and look after it</h3><p>From the first idea to launch and ongoing maintenance.</p>
+
+# ---------- Apóyanos ----------
+es: >Apoya nuestros proyectos</h2>
+va: >Dona suport als nostres projectes</h2>
+ca: >Dona suport als nostres projectes</h2>
+gl: >Apoia os nosos proxectos</h2>
+eu: >Lagundu gure proiektuei</h2>
+en: >Support our projects</h2>
+
+es: Lo básico de nuestras webs es gratis y sin registro. Si algún proyecto te ha servido, puedes invitarnos a un café en Ko-fi.
+va: El bàsic de les nostres webs és gratis i sense registre. Si algun projecte t'ha sigut útil, pots convidar-nos a un café a Ko-fi.
+ca: El bàsic de les nostres webs és gratuït i sense registre. Si algun projecte t'ha estat útil, ens pots convidar a un cafè a Ko-fi.
+gl: O básico das nosas webs é gratis e sen rexistro. Se algún proxecto che serviu, podes convidarnos a un café en Ko-fi.
+eu: Gure webguneetako oinarrizkoa doakoa da, eta ez da erregistratu behar. Proiekturen batek balio izan badizu, kafe bat gonbida gaitzakezu Ko-fin.
+en: The basics on our websites are free, with no sign-up. If one of our projects has helped you, you can buy us a coffee on Ko-fi.
+
+# ---------- Contacto ----------
+es: >¿Hablamos?</h2>
+va: >En parlem?</h2>
+ca: >En parlem?</h2>
+gl: >Falamos?</h2>
+eu: >Hitz egingo dugu?</h2>
+en: >Let's talk</h2>
+
+es: Para colaboraciones, prensa, encargos o sugerencias sobre cualquiera de los proyectos, escríbenos. Respondemos en uno o dos días laborables.
+va: Per a col·laboracions, premsa, encàrrecs o suggeriments sobre qualsevol dels projectes, escriu-nos. Responem en un o dos dies feiners.
+ca: Per a col·laboracions, premsa, encàrrecs o suggeriments sobre qualsevol dels projectes, escriu-nos. Responem en un o dos dies feiners.
+gl: Para colaboracións, prensa, encargos ou suxestións sobre calquera dos proxectos, escríbenos. Respondemos nun ou dous días laborables.
+eu: Lankidetzak, prentsa, enkarguak edo edozein proiekturi buruzko iradokizunak? Idatzi iezaguzu. Lanegun batean edo bitan erantzuten dugu.
+en: For collaborations, press, commissions or suggestions about any of our projects, drop us a line. We reply within one or two working days.
+
+# ---------- Pie ----------
+es: <span>© 2026 XosoMedia Lab · Manises (Valencia)</span>
+va: <span>© 2026 XosoMedia Lab · Manises (València)</span>
+ca: <span>© 2026 XosoMedia Lab · Manises (València)</span>
+eu: <span>© 2026 XosoMedia Lab · Manises (Valentzia)</span>
+
+es: <a href="/politica-privacidad.html">Privacidad de Azulejos del Pueblo</a>
+va: <a href="/politica-privacidad.html" hreflang="es">Privadesa d'Azulejos del Pueblo (en castellà)</a>
+ca: <a href="/politica-privacidad.html" hreflang="es">Privadesa d'Azulejos del Pueblo (en castellà)</a>
+gl: <a href="/politica-privacidad.html" hreflang="es">Privacidade de Azulejos del Pueblo (en castelán)</a>
+eu: <a href="/politica-privacidad.html" hreflang="es">Azulejos del Pueblo-ren pribatutasuna (gaztelaniaz)</a>
+en: <a href="/politica-privacidad.html#en">Azulejos del Pueblo privacy policy</a>
+
+es: <a href="/privacidad-test-oposiciones.html">Privacidad de las apps de Oposición Clara</a>
+va: <a href="/privacidad-test-oposiciones.html" hreflang="es">Privadesa de les apps d'Oposición Clara (en castellà)</a>
+ca: <a href="/privacidad-test-oposiciones.html" hreflang="es">Privadesa de les apps d'Oposición Clara (en castellà)</a>
+gl: <a href="/privacidad-test-oposiciones.html" hreflang="es">Privacidade das apps de Oposición Clara (en castelán)</a>
+eu: <a href="/privacidad-test-oposiciones.html" hreflang="es">Oposición Clara aplikazioen pribatutasuna (gaztelaniaz)</a>
+en: <a href="/privacidad-test-oposiciones.html" hreflang="es">Oposición Clara apps privacy policy (in Spanish)</a>
+
+# El título del libro es el de Amazon (en castellano): no se traduce, solo se marca su idioma
+es: <h3>Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
+va: <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
+ca: <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
+gl: <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
+eu: <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
+en: <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
