@@ -836,12 +836,12 @@ gl: <h3>Webs profesionais que se atopan en Google</h3>
 eu: <h3>Googlen aurkitzen diren webgune profesionalak</h3>
 en: <h3>Professional websites people can find on Google</h3>
 
-es: Diseño a medida, posicionamiento en Google y en Google Maps, en castellano y valenciano, y mantenimiento incluido. Con el mismo cuidado y la misma tecnología que usamos en nuestros propios proyectos.
-va: Disseny a mida, posicionament a Google i a Google Maps, en castellà i valencià, i manteniment inclòs. Amb la mateixa cura i la mateixa tecnologia que utilitzem en els nostres projectes.
-ca: Disseny a mida, posicionament a Google i a Google Maps, en castellà i valencià, i manteniment inclòs. Amb la mateixa cura i la mateixa tecnologia que fem servir en els nostres projectes.
-gl: Deseño á medida, posicionamento en Google e en Google Maps, en castelán e valenciano, e mantemento incluído. Co mesmo coidado e a mesma tecnoloxía que usamos nos nosos propios proxectos.
-eu: Neurrirako diseinua, Googlen eta Google Mapsen posizionamendua, gaztelaniaz eta valentzieraz, eta mantentze-lanak barne. Gure proiektuetan erabiltzen dugun arreta eta teknologia berberarekin.
-en: Custom design, visibility on Google and Google Maps, in Spanish and Valencian, with maintenance included. With the same care and technology we use in our own projects.
+es: Diseño a medida, posicionamiento en Google y en Google Maps, en castellano, valenciano e inglés, y mantenimiento incluido. Con el mismo cuidado y la misma tecnología que usamos en nuestros propios proyectos.
+va: Disseny a mida, posicionament a Google i a Google Maps, en castellà, valencià i anglés, i manteniment inclòs. Amb la mateixa cura i la mateixa tecnologia que utilitzem en els nostres projectes.
+ca: Disseny a mida, posicionament a Google i a Google Maps, en castellà, valencià i anglès, i manteniment inclòs. Amb la mateixa cura i la mateixa tecnologia que fem servir en els nostres projectes.
+gl: Deseño á medida, posicionamento en Google e en Google Maps, en castelán, valenciano e inglés, e mantemento incluído. Co mesmo coidado e a mesma tecnoloxía que usamos nos nosos propios proxectos.
+eu: Neurrirako diseinua, Googlen eta Google Mapsen posizionamendua, gaztelaniaz, valentzieraz eta ingelesez, eta mantentze-lanak barne. Gure proiektuetan erabiltzen dugun arreta eta teknologia berberarekin.
+en: Custom design, visibility on Google and Google Maps, in Spanish, Valencian and English, with maintenance included. With the same care and technology we use in our own projects.
 
 es: >A partir de 2027<
 eu: >2027tik aurrera<
