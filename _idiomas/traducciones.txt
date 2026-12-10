@@ -173,11 +173,11 @@ gl: aria-label="Algunhas cifras"
 eu: aria-label="Zenbait datu"
 en: aria-label="Some figures"
 
-es: <b>+11.000</b><span>fichas usadas desde noviembre</span>
-va: <b>+11.000</b><span>fitxes utilitzades des de novembre</span>
-ca: <b>+11.000</b><span>fitxes utilitzades des del novembre</span>
-gl: <b>+11.000</b><span>fichas usadas desde novembro</span>
-eu: <b>+11.000</b><span>fitxa erabilita azarotik</span>
+es: <b>+12.000</b><span>fichas usadas desde noviembre</span>
+va: <b>+12.000</b><span>fitxes utilitzades des de novembre</span>
+ca: <b>+12.000</b><span>fitxes utilitzades des del novembre</span>
+gl: <b>+12.000</b><span>fichas usadas desde novembro</span>
+eu: <b>+12.000</b><span>fitxa erabilita azarotik</span>
 en: <b>11,000+</b><span>worksheets used since November</span>
 
 es: <span>adaptaciones de cada ficha</span>
