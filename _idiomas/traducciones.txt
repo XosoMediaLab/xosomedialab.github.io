@@ -178,28 +178,35 @@ va: <b>+12.000</b><span>fitxes utilitzades des de novembre</span>
 ca: <b>+12.000</b><span>fitxes utilitzades des del novembre</span>
 gl: <b>+12.000</b><span>fichas usadas desde novembro</span>
 eu: <b>+12.000</b><span>fitxa erabilita azarotik</span>
-en: <b>11,000+</b><span>worksheets used since November</span>
+en: <b>12,000+</b><span>worksheets used since November</span>
 
-es: <span>adaptaciones de cada ficha</span>
-va: <span>adaptacions de cada fitxa</span>
-ca: <span>adaptacions de cada fitxa</span>
-gl: <span>adaptacións de cada ficha</span>
-eu: <span>egokitzapen fitxa bakoitzeko</span>
-en: <span>adapted versions of every worksheet</span>
+es: <b>+8.000</b><span>preguntas de oposiciones explicadas, en apps y libros</span>
+va: <b>+8.000</b><span>preguntes d'oposicions explicades, en apps i llibres</span>
+ca: <b>+8.000</b><span>preguntes d'oposicions explicades, en apps i llibres</span>
+gl: <b>+8.000</b><span>preguntas de oposicións explicadas, en apps e libros</span>
+eu: <b>+8.000</b><span>oposizio-galdera azalduta, aplikazioetan eta liburuetan</span>
+en: <b>8,000+</b><span>civil service exam questions explained, in apps and books</span>
 
-es: <b>8.015</b><span>preguntas de oposiciones con su artículo</span>
-va: <b>8.015</b><span>preguntes d'oposicions amb el seu article</span>
-ca: <b>8.015</b><span>preguntes d'oposicions amb el seu article</span>
-gl: <b>8.015</b><span>preguntas de oposicións co seu artigo</span>
-eu: <b>8.015</b><span>oposizio-galdera, bakoitza bere artikuluarekin</span>
-en: <b>8,015</b><span>civil service exam questions with their legal article</span>
+es: <span>idiomas en los que se juega Azulejos del Pueblo</span>
+va: <span>idiomes en què es juga a Azulejos del Pueblo</span>
+ca: <span>idiomes en què es juga a Azulejos del Pueblo</span>
+gl: <span>idiomas nos que se xoga a Azulejos del Pueblo</span>
+eu: <span>hizkuntzatan joka daiteke Azulejos del Pueblo</span>
+en: <span>languages Azulejos del Pueblo is played in</span>
 
-es: <b>2.056</b><span>preguntas en nuestro libro en papel</span>
-va: <b>2.056</b><span>preguntes al nostre llibre en paper</span>
-ca: <b>2.056</b><span>preguntes al nostre llibre en paper</span>
-gl: <b>2.056</b><span>preguntas no noso libro en papel</span>
-eu: <b>2.056</b><span>galdera gure paperezko liburuan</span>
-en: <b>2,056</b><span>questions in our printed book</span>
+es: <span>proyectos publicados</span>
+va: <span>projectes publicats</span>
+ca: <span>projectes publicats</span>
+gl: <span>proxectos publicados</span>
+eu: <span>argitaratutako proiektu</span>
+en: <span>published projects</span>
+
+es: Han hablado de nosotros:
+va: Han parlat de nosaltres:
+ca: Han parlat de nosaltres:
+gl: Falaron de nós:
+eu: Gutaz idatzi dute:
+en: Featured in:
 
 # ---------- Cómo trabajamos ----------
 es: aria-label="Cómo trabajamos un encargo"
