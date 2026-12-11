@@ -194,12 +194,12 @@ gl: <span>idiomas nos que se xoga a Azulejos del Pueblo</span>
 eu: <span>hizkuntzatan joka daiteke Azulejos del Pueblo</span>
 en: <span>languages Azulejos del Pueblo is played in</span>
 
-es: <span>proyectos publicados</span>
-va: <span>projectes publicats</span>
-ca: <span>projectes publicats</span>
-gl: <span>proxectos publicados</span>
-eu: <span>argitaratutako proiektu</span>
-en: <span>published projects</span>
+es: <span>proyectos propios publicados</span>
+va: <span>projectes propis publicats</span>
+ca: <span>projectes propis publicats</span>
+gl: <span>proxectos propios publicados</span>
+eu: <span>geure proiektu argitaratuta</span>
+en: <span>projects of our own, launched</span>
 
 es: Han hablado de nosotros:
 va: Han parlat de nosaltres:
