@@ -11,12 +11,12 @@ gl: <title>XosoMedia Lab · Apps, xogos, webs e ferramentas útiles</title>
 eu: <title>XosoMedia Lab · Aplikazioak, jokoak, webguneak eta tresna erabilgarriak</title>
 en: <title>XosoMedia Lab · Useful apps, games, websites and tools</title>
 
-es: content="XosoMedia Lab es un pequeño estudio independiente de Manises (Valencia). Hacemos apps, juegos y webs útiles y gratuitos: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé y Oposición Clara.">
-va: content="XosoMedia Lab és un xicotet estudi independent de Manises (València). Fem apps, jocs i webs útils i gratuïts: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé i Oposición Clara.">
-ca: content="XosoMedia Lab és un petit estudi independent de Manises (València). Fem apps, jocs i webs útils i gratuïts: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé i Oposición Clara.">
-gl: content="XosoMedia Lab é un pequeno estudo independente de Manises (Valencia). Facemos apps, xogos e webs útiles e gratuítos: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé e Oposición Clara.">
-eu: content="XosoMedia Lab Manisesko (Valentzia) estudio txiki eta independente bat da. Aplikazio, joko eta webgune erabilgarri eta doakoak egiten ditugu: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé eta Oposición Clara.">
-en: content="XosoMedia Lab is a small independent studio based in Manises (Valencia, Spain). We make useful, free apps, games and websites: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé and Oposición Clara.">
+es: content="XosoMedia Lab es un pequeño estudio independiente de Manises (Valencia). Hacemos apps, juegos y webs útiles y gratuitos: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo y calendariohabil.com.">
+va: content="XosoMedia Lab és un xicotet estudi independent de Manises (València). Fem apps, jocs i webs útils i gratuïts: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo i calendariohabil.com.">
+ca: content="XosoMedia Lab és un petit estudi independent de Manises (València). Fem apps, jocs i webs útils i gratuïts: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo i calendariohabil.com.">
+gl: content="XosoMedia Lab é un pequeno estudo independente de Manises (Valencia). Facemos apps, xogos e webs útiles e gratuítos: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo e calendariohabil.com.">
+eu: content="XosoMedia Lab Manisesko (Valentzia) estudio txiki eta independente bat da. Aplikazio, joko eta webgune erabilgarri eta doakoak egiten ditugu: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo eta calendariohabil.com.">
+en: content="XosoMedia Lab is a small independent studio based in Manises (Valencia, Spain). We make useful, free apps, games and websites: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo and calendariohabil.com.">
 
 es: content="XosoMedia Lab: apps, juegos, webs y herramientas útiles">
 va: content="XosoMedia Lab: apps, jocs, webs i ferramentes útils">
@@ -25,19 +25,19 @@ gl: content="XosoMedia Lab: apps, xogos, webs e ferramentas útiles">
 eu: content="XosoMedia Lab: aplikazioak, jokoak, webguneak eta tresna erabilgarriak">
 en: content="XosoMedia Lab: useful apps, games, websites and tools">
 
-es: content="Pequeño estudio independiente de España: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé y Oposición Clara.">
-va: content="Xicotet estudi independent d'Espanya: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé i Oposición Clara.">
-ca: content="Petit estudi independent d'Espanya: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé i Oposición Clara.">
-gl: content="Pequeno estudo independente de España: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé e Oposición Clara.">
-eu: content="Espainiako estudio txiki eta independentea: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé eta Oposición Clara.">
-en: content="A small independent studio from Spain: Azulejos del Pueblo, calendariohabil.com, fichasadaptadas.com, Calendario del Bebé and Oposición Clara.">
+es: content="Pequeño estudio independiente de España: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo y calendariohabil.com.">
+va: content="Xicotet estudi independent d'Espanya: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo i calendariohabil.com.">
+ca: content="Petit estudi independent d'Espanya: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo i calendariohabil.com.">
+gl: content="Pequeno estudo independente de España: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo e calendariohabil.com.">
+eu: content="Espainiako estudio txiki eta independentea: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo eta calendariohabil.com.">
+en: content="A small independent studio from Spain: fichasadaptadas.com, Opodirecta, Calendario del Bebé, Azulejos del Pueblo and calendariohabil.com.">
 
-es: Calendario del Bebé y Oposición Clara">
-va: Calendario del Bebé i Oposición Clara">
-ca: Calendario del Bebé i Oposición Clara">
-gl: Calendario del Bebé e Oposición Clara">
-eu: Calendario del Bebé eta Oposición Clara">
-en: Calendario del Bebé and Oposición Clara">
+es: Calendario del Bebé, Azulejos del Pueblo y calendariohabil">
+va: Calendario del Bebé, Azulejos del Pueblo i calendariohabil">
+ca: Calendario del Bebé, Azulejos del Pueblo i calendariohabil">
+gl: Calendario del Bebé, Azulejos del Pueblo e calendariohabil">
+eu: Calendario del Bebé, Azulejos del Pueblo eta calendariohabil">
+en: Calendario del Bebé, Azulejos del Pueblo and calendariohabil">
 
 # ---------- Cabecera ----------
 es: aria-label="Secciones"
@@ -953,12 +953,12 @@ gl: <a href="/politica-privacidad.html" hreflang="es">Privacidade de Azulejos de
 eu: <a href="/politica-privacidad.html" hreflang="es">Azulejos del Pueblo-ren pribatutasuna (gaztelaniaz)</a>
 en: <a href="/politica-privacidad.html#en">Azulejos del Pueblo privacy policy</a>
 
-es: <a href="/privacidad-test-oposiciones.html">Privacidad de las apps de Oposición Clara</a>
-va: <a href="/privacidad-test-oposiciones.html" hreflang="es">Privadesa de les apps d'Oposición Clara (en castellà)</a>
-ca: <a href="/privacidad-test-oposiciones.html" hreflang="es">Privadesa de les apps d'Oposición Clara (en castellà)</a>
-gl: <a href="/privacidad-test-oposiciones.html" hreflang="es">Privacidade das apps de Oposición Clara (en castelán)</a>
-eu: <a href="/privacidad-test-oposiciones.html" hreflang="es">Oposición Clara aplikazioen pribatutasuna (gaztelaniaz)</a>
-en: <a href="/privacidad-test-oposiciones.html" hreflang="es">Oposición Clara apps privacy policy (in Spanish)</a>
+es: <a href="/privacidad-test-oposiciones.html">Privacidad de las apps de Opodirecta</a>
+va: <a href="/privacidad-test-oposiciones.html" hreflang="es">Privadesa de les apps d'Opodirecta (en castellà)</a>
+ca: <a href="/privacidad-test-oposiciones.html" hreflang="es">Privadesa de les apps d'Opodirecta (en castellà)</a>
+gl: <a href="/privacidad-test-oposiciones.html" hreflang="es">Privacidade das apps de Opodirecta (en castelán)</a>
+eu: <a href="/privacidad-test-oposiciones.html" hreflang="es">Opodirecta aplikazioen pribatutasuna (gaztelaniaz)</a>
+en: <a href="/privacidad-test-oposiciones.html" hreflang="es">Opodirecta apps privacy policy (in Spanish)</a>
 
 # El título del libro es el de Amazon (en castellano): no se traduce, solo se marca su idioma
 es: <h3>Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
