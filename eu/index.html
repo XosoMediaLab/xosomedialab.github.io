@@ -201,6 +201,11 @@
   .prod > .vis { position:relative; }
   .prod > .vis img { position:absolute; inset:0; margin:auto; width:96px; height:96px; border-radius:24px; box-shadow:0 12px 26px rgba(16,27,46,.22); }
   .prod > .vis.libro img { width:auto; height:82%; border-radius:4px; box-shadow:0 14px 28px rgba(15,30,60,.32); }
+  .prod > .vis.libro.tres img { height:72%; }
+  .prod > .vis.libro.tres img:nth-child(1) { transform:translateX(-64%) rotate(-6deg); }
+  .prod > .vis.libro.tres img:nth-child(2) { z-index:2; height:80%; }
+  .prod > .vis.libro.tres img:nth-child(3) { transform:translateX(64%) rotate(6deg); }
+  .libros { display:flex; flex-direction:column; gap:5px; }
   .prod .tx { padding:20px 22px 22px; display:flex; flex-direction:column; gap:9px; flex:1; }
   .prod h3 { margin:0; font-size:1.13rem; font-weight:800; letter-spacing:-.01em; line-height:1.28; }
   .prod p { margin:0 0 6px; color:var(--muted); font-size:.95rem; }
@@ -384,7 +389,7 @@
         <div class="sheet s2"><div class="st">2. maila · Egokitua</div><div class="lt"><span>a</span><span>m</span><span>a</span></div><div class="ln gr"></div><div class="ln gr" style="width:70%"></div><div class="pic"><i></i><i></i><i></i></div></div>
         <img class="cover" src="/img/libro-age-v2.jpg" alt="" width="160" height="240">
         <div class="float f1"><span class="t">fichasadaptadas.com</span><b>Fitxa bera</b><span class="d">bertsio estandarrean eta egokituan: TEA, dislexia, TDAH…</span><span class="dm">estandarra eta egokitua</span></div>
-        <div class="float f2"><span class="t">Opodirecta</span><b>8.015 galdera</b><span class="d">bakoitza legearen artikuluarekin, eta gure liburua Amazonen</span><span class="dm">legearen artikuluarekin</span></div>
+        <div class="float f2"><span class="t">Opodirecta</span><b>8.015 galdera</b><span class="d">bakoitza legearen artikuluarekin, eta gure liburuak Amazonen</span><span class="dm">legearen artikuluarekin</span></div>
       </div>
     </section>
   </div>
@@ -426,7 +431,7 @@
           <div class="art gt"><span class="tagc">Webgunea, aplikazioak eta liburuak</span><img src="/img/opodirecta.svg" alt="" width="96" height="96"></div>
           <div class="in">
             <h3>Opodirecta</h3>
-            <p>Oposizio-testak legearen artikuluarekin eta azalpenarekin, azterketa-simulakroak eta gidak: Estatuko Administrari Laguntzailea eta Estatuko Administraria. Android-erako aplikazioak, proba-fasean, eta paperezko test-liburuak, Amazonen.</p>
+            <p>Oposizio-testak legearen artikuluarekin eta azalpenarekin, azterketa-simulakroak eta gidak: Estatuko Administrari Laguntzailea eta Administraria, Guardia Civil, Polizia Nazionala eta Justizia. AGEren aplikazioa Google Playn dago jada (besteak proba-fasean), eta paperezko test-liburuak, Amazonen.</p>
             <ul class="chips"><li>Testak artikuluarekin</li><li>Webgunea eta Android</li></ul>
             <a class="go" href="https://opodirecta.com/">Bisitatu opodirecta.com →</a>
           </div>
@@ -490,14 +495,14 @@
       <p class="sub">Lana aurrezteko edo oroigarri bat gordetzeko prestatu duguna. Webguneetako oinarrizkoa doakoa da oraindik ere.</p>
       <div class="tienda">
         <article class="prod">
-          <div class="vis libro gz"><img src="/img/libro-age-v2.jpg" alt="Opodirectaren liburuaren azala, Estatuko Administrari Laguntzaile eta Administrarirako" width="160" height="240" loading="lazy"></div>
+          <div class="vis libro tres gz"><img src="/img/libro-guardia-civil.jpg" alt="Opodirectaren liburuaren azala, Guardia Civilerako" width="160" height="240" loading="lazy"><img src="/img/libro-age-v2.jpg" alt="Opodirectaren liburuaren azala, Estatuko Administrari Laguntzaile eta Administrarirako" width="160" height="240" loading="lazy"><img src="/img/libro-policia.jpg" alt="Opodirectaren liburuaren azala, Polizia Nazionalerako" width="160" height="240" loading="lazy"></div>
           <div class="tx">
-            <span class="kind">Opositoreak · Paperezko liburua</span>
-            <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
-            <p>2.056 galdera legearen artikuluarekin, gaikako 94 test eta benetako azterketaren moduko 3 simulakro. Eta metodo osoa: asteko plana, erantzuna nola aukeratu, noiz utzi zuri eta ohiko tranpak.</p>
-            <span class="precio">Paperean, Amazonen</span>
-            <a class="go" href="https://www.amazon.es/dp/B0HTTZM61S?tag=xosomedialab-21" rel="noopener sponsored">Ikusi liburua Amazonen →</a>
-            <p class="nota">Afiliatu-esteka: hemendik erosten baduzu, Amazonek komisio txiki bat ematen digu.</p>
+            <span class="kind">Opositoreak · Paperezko liburuak</span>
+            <h3>Opodirectaren test liburuak: AGE, Guardia Civil eta Polizia Nazionala</h3>
+            <p>Milaka test galdera legearen artikuluarekin eta azaldutako erantzunarekin, gaikako testak eta benetako azterketaren moduko simulakroak. Eta metodo osoa: asteko plana, erantzuna nola aukeratu, noiz utzi zuri eta ohiko tranpak.</p>
+            <span class="precio">17,95 €-tik aurrera, Amazonen</span>
+            <div class="libros"><a class="go" href="https://www.amazon.es/dp/B0HTTZM61S?tag=xosomedialab-21" rel="noopener sponsored">Estatuko Administrari Laguntzailea eta Administraria · Ikusi Amazonen →</a><a class="go" href="https://www.amazon.es/dp/B0HW1D3S1X?tag=xosomedialab-21" rel="noopener sponsored">Guardia Civil · Ikusi Amazonen →</a><a class="go" href="https://www.amazon.es/dp/B0HW1FTB32?tag=xosomedialab-21" rel="noopener sponsored">Polizia Nazionala · Ikusi Amazonen →</a></div>
+            <p class="nota">Afiliatu-estekak: hemendik erosten baduzu, Amazonek komisio txiki bat ematen digu.</p>
           </div>
         </article>
         <article class="prod">

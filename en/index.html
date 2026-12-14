@@ -201,6 +201,11 @@
   .prod > .vis { position:relative; }
   .prod > .vis img { position:absolute; inset:0; margin:auto; width:96px; height:96px; border-radius:24px; box-shadow:0 12px 26px rgba(16,27,46,.22); }
   .prod > .vis.libro img { width:auto; height:82%; border-radius:4px; box-shadow:0 14px 28px rgba(15,30,60,.32); }
+  .prod > .vis.libro.tres img { height:72%; }
+  .prod > .vis.libro.tres img:nth-child(1) { transform:translateX(-64%) rotate(-6deg); }
+  .prod > .vis.libro.tres img:nth-child(2) { z-index:2; height:80%; }
+  .prod > .vis.libro.tres img:nth-child(3) { transform:translateX(64%) rotate(6deg); }
+  .libros { display:flex; flex-direction:column; gap:5px; }
   .prod .tx { padding:20px 22px 22px; display:flex; flex-direction:column; gap:9px; flex:1; }
   .prod h3 { margin:0; font-size:1.13rem; font-weight:800; letter-spacing:-.01em; line-height:1.28; }
   .prod p { margin:0 0 6px; color:var(--muted); font-size:.95rem; }
@@ -384,7 +389,7 @@
         <div class="sheet s2"><div class="st">Reading · Y2 · Adapted</div><div class="lt"><span>m</span><span>u</span><span>m</span></div><div class="ln gr"></div><div class="ln gr" style="width:70%"></div><div class="pic"><i></i><i></i><i></i></div></div>
         <img class="cover" src="/img/libro-age-v2.jpg" alt="" width="160" height="240">
         <div class="float f1"><span class="t">fichasadaptadas.com</span><b>One worksheet</b><span class="d">in standard and adapted versions: autism, dyslexia, ADHD…</span><span class="dm">standard and adapted</span></div>
-        <div class="float f2"><span class="t">Opodirecta</span><b>8,015 questions</b><span class="d">each with its legal article, plus our book on Amazon</span><span class="dm">each with its legal article</span></div>
+        <div class="float f2"><span class="t">Opodirecta</span><b>8,015 questions</b><span class="d">each with its legal article, plus our books on Amazon</span><span class="dm">each with its legal article</span></div>
       </div>
     </section>
   </div>
@@ -426,7 +431,7 @@
           <div class="art gt"><span class="tagc">Website, apps and books</span><img src="/img/opodirecta.svg" alt="" width="96" height="96"></div>
           <div class="in">
             <h3>Opodirecta</h3>
-            <p>Spanish civil service exam tests with the relevant legal article and an explanation, mock exams and guides: Auxiliar Administrativo del Estado and Administrativo del Estado. Android apps in testing, and printed test books on Amazon.</p>
+            <p>Spanish civil service exam tests with the relevant legal article and an explanation, mock exams and guides: Auxiliar and Administrativo del Estado, Guardia Civil, Policía Nacional and Justicia. The AGE app is already on Google Play (the others are in testing), and the printed test books are on Amazon.</p>
             <ul class="chips"><li>Tests with legal articles</li><li>Web and Android</li></ul>
             <a class="go" href="https://opodirecta.com/">Visit opodirecta.com →</a>
           </div>
@@ -490,14 +495,14 @@
       <p class="sub">Things we've made to save you work or to keep as a memento. The basics on our websites are still free.</p>
       <div class="tienda">
         <article class="prod">
-          <div class="vis libro gz"><img src="/img/libro-age-v2.jpg" alt="Cover of the Opodirecta book for the Auxiliar and Administrativo del Estado exams" width="160" height="240" loading="lazy"></div>
+          <div class="vis libro tres gz"><img src="/img/libro-guardia-civil.jpg" alt="Cover of the Opodirecta book for the Guardia Civil exam" width="160" height="240" loading="lazy"><img src="/img/libro-age-v2.jpg" alt="Cover of the Opodirecta book for the Auxiliar and Administrativo del Estado exams" width="160" height="240" loading="lazy"><img src="/img/libro-policia.jpg" alt="Cover of the Opodirecta book for the Policía Nacional exam" width="160" height="240" loading="lazy"></div>
           <div class="tx">
-            <span class="kind">Exam candidates · Printed book in Spanish</span>
-            <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
-            <p>2,056 questions with their legal article, 94 topic tests and 3 mock exams just like the real one. Plus the full method: a week-by-week plan, how to choose an answer, when to leave one blank and the usual traps.</p>
-            <span class="precio">Paperback, on Amazon</span>
-            <a class="go" href="https://www.amazon.es/dp/B0HTTZM61S?tag=xosomedialab-21" rel="noopener sponsored">See the book on Amazon →</a>
-            <p class="nota">Affiliate link: if you buy through it, Amazon pays us a small commission.</p>
+            <span class="kind">Exam candidates · Printed books in Spanish</span>
+            <h3>Opodirecta test books: AGE, Guardia Civil and Policía Nacional</h3>
+            <p>Thousands of multiple-choice questions with their legal article and an explained answer, topic tests and mock exams just like the real one. Plus the full method: a week-by-week plan, how to choose an answer, when to leave one blank and the usual traps.</p>
+            <span class="precio">From €17.95, on Amazon</span>
+            <div class="libros"><a class="go" href="https://www.amazon.es/dp/B0HTTZM61S?tag=xosomedialab-21" rel="noopener sponsored">Auxiliar and Administrativo del Estado · See it on Amazon →</a><a class="go" href="https://www.amazon.es/dp/B0HW1D3S1X?tag=xosomedialab-21" rel="noopener sponsored">Guardia Civil · See it on Amazon →</a><a class="go" href="https://www.amazon.es/dp/B0HW1FTB32?tag=xosomedialab-21" rel="noopener sponsored">Policía Nacional · See it on Amazon →</a></div>
+            <p class="nota">Affiliate links: if you buy through them, Amazon pays us a small commission.</p>
           </div>
         </article>
         <article class="prod">

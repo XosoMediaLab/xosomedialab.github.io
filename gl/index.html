@@ -201,6 +201,11 @@
   .prod > .vis { position:relative; }
   .prod > .vis img { position:absolute; inset:0; margin:auto; width:96px; height:96px; border-radius:24px; box-shadow:0 12px 26px rgba(16,27,46,.22); }
   .prod > .vis.libro img { width:auto; height:82%; border-radius:4px; box-shadow:0 14px 28px rgba(15,30,60,.32); }
+  .prod > .vis.libro.tres img { height:72%; }
+  .prod > .vis.libro.tres img:nth-child(1) { transform:translateX(-64%) rotate(-6deg); }
+  .prod > .vis.libro.tres img:nth-child(2) { z-index:2; height:80%; }
+  .prod > .vis.libro.tres img:nth-child(3) { transform:translateX(64%) rotate(6deg); }
+  .libros { display:flex; flex-direction:column; gap:5px; }
   .prod .tx { padding:20px 22px 22px; display:flex; flex-direction:column; gap:9px; flex:1; }
   .prod h3 { margin:0; font-size:1.13rem; font-weight:800; letter-spacing:-.01em; line-height:1.28; }
   .prod p { margin:0 0 6px; color:var(--muted); font-size:.95rem; }
@@ -384,7 +389,7 @@
         <div class="sheet s2"><div class="st">Lingua · 2.º · Adaptada</div><div class="lt"><span>m</span><span>a</span><span>m</span><span>á</span></div><div class="ln gr"></div><div class="ln gr" style="width:70%"></div><div class="pic"><i></i><i></i><i></i></div></div>
         <img class="cover" src="/img/libro-age-v2.jpg" alt="" width="160" height="240">
         <div class="float f1"><span class="t">fichasadaptadas.com</span><b>A mesma ficha</b><span class="d">en versión estándar e adaptada: TEA, dislexia, TDAH…</span><span class="dm">estándar e adaptada</span></div>
-        <div class="float f2"><span class="t">Opodirecta</span><b>8.015 preguntas</b><span class="d">co seu artigo da lei, e o noso libro en Amazon</span><span class="dm">co seu artigo da lei</span></div>
+        <div class="float f2"><span class="t">Opodirecta</span><b>8.015 preguntas</b><span class="d">co seu artigo da lei, e os nosos libros en Amazon</span><span class="dm">co seu artigo da lei</span></div>
       </div>
     </section>
   </div>
@@ -426,7 +431,7 @@
           <div class="art gt"><span class="tagc">Web, apps e libros</span><img src="/img/opodirecta.svg" alt="" width="96" height="96"></div>
           <div class="in">
             <h3>Opodirecta</h3>
-            <p>Tests de oposicións co artigo da lei e a súa explicación, simulacros tipo exame e guías: Auxiliar Administrativo do Estado e Administrativo do Estado. As apps para Android, en probas, e os libros de tests en papel, en Amazon.</p>
+            <p>Tests de oposicións co artigo da lei e a súa explicación, simulacros tipo exame e guías: Auxiliar e Administrativo do Estado, Garda Civil, Policía Nacional e Xustiza. A app de AGE xa está en Google Play (as demais, en probas) e os libros de tests en papel, en Amazon.</p>
             <ul class="chips"><li>Tests co seu artigo</li><li>Web e Android</li></ul>
             <a class="go" href="https://opodirecta.com/">Visitar opodirecta.com →</a>
           </div>
@@ -490,14 +495,14 @@
       <p class="sub">O que preparamos para aforrarche traballo ou para gardar un recordo. O básico das webs segue a ser gratis.</p>
       <div class="tienda">
         <article class="prod">
-          <div class="vis libro gz"><img src="/img/libro-age-v2.jpg" alt="Cuberta do libro de Opodirecta para Auxiliar e Administrativo do Estado" width="160" height="240" loading="lazy"></div>
+          <div class="vis libro tres gz"><img src="/img/libro-guardia-civil.jpg" alt="Cuberta do libro de Opodirecta para a Garda Civil" width="160" height="240" loading="lazy"><img src="/img/libro-age-v2.jpg" alt="Cuberta do libro de Opodirecta para Auxiliar e Administrativo do Estado" width="160" height="240" loading="lazy"><img src="/img/libro-policia.jpg" alt="Cuberta do libro de Opodirecta para a Policía Nacional" width="160" height="240" loading="lazy"></div>
           <div class="tx">
-            <span class="kind">Opositores · Libro en papel</span>
-            <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
-            <p>2.056 preguntas co seu artigo da lei, 94 tests por temas e 3 simulacros coma o exame real. E o método completo: plan por semanas, como escoller a resposta, cando deixala en branco e as trampas típicas.</p>
-            <span class="precio">En papel, en Amazon</span>
-            <a class="go" href="https://www.amazon.es/dp/B0HTTZM61S?tag=xosomedialab-21" rel="noopener sponsored">Ver o libro en Amazon →</a>
-            <p class="nota">Ligazón de afiliado: se o compras desde aquí, Amazon dános unha pequena comisión.</p>
+            <span class="kind">Opositores · Libros en papel</span>
+            <h3>Libros de test de Opodirecta: AGE, Garda Civil e Policía Nacional</h3>
+            <p>Miles de preguntas tipo test co seu artigo da lei e a solución explicada, tests por temas e simulacros coma o exame real. E o método completo: plan por semanas, como escoller a resposta, cando deixala en branco e as trampas típicas.</p>
+            <span class="precio">Desde 17,95 €, en Amazon</span>
+            <div class="libros"><a class="go" href="https://www.amazon.es/dp/B0HTTZM61S?tag=xosomedialab-21" rel="noopener sponsored">Auxiliar e Administrativo do Estado · Velo en Amazon →</a><a class="go" href="https://www.amazon.es/dp/B0HW1D3S1X?tag=xosomedialab-21" rel="noopener sponsored">Garda Civil · Velo en Amazon →</a><a class="go" href="https://www.amazon.es/dp/B0HW1FTB32?tag=xosomedialab-21" rel="noopener sponsored">Policía Nacional · Velo en Amazon →</a></div>
+            <p class="nota">Ligazóns de afiliado: se compras desde aquí, Amazon dános unha pequena comisión.</p>
           </div>
         </article>
         <article class="prod">
