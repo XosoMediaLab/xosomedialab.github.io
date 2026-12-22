@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /manises-demo/
+Disallow: /azulejos/demo-prueba/
 
 Sitemap: https://xosomedialab.com/sitemap.xml
