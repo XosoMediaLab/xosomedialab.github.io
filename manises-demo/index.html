@@ -22,6 +22,9 @@
   #proto { background:#E8C45C; color:#3a2c00; font-size:.8rem; text-align:center; padding:4px 8px; }
   body { display:flex; flex-direction:column; }
   main { position:relative; flex:1; min-height:0; overflow:hidden; }
+  /* the map comes after its controls in the page (reading order) but is painted under them */
+  #mapwrap { z-index:0; }
+  main > :where(:not(#mapwrap)) { z-index:1; }
   #mapwrap { position:absolute; inset:0; overflow:auto; touch-action:none; cursor:grab; overscroll-behavior:contain; }
   #mapwrap.arrossega { cursor:grabbing; }
   #map { position:relative; width:1600px; max-width:none; aspect-ratio:1600/1696; }
@@ -240,13 +243,13 @@
 </header>
 <div id="proto" data-t="proto">Prototip per a la proposta al Museu de Ceràmica de Manises. Il·lustracions i textos provisionals.</div>
 <main>
-  <div id="mapwrap"><div id="map"><img src="mapa.svg" alt="" id="mapimg" draggable="false"><div id="mostra" aria-hidden="true"><img src="mapa-zona.webp" alt="" draggable="false"></div><div id="mostra-et" data-t="zonaEt">Mapa il·lustrat · mostra</div><div id="jo"></div></div></div>
   <div id="opcions"><button id="o-base" aria-pressed="false">Base · 8</button><button id="o-ampl" aria-pressed="true">Ampliada · 15</button></div>
   <div id="zoom"><button id="z-mes" aria-label="Amplia el mapa">+</button><button id="z-menys" aria-label="Redueix el mapa">−</button></div>
   <button id="b-1945"><span data-t="bl1945">1945</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v10H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></button>
   <button id="b-jo" aria-pressed="false" aria-label="On soc?"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg></button>
   <div id="avis" role="status"><span id="avis-t"></span><button class="btn" id="avis-b"></button><button class="x" id="avis-x" aria-label="Tanca">×</button></div>
   <button id="progres" aria-live="polite"></button>
+  <div id="mapwrap"><div id="map"><img src="mapa.svg" alt="" id="mapimg" draggable="false"><div id="mostra" aria-hidden="true"><img src="mapa-zona.webp" alt="" draggable="false"></div><div id="mostra-et" data-t="zonaEt">Mapa il·lustrat · mostra</div><div id="jo"></div></div></div>
   <div id="credits">© OpenStreetMap contributors (ODbL)</div>
 </main>
 
@@ -542,7 +545,8 @@ addEventListener("load", () => Object.keys(DIBUIX).forEach(id => ["gris", "color
 function pinta() {
   const map = $("#map");
   map.querySelectorAll(".poi").forEach(p => p.remove());
-  for (const p of PUNTS) {
+  // what a screen reader reads first: the points that open, then the ones coming soon (the order of the list otherwise)
+  for (const p of [...PUNTS].sort((a, b) => (a.tipus === "prompte") - (b.tipus === "prompte"))) {
     const b = document.createElement("button");
     const rest = estat.restaurats.has(p.id);
     if (OPCIO === "base" && !p.base) continue;
@@ -1125,7 +1129,9 @@ function rotols() {
   m.classList.toggle("icones", ZOOM < .85);
   if (ZOOM < .85) return;
   const llarg = ZOOM >= 1.5;
-  const pois = [...m.querySelectorAll(".poi")];
+  // labels claim their place in the list order, whatever the page order
+  const lloc = new Map(PUNTS.map((p, i) => [p.id, i]));
+  const pois = [...m.querySelectorAll(".poi")].sort((a, b) => lloc.get(a.dataset.id) - lloc.get(b.dataset.id));
   // priority: museum, the playable point, the 8 base points, the rest
   const prio = b => b.classList.contains("info") ? 0 : (b.classList.contains("restaurable") || b.classList.contains("restaurat")) ? 1 : b.classList.contains("amplia") ? 3 : 2;
   pois.sort((a, b) => prio(a) - prio(b));
