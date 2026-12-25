@@ -17,6 +17,7 @@
   header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--cobalt); color:#fff; }
   header h1 { margin:0; font:700 1.15rem/1.2 Georgia, serif; flex:1; }
   header small { display:block; font:400 .8rem system-ui, sans-serif; opacity:.85; }
+  @media (max-width:480px) { header { gap:8px; } #b-pc { flex:none; width:44px; height:44px; padding:0; font-size:0; } #b-pc::before { content:"\26F6"; content:"\26F6" / ""; font-size:1.25rem; line-height:1; } }
   .pill { border:1px solid rgba(255,255,255,.6); background:transparent; color:#fff; border-radius:99px; padding:6px 12px; }
   .pill[aria-pressed="true"] { background:#fff; color:var(--cobalt); }
   #proto { background:#E8C45C; color:#3a2c00; font-size:.8rem; text-align:center; padding:4px 8px; }
@@ -619,7 +620,7 @@ function activaCompara(c) {
 
 // ---------- facade: provisional illustration from the written description (neo-Gothic gate inspired by the Llotja,
 // ogee arch with an "Alhambra-type" vase in relief). To be redrawn from our own photo taken from the street.
-const provisional = net => net ? "" : `<text x="260" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#6b6455">Il·lustració provisional</text>`;
+const provisional = net => net ? "" : `<text x="260" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#6b6455">${L === "ca" ? "Il·lustració" : "Ilustración"} provisional</text>`;
 // the finished drawings, worn or restored, as images: the lettering looks the same on every phone
 const imatge = (id, restaurat) => `<image href="${id}-${restaurat ? "color" : "gris"}.webp" x="0" y="0" width="520" height="300" preserveAspectRatio="xMidYMid slice"/>`;
 const facanaSVG = restaurat => imatge("valldecabres", restaurat);
