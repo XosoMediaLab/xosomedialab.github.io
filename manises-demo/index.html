@@ -61,6 +61,7 @@
   #opcions button[aria-pressed="true"] { background:var(--cobalt); color:#fff; }
   #zoom { position:absolute; right:12px; top:12px; display:flex; flex-direction:column; gap:6px; }
   #zoom button { width:48px; height:48px; border-radius:12px; border:0; background:#fff; color:var(--cobalt); font-size:26px; font-weight:700; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  #map .poi[data-id="museu"] { z-index:1; }   /* the start of the route, over its neighbours */
   #jo { position:absolute; width:20px; height:20px; transform:translate(-50%,-50%); pointer-events:none; display:none; z-index:2; }
   #jo::before { content:""; position:absolute; left:50%; top:50%; width:var(--prec, 60px); height:var(--prec, 60px); transform:translate(-50%,-50%);
                 border-radius:50%; background:rgba(26,115,232,.15); border:1px solid rgba(26,115,232,.4); }
@@ -1212,9 +1213,19 @@ $("#b-jo").onclick = () => {
 
 addEventListener("resize", () => { mida(); centra(); rotolsAviat(); });
 function centra() { const w = $("#mapwrap"), m = $("#map");
-  w.scrollLeft = m.offsetWidth * .5 - w.clientWidth / 2; w.scrollTop = m.offsetHeight * .44 - w.clientHeight / 2; }
+  w.scrollLeft = m.offsetWidth * .5 - w.clientWidth / 2; w.scrollTop = m.offsetHeight * .44 - w.clientHeight / 2;
+  // small shift so that no button covers the pins of the first view, the museum above all (it starts the route)
+  const r = e => e.getBoundingClientRect(), W = r(w), B = ["#zoom", "#b-jo", "#b-1945", "#opcions > *", "#progres", "#credits"].flatMap(s => [...document.querySelectorAll(s)]).map(r).filter(b => b.width);
+  const P = [...document.querySelectorAll("#map .poi")].map(e => [r(e), e.dataset.id === "museu" ? 20 : 1]); if (!P.length) return;
+  let millor = [-1, 0, 0];
+  for (let x = -96; x <= 96; x += 8) for (let y = -96; y <= 96; y += 8) {
+    let n = -(Math.abs(x) + Math.abs(y)) / 100;
+    for (const [p, v] of P) { const a = p.left - x, b = p.top - y;
+      if (a > W.left && a + p.width < W.right && b > W.top && b + p.height < W.bottom && !B.some(q => a < q.right && a + p.width > q.left && b < q.bottom && b + p.height > q.top)) n += v; }
+    if (n > millor[0]) millor = [n, x, y]; }
+  w.scrollLeft += millor[1]; w.scrollTop += millor[2]; }
 mida(); centra(); $("#mapimg").onload = () => { centra(); rotols(); };
-tradueix(); reinicia();
+tradueix(); centra(); reinicia();
 </script>
 </body>
 </html>
