@@ -967,3 +967,45 @@ ca: <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tip
 gl: <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
 eu: <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
 en: <h3 lang="es">Auxiliar y Administrativo del Estado: prepárate el examen tipo test con método</h3>
+
+es: Cubierta del cuaderno 1 de Mimo, en letra ligada
+va: Coberta del quadern 1 de Mimo, en lletra lligada
+ca: Coberta del quadern 1 de Mimo, en lletra lligada
+gl: Cuberta do caderno 1 de Mimo, en letra ligada
+eu: Mimoren 1. koadernoaren azala, letra lotuan
+en: Cover of Mimo workbook 1, in joined-up handwriting
+
+es: Familias y docentes · Cuaderno en papel
+va: Famílies i docents · Quadern en paper
+ca: Famílies i docents · Quadern en paper
+gl: Familias e docentes · Caderno en papel
+eu: Familiak eta irakasleak · Paperezko koadernoa
+en: Families and teachers · Printed workbook in Spanish
+
+es: Aprendo a leer y escribir con Mimo: cuaderno 1, en letra ligada
+va: Aprendo a leer y escribir con Mimo: quadern 1 en castellà, en lletra lligada
+ca: Aprendo a leer y escribir con Mimo: quadern 1 en castellà, en lletra lligada
+gl: Aprendo a leer y escribir con Mimo: caderno 1 en castelán, en letra ligada
+eu: Aprendo a leer y escribir con Mimo: 1. koadernoa, gaztelaniaz eta letra lotuan
+en: Aprendo a leer y escribir con Mimo: workbook 1, in joined-up handwriting
+
+es: Para niños de 4 a 7 años que empiezan a leer o necesitan ir a su ritmo. Dos páginas por letra, pauta Montessori, letras de puntitos para repasar y seis cuentos cortos. Comprueba antes qué letra usa el cole.
+va: Per a xiquets de 4 a 7 anys que comencen a llegir en castellà o necessiten anar al seu ritme. Dos pàgines per lletra, pauta Montessori, lletres de puntets per a repassar i sis contes curts. Comprova abans quina lletra usa l'escola.
+ca: Per a nens de 4 a 7 anys que comencen a llegir en castellà o necessiten anar al seu ritme. Dues pàgines per lletra, pauta Montessori, lletres de puntets per repassar i sis contes curts. Comprova abans quina lletra fa servir l'escola.
+gl: Para nenos de 4 a 7 anos que empezan a ler en castelán ou precisan ir ao seu ritmo. Dúas páxinas por letra, pauta Montessori, letras de puntiños para repasar e seis contos curtos. Comproba antes que letra usa o colexio.
+eu: Gaztelaniaz irakurtzen hasten diren edo beren erritmoan joan behar duten 4 eta 7 urte bitarteko haurrentzat. Bi orrialde letra bakoitzeko, Montessori pauta, puntuz egindako letrak errepasatzeko eta sei ipuin labur. Begiratu aurretik eskolak zer letra erabiltzen duen.
+en: For children aged 4 to 7 who are starting to read in Spanish or need to go at their own pace. Two pages per letter, Montessori guide lines, dotted letters to trace and six short stories. Check first which handwriting style your school uses.
+
+es: 8,99 € en papel, en Amazon
+va: 8,99 € en paper, en Amazon
+ca: 8,99 € en paper, a Amazon
+gl: 8,99 € en papel, en Amazon
+eu: 8,99 € paperean, Amazonen
+en: €8.99 in print, on Amazon
+
+es: Ver el cuaderno en Amazon →
+va: Veure el quadern en Amazon →
+ca: Veure el quadern a Amazon →
+gl: Ver o caderno en Amazon →
+eu: Ikusi koadernoa Amazonen →
+en: See the workbook on Amazon →
