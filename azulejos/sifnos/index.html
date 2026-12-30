@@ -2941,7 +2941,7 @@ i.lock::before { content: ""; position: absolute; left: 2px; top: -8px; width: 6
     if (extraUsed) rank = 1; // the extra shelf makes the level much easier: it costs the rank (Carlos, 7 nov 2026: make it dearer)
     return { rank, target };
   }
-  const doubleLabel = () => { $("doubleBtn").innerHTML = `<span>${tr("double")}</span> <b class="plus">+${reward}</b> <span class="tag">${tr("ad")}</span>`; }; // v18: what the ad adds, in sight (v19: also in the daily puzzle and the challenge)
+  const doubleLabel = () => { $("doubleBtn").innerHTML = `<span>${tr("double")}</span> <b class="plus">+${reward}</b>${DEMO ? "" : ` <span class="tag">${tr("ad")}</span>`}`; }; // v18: what the ad adds, in sight (v19: also in the daily puzzle and the challenge)
   let winCounted = false; // repeating a level to improve its rank does not pay the hucha or the event twice
   function win() {
     $("doubleBtn").hidden = false;
