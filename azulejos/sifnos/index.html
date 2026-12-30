@@ -477,8 +477,8 @@ i.lock::before { content: ""; position: absolute; left: 2px; top: -8px; width: 6
 .steps .n { width: 34px; height: 34px; border-radius: 8px; background: var(--cobalt); color: #fff; display: grid; place-items: center; font-weight: 800; }
 .steps b { display: block; }
 .steps span { color: var(--ink-soft); font-size: .9rem; }
-.demo { display: flex; justify-content: center; gap: 12px; margin: 6px 0 26px; }
-.demo .tube { --slot: 30px !important; cursor: default; }
+.demo:not(html) { display: flex; justify-content: center; gap: 12px; margin: 6px 0 26px; }
+.demo:not(html) .tube { --slot: 30px !important; cursor: default; }
 .guide h2 { margin-bottom: 10px; }
 .guide .mural { justify-content: center; margin: 0 0 8px; }
 .gdstage { position: relative; pointer-events: none; }
@@ -521,6 +521,7 @@ i.lock::before { content: ""; position: absolute; left: 2px; top: -8px; width: 6
 .adbox { background: repeating-linear-gradient(45deg, #fff, #fff 10px, var(--cal-shade) 10px, var(--cal-shade) 20px); border: 2px dashed var(--ink-soft); border-radius: 12px; padding: 26px 10px; margin-bottom: 14px; font-weight: 800; color: var(--ink-soft); }
 .toast { position: fixed; left: 50%; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 30; max-width: calc(100% - 32px); text-align: center; }
 @media (prefers-reduced-motion: reduce) { .tile, .tube, .vbar { transition: none; } .cap.drop, .mural i.tile, .view.enter, .wall.shine::after, .wall.thud, #winOverlay.reveal .rise { animation: none; } }
+@media (max-height: 600px) { .frieze { display: none; } .levelline { margin-top: 6px; } .board { row-gap: 24px; } }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px)} html,body{margin:0;font-size:14px}</style>
 </head>
@@ -2272,11 +2273,11 @@ i.lock::before { content: ""; position: absolute; left: 2px; top: -8px; width: 6
       i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
     return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
   }
-  function carnSeason(d = new Date()) {
+  function carnSeason(d = new Date()) { return null;
     const y = d.getFullYear(), e = easter(y), day = new Date(y, d.getMonth(), d.getDate()), at = n => new Date(y, e.getMonth(), e.getDate() - n); // 47 days before Easter: Shrove Tuesday
     return day >= at(60) && day <= at(47) ? "carn" + y : null;
   }
-  function xmasSeason(d = new Date()) {
+  function xmasSeason(d = new Date()) { return null;
     const m = d.getMonth() + 1, day = d.getDate();
     if (m === 12) return "xmas" + d.getFullYear();
     if (m === 1 && day <= 6) return "xmas" + (d.getFullYear() - 1);
@@ -2288,7 +2289,7 @@ i.lock::before { content: ""; position: absolute; left: 2px; top: -8px; width: 6
   const evState = () => { const id = evId(); return id ? (save.events[id] = save.events[id] || { stars: 0, done: false, vi: save.cur }) : null; };
   // Three Kings' night (5-6 Jan, phone's local date): one gift a year, kept in save.events as "reyes<year>"
   const REYES = { coins: 100 };
-  function reyesSeason(d = new Date()) { return d.getMonth() === 0 && (d.getDate() === 5 || d.getDate() === 6) ? "reyes" + d.getFullYear() : null; }
+  function reyesSeason(d = new Date()) { return null; return d.getMonth() === 0 && (d.getDate() === 5 || d.getDate() === 6) ? "reyes" + d.getFullYear() : null; }
   const reyesId = () => reyesSeason() || (AD_CONFIG.TEST_MODE && save.evTest ? "reyes-test" : null);
   const reyesPending = () => { const id = reyesId(); return !!id && !save.events[id]; };
   // stars earned by finishing a level (normal or daily); returns a line for the win screen
@@ -2436,7 +2437,7 @@ i.lock::before { content: ""; position: absolute; left: 2px; top: -8px; width: 6
     db.className = "dailychip" + (daily || replay !== null ? " back" : doneToday ? " done" : "");
     const eb = $("eventBtn"), est = evState();
     eb.hidden = !est || daily || (save.level === 1 && replay === null);
-    db.hidden = save.level === 1 && !daily && replay === null; // a new player starts with the board only
+    db.hidden = !daily && replay === null; // a new player starts with the board only
     if (est) { const E = evDef(evId()); eb.textContent = E.icon + " " + tr(E.k + "Name") + " · " + (est.done ? tr("evDoneChip") : "★ " + est.stars + "/" + E.stars); eb.className = "eventchip" + (E === CARN ? " carn" : "") + (est.done ? " done" : ""); }
     $("extraBtn").hidden = daily;
     const board = $("board"); board.innerHTML = "";
@@ -2528,9 +2529,10 @@ i.lock::before { content: ""; position: absolute; left: 2px; top: -8px; width: 6
     // safety net: if anything still spills out (unusual fonts, odd screens), shrink until every shelf is in view
     // (measured from the shelves themselves: a centred board spills over the top too, which scrollHeight misses)
     const spill = () => { const r = board.getBoundingClientRect(), a = board.firstElementChild.getBoundingClientRect(), z = board.lastElementChild.getBoundingClientRect();
-      return a.top < r.top - 1 || z.bottom > r.bottom + 1; };
+      return a.top < r.top - 1 || z.bottom + 13 > r.bottom + 1; }; // 13 px: the stone plinth under the shelf
     // first with tiles of at least 24 px, as always; below that only if the board still does not fit
-    for (const minS of [24, MIN_SLOT]) {
+    // 12 px is the last resort for tiny screens with large text: small, but never on top of the buttons (30 dec 2026)
+    for (const minS of [24, MIN_SLOT, 12]) {
       let best = -Infinity, perRow = N;
       for (let rows = 1; rows <= 3; rows++) {
         const n = Math.ceil(N / rows);
