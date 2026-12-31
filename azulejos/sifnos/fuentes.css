@@ -189,15 +189,24 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Literata y Commissioner (SIL Open Font License), solo las letras griegas, copiadas de Google Fonts el 31 dic 2026 */
+/* Literata y Commissioner (SIL Open Font License), letras griegas y latinas, copiadas de Google Fonts el 31 dic 2026; solo se usan en griego */
 /* greek */
 @font-face {
   font-family: 'Commissioner';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(fonts/commissioner_greek_tDbw2o2WnlgI0FNDgduEk4jA0.woff2) format('woff2');
+  src: url(fonts/commissioner_greek_0.woff2) format('woff2');
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/commissioner_latin_1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* greek */
 @font-face {
@@ -205,8 +214,17 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(fonts/commissioner_greek_tDbw2o2WnlgI0FNDgduEk4jA0.woff2) format('woff2');
+  src: url(fonts/commissioner_greek_0.woff2) format('woff2');
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/commissioner_latin_1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* greek */
 @font-face {
@@ -214,8 +232,17 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(fonts/commissioner_greek_tDbw2o2WnlgI0FNDgduEk4jA0.woff2) format('woff2');
+  src: url(fonts/commissioner_greek_0.woff2) format('woff2');
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Commissioner';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/commissioner_latin_1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* greek */
 @font-face {
@@ -223,8 +250,17 @@
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url(fonts/literata_greek_or3PQ6P12-iJxAIgLa78DkTt1.woff2) format('woff2');
+  src: url(fonts/literata_greek_2.woff2) format('woff2');
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/literata_latin_3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* greek */
 @font-face {
@@ -232,6 +268,15 @@
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url(fonts/literata_greek_or3PQ6P12-iJxAIgLa78DkTt1.woff2) format('woff2');
+  src: url(fonts/literata_greek_2.woff2) format('woff2');
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/literata_latin_3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
